@@ -1,5 +1,4 @@
 // Step 1: fetch the Pokémon and turn raw data into clean objects.
-// Levels: ★ easy, ★★ medium, ★★★ hard.
 
 const DATA_URL = 'https://mickaellambert-training.github.io/pokedex-data/';
 
@@ -14,101 +13,123 @@ const STAT_LABELS = {
 };
 
 /**
- * ★★ Downloads a JSON file from the dataset. Throws if the response is not ok.
+ * Downloads a JSON file from the dataset.
  * @param {string} fileName e.g. "pokemons.json"
- * @returns {Promise<any>}
+ * @returns {Promise<any>} the file content
  */
 async function fetchJson(fileName) {
-  // TODO
+  const response = await fetch(DATA_URL + fileName);
+  if (!response.ok) {
+    throw new Error(`Could not load ${fileName} (status ${response.status})`);
+  }
+  return response.json();
 }
 
 /**
- * ★ 7 -> "007"
+ * Three-digit number: 7 -> "007".
  * @param {number} id
  * @returns {string}
  */
 function formatNumber(id) {
-  // TODO
+  return String(id).padStart(3, '0');
 }
 
 /**
- * ★ [{ language: "fr", name: "Bulbizarre" }, ...] -> "Bulbizarre"
+ * French name among the names in every language.
  * @param {{language: string, name: string}[]} names
  * @returns {string}
  */
 function getFrenchName(names) {
-  // TODO
+  const french = names.find((entry) => entry.language === 'fr');
+  return french ? french.name : '';
 }
 
 /**
- * ★★ 7 decimeters -> "0,7 m"
+ * Height in meters, French format: 7 decimeters -> "0,7 m".
  * @param {number} decimeters
  * @returns {string}
  */
 function formatHeight(decimeters) {
-  // TODO
+  const meters = decimeters / 10;
+  return `${meters.toLocaleString('fr-FR', { minimumFractionDigits: 1 })} m`;
 }
 
 /**
- * ★★ 69 hectograms -> "6,9 kg"
+ * Weight in kilograms, French format: 69 hectograms -> "6,9 kg".
  * @param {number} hectograms
  * @returns {string}
  */
 function formatWeight(hectograms) {
-  // TODO
+  const kilograms = hectograms / 10;
+  return `${kilograms.toLocaleString('fr-FR', { minimumFractionDigits: 1 })} kg`;
 }
 
 /**
- * ★★ Latest French description, without the original line breaks. "" if none.
+ * Latest French description, without the original line breaks.
  * @param {{flavor_text: string, language: string, version: string}[]} entries
  * @returns {string}
  */
 function getDescription(entries) {
-  // TODO
+  const frenchEntries = entries.filter((entry) => entry.language === 'fr');
+  if (frenchEntries.length === 0) {
+    return '';
+  }
+  const latest = frenchEntries[frenchEntries.length - 1];
+  return latest.flavor_text.replace(/\s+/g, ' ').trim();
 }
 
 /**
- * ★★★ [{ name: "grass", names: { fr: "Plante" } }, ...] -> { grass: "Plante", ... }
- * @param {{name: string, names: {fr: string}}[]} list
- * @returns {Record<string, string>}
- */
-function toFrenchLabels(list) {
-  // TODO
-}
-
-/**
- * ★★★ Turns a raw Pokémon into a clean one (see the Pokemon type below).
+ * Turns a raw Pokémon into a clean object.
  * @param {object} raw an item of pokemons.json
- * @param {Record<string, string>} typeLabels
- * @param {Record<string, string>} abilityLabels
+ * @param {Record<string, string>} typeLabels { grass: "Plante", ... }
+ * @param {Record<string, string>} abilityLabels { overgrow: "Engrais", ... }
  * @returns {Pokemon}
  */
 function toPokemon(raw, typeLabels, abilityLabels) {
   return {
     id: raw.id,
-    number: '', // TODO
-    name: '', // TODO
-    types: [], // TODO
-    height: '', // TODO
-    weight: '', // TODO
-    abilities: [], // TODO
-    description: '', // TODO
-    image: '', // TODO
-    stats: [], // TODO
+    number: formatNumber(raw.id),
+    name: getFrenchName(raw.names),
+    types: raw.types.map((entry) => ({ key: entry.type, label: typeLabels[entry.type] })),
+    height: formatHeight(raw.height),
+    weight: formatWeight(raw.weight),
+    abilities: raw.abilities.map((entry) => abilityLabels[entry.ability]),
+    description: getDescription(raw.flavor_text_entries),
+    image: raw.sprites.other['official-artwork'].front_default,
+    stats: raw.stats.map((entry) => ({
+      key: entry.stat,
+      label: STAT_LABELS[entry.stat],
+      value: entry.base_stat,
+    })),
   };
 }
 
 /**
- * ★★★ Loads pokemons.json, types.json and abilities.json, returns the 151 clean Pokémon.
- * @returns {Promise<Pokemon[]>}
+ * Turns [{ name: "grass", names: { fr: "Plante" } }, ...]
+ * into { grass: "Plante", ... }.
+ * @param {{name: string, names: {fr: string}}[]} list
+ * @returns {Record<string, string>}
  */
-async function loadPokedex() {
-  // TODO
-  return [];
+function toFrenchLabels(list) {
+  return Object.fromEntries(list.map((item) => [item.name, item.names.fr]));
 }
 
 /**
- * A clean Pokémon, e.g.:
+ * Loads the three files in parallel and returns the 151 clean Pokémon.
+ * @returns {Promise<Pokemon[]>}
+ */
+async function loadPokedex() {
+  const [rawPokemons, types, abilities] = await Promise.all([
+    fetchJson('pokemons.json'),
+    fetchJson('types.json'),
+    fetchJson('abilities.json'),
+  ]);
+  const typeLabels = toFrenchLabels(types);
+  const abilityLabels = toFrenchLabels(abilities);
+  return rawPokemons.map((raw) => toPokemon(raw, typeLabels, abilityLabels));
+}
+
+/**
  * @typedef {object} Pokemon
  * @property {number} id 7
  * @property {string} number "007"
@@ -119,5 +140,5 @@ async function loadPokedex() {
  * @property {string[]} abilities ["Torrent", "Cuvette"]
  * @property {string} description
  * @property {string} image official artwork URL
- * @property {{key: string, label: string, value: number}[]} stats [{ key: "hp", label: "PV", value: 44 }]
+ * @property {{key: string, label: string, value: number}[]} stats
  */
