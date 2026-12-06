@@ -1,0 +1,76 @@
+// Step 2: the list, search, sort, and the detail view.
+// Levels: ★ easy, ★★ medium, ★★★ hard.
+
+/** The 151 clean Pokémon, set by main.js once loaded. */
+let allPokemons = [];
+
+/** What the user asked for. */
+const listState = {
+  query: '',
+  sort: 'number', // "number" or "name"
+};
+
+/** The Pokémon shown in the detail view. */
+let currentPokemon = null;
+
+const listElement = document.querySelector('#pokemon-list');
+const listStatus = document.querySelector('#list-status');
+const searchInput = document.querySelector('#search');
+const sortButton = document.querySelector('#sort');
+
+/**
+ * ★ Builds a card from #card-template. Keep the id in card.dataset.id.
+ * @param {Pokemon} pokemon
+ * @returns {HTMLLIElement}
+ */
+function createCard(pokemon) {
+  const template = document.querySelector('#card-template');
+  const item = template.content.firstElementChild.cloneNode(true);
+  // TODO
+  return item;
+}
+
+/**
+ * ★ Renders the cards in #pokemon-list, or a message in #list-status if empty.
+ * @param {Pokemon[]} pokemons
+ */
+function renderList(pokemons) {
+  // TODO
+}
+
+/**
+ * Provided: lowercase, no accents ("Évoli" -> "evoli").
+ * @param {string} text
+ * @returns {string}
+ */
+function normalize(text) {
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+/**
+ * ★★ Pokémon matching listState.query, sorted by listState.sort.
+ * @returns {Pokemon[]}
+ */
+function getVisiblePokemons() {
+  // TODO
+  return allPokemons;
+}
+
+/** Provided: renders the list from the current state. */
+function refreshList() {
+  renderList(getVisiblePokemons());
+}
+
+/**
+ * ★★★ Fills the detail view, then calls showView('detail').
+ * Keep the Pokémon in currentPokemon and call updateTeamButton(pokemon) (step 3).
+ * @param {number} id
+ */
+function showDetail(id) {
+  // TODO
+}
+
+/** ★★ Search input, sort button, card clicks (event delegation), previous and next arrows. */
+function setupList() {
+  // TODO
+}

@@ -1,0 +1,431 @@
+/* Dex 151 stylesheet (provided). No need to edit it: everything happens in
+   JavaScript, by adding elements, classes and data-type attributes. */
+
+/* ---------- Colors ---------- */
+:root {
+  --primary: #dc0a2d;
+  --dark: #212121;
+  --medium: #666666;
+  --light: #e0e0e0;
+  --background: #efefef;
+  --white: #ffffff;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --inner-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+  --radius: 8px;
+
+  /* Type color: overridden by the data-type attribute (see below). */
+  --type: var(--medium);
+}
+
+/* An element with data-type="water" gets the water color, and so on. */
+[data-type="bug"]      { --type: #a7b723; }
+[data-type="dark"]     { --type: #75574c; }
+[data-type="dragon"]   { --type: #7037ff; }
+[data-type="electric"] { --type: #f9cf30; }
+[data-type="fairy"]    { --type: #e69eac; }
+[data-type="fighting"] { --type: #c12239; }
+[data-type="fire"]     { --type: #f57d31; }
+[data-type="flying"]   { --type: #a891ec; }
+[data-type="ghost"]    { --type: #70559b; }
+[data-type="grass"]    { --type: #74cb48; }
+[data-type="ground"]   { --type: #dec16b; }
+[data-type="ice"]      { --type: #9ad6df; }
+[data-type="normal"]   { --type: #aaa67f; }
+[data-type="poison"]   { --type: #a43e9e; }
+[data-type="psychic"]  { --type: #fb5584; }
+[data-type="rock"]     { --type: #b69e31; }
+[data-type="steel"]    { --type: #b7b9d0; }
+[data-type="water"]    { --type: #6493eb; }
+
+/* Light types need dark text to keep enough contrast. */
+.type-pill:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]),
+.type-filters button:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]),
+.view--detail:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]) .detail__header,
+.view--detail:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]) .detail__hero .icon-button {
+  color: var(--dark);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--dark);
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+img { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible { outline: 3px solid var(--dark); outline-offset: 2px; }
+
+/* Phone-sized app, centered on large screens. */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: var(--primary);
+}
+
+.panel {
+  flex: 1;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--inner-shadow);
+  padding: 24px 12px 12px;
+}
+
+.credits {
+  padding: 8px 12px;
+  font-size: 10px;
+  color: var(--medium);
+  text-align: center;
+}
+.credits a { color: inherit; }
+
+/* ---------- Top bar (list and team) ---------- */
+.topbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 12px 16px;
+  color: var(--white);
+}
+
+.topbar__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand__icon { width: 24px; height: 24px; stroke-width: 2.2; }
+.brand__name { margin: 0; flex: 1; font-size: 24px; line-height: 32px; font-weight: 700; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+.chip svg { width: 14px; height: 14px; }
+.chip--static { cursor: default; }
+
+.search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--inner-shadow);
+  color: var(--primary);
+}
+.search svg { width: 14px; height: 14px; stroke-width: 3; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--dark);
+}
+.search input::placeholder { color: var(--medium); }
+
+.round-button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--inner-shadow);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+}
+.icon-button--small svg { width: 16px; height: 16px; stroke-width: 3; }
+.icon-button:disabled { opacity: 0.3; cursor: default; }
+
+/* Step 2 bonus: type filters. */
+.type-filters { display: flex; flex-wrap: wrap; gap: 4px; }
+.type-filters button {
+  padding: 2px 10px;
+  border: 2px solid var(--white);
+  border-radius: 10px;
+  background: var(--type);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.55;
+}
+.type-filters button[aria-pressed="true"] { opacity: 1; }
+
+/* ---------- List ---------- */
+.status { margin: 0 0 12px; text-align: center; color: var(--medium); }
+.status:empty { display: none; }
+.status--error { color: var(--primary); font-weight: 700; }
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  text-align: center;
+}
+.card:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+
+.card__number {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  font-size: 8px;
+  line-height: 12px;
+  color: var(--medium);
+}
+
+.card__image {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 72px;
+  height: 72px;
+  transform: translateX(-50%);
+}
+
+.card__name {
+  display: block;
+  padding: 22px 4px 4px;
+  border-radius: 7px 7px var(--radius) var(--radius);
+  background: var(--background);
+  font-size: 10px;
+}
+
+/* Step 3: a card whose Pokémon is in the team. */
+.card--in-team .card__name { background: var(--primary); color: var(--white); font-weight: 700; }
+
+/* ---------- Detail ---------- */
+.view--detail { position: relative; overflow: hidden; background: var(--type); }
+
+.detail__watermark {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 208px;
+  height: 208px;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1.4;
+}
+
+.detail__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 20px 0;
+  color: var(--white);
+}
+.detail__name { margin: 0; flex: 1; font-size: 24px; line-height: 32px; font-weight: 700; }
+.detail__number { font-weight: 700; }
+
+.detail__hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 176px;
+  padding: 8px 20px 0;
+}
+.detail__image { width: 200px; height: 200px; margin-bottom: -56px; }
+
+.detail__body { display: flex; flex-direction: column; gap: 14px; padding: 60px 20px 16px; }
+
+.types { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 16px; }
+
+.type-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: var(--type);
+  color: var(--white);
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.detail__title {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--type);
+  filter: brightness(0.85);
+}
+
+.facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.facts__item { padding: 0 4px; text-align: center; }
+.facts__item + .facts__item { border-left: 1px solid var(--light); }
+.facts dd { margin: 0; font-size: 10px; line-height: 16px; }
+.facts dt { margin-top: 6px; font-size: 8px; line-height: 12px; color: var(--medium); }
+
+.detail__description { margin: 0; font-size: 10px; line-height: 16px; }
+
+.stats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.stat { display: grid; grid-template-columns: 60px 28px 1fr; align-items: center; gap: 8px; font-size: 10px; }
+.stat__label { white-space: nowrap; padding-right: 8px; border-right: 1px solid var(--light); text-align: right; font-weight: 700; color: var(--type); }
+.stat__bar { height: 4px; border-radius: 4px; background: var(--light); overflow: hidden; }
+/* Bar width is set in JavaScript: fill.style.width = "40%". */
+.stat__fill { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--type); }
+
+.detail__actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- Buttons and messages ---------- */
+.button {
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+.button--outline { border: 2px solid var(--primary); background: var(--white); color: var(--primary); }
+.button:disabled { background: var(--light); color: var(--medium); cursor: not-allowed; }
+
+.toast {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--dark);
+  color: var(--white);
+  font-size: 10px;
+}
+
+/* ---------- My team ---------- */
+.topbar--team { flex-direction: row; align-items: center; gap: 8px; }
+.team { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; }
+
+.slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+.slot {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.slot__image { width: 40px; height: 40px; }
+.slot__text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.slot__number { font-size: 8px; line-height: 12px; color: var(--medium); }
+.slot__name { max-width: 100%; font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot__type { margin-top: 2px; padding: 0 8px; font-size: 8px; line-height: 14px; }
+.slot__remove {
+  align-self: flex-start;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--background);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+/* Empty slot: <li class="slot slot--empty">Emplacement libre</li>. */
+.slot--empty {
+  justify-content: center;
+  box-shadow: none;
+  border: 1.5px dashed var(--light);
+  font-size: 10px;
+  color: var(--medium);
+}
+
+.summary { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: var(--radius); background: var(--background); }
+.summary__title { margin: 0; font-weight: 700; color: var(--primary); }
+.summary__empty { margin: 0; font-size: 10px; color: var(--medium); }
+.summary__types { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; padding: 0; list-style: none; }
+.summary__types .type-pill { padding: 0 8px; font-size: 8px; line-height: 14px; }
+
+.team-form { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.team-form label { font-size: 10px; font-weight: 700; }
+.team-form input { height: 36px; padding: 0 12px; border: 1px solid var(--light); border-radius: var(--radius); }
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 600px) {
+  .view { padding: 8px; }
+  .detail__body { padding-left: 48px; padding-right: 48px; }
+}

@@ -1,0 +1,49 @@
+# Dex 151
+
+Le projet fil rouge des trois jours : un Pokédex des 151 premiers Pokémon, avec une équipe à composer.
+
+- **Lundi (JavaScript)** : récupérer les données, afficher la liste et la fiche, composer l'équipe.
+- **Mardi (PHP)** : la même application servie par PHP, avec une base de données et l'équipe enregistrée.
+- **Mercredi (Git et Docker)** : finitions, puis l'application en conteneurs.
+
+Le design est fourni : tu n'écris que le JavaScript. Tout se passe dans le dossier `js/`.
+
+## Démarrer
+
+1. En haut de cette page, clique sur **Use this template**, puis **Create a new repository** : crée ton propre dépôt `pokedex` sur ton compte GitHub.
+2. Clone **ton** dépôt :
+   ```bash
+   git clone https://github.com/<ton-compte>/pokedex.git
+   cd pokedex
+   code .
+   ```
+3. Ouvre `index.html` dans le navigateur (double-clic, ou l'extension Live Server de VS Code), avec la console ouverte (F12).
+4. Après chaque étape : `git add`, `git commit`, `git push`. C'est l'état de ton dépôt en fin de journée qui compte pour la note du fil rouge.
+
+## Les étapes
+
+Les énoncés sont sur le site de la formation, dans le projet **Dex 151** : une page par étape, avec sa mission et les chapitres utiles. Ton formateur te donne le lien de l'étape du jour.
+
+Dans le code, chaque fonction à écrire porte un `TODO` et un niveau : ★ facile, ★★ moyen, ★★★ difficile. Commence par les ★, puis monte.
+
+**Bloqué ?** Après chaque correction en direct, la solution de l'étape est publiée sur une branche de ce dépôt : `step-1-solution`, `step-2-solution`, `step-3-solution`. Compare avec ton code, ou repars de là. Continuer ton propre code reste le meilleur choix.
+
+## Organisation des fichiers
+
+```
+index.html        les trois vues (liste, fiche, équipe) et les gabarits <template> à cloner
+css/style.css     le design, fourni : tu n'as pas à le modifier
+js/data.js        étape 1 : charger et transformer les données
+js/pokedex.js     étape 2 : la liste, la recherche, le tri, la fiche
+js/team.js        étape 3 : l'équipe
+js/main.js        fourni : le point d'entrée, qui enchaîne le tout
+```
+
+Les données viennent du dépôt [pokedex-data](https://github.com/mickaellambert-training/pokedex-data), qui décrit chaque champ.
+
+## Crédits
+
+- Design adapté du [Pokédex de Ricardo Schiniegoski](https://www.figma.com/community/file/979132880663340794), sous licence CC BY 4.0.
+- Données et images : [PokéAPI](https://pokeapi.co/).
+- Pokémon et les noms des personnages sont des marques de Nintendo, Game Freak et The Pokémon Company. Ce dépôt sert uniquement à l'apprentissage.
+- Code sous licence MIT.
