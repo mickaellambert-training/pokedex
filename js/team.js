@@ -1,5 +1,4 @@
 // Step 3: my team (6 at most, no duplicate, clear messages).
-// Levels: ★ easy, ★★ medium, ★★★ hard.
 
 const TEAM_MAX = 6;
 
@@ -7,34 +6,40 @@ const TEAM_MAX = 6;
 let team = [];
 
 /**
- * ★
  * @param {number} id
- * @returns {boolean}
+ * @returns {boolean} true if the Pokémon is already in the team
  */
 function isInTeam(id) {
-  // TODO
-  return false;
+  return team.includes(id);
 }
 
 /**
- * ★★ Adds a Pokémon if the rules allow it. No DOM here: only return the result.
+ * Adds a Pokémon to the team if the rules allow it.
  * @param {number} id
- * @returns {{ok: boolean, message: string}}
+ * @returns {{ok: boolean, message: string}} the result, with a message to display
  */
 function addToTeam(id) {
-  // TODO
+  const pokemon = allPokemons.find((item) => item.id === id);
+  if (isInTeam(id)) {
+    return { ok: false, message: `${pokemon.name} est déjà dans votre équipe.` };
+  }
+  if (team.length >= TEAM_MAX) {
+    return { ok: false, message: `Équipe complète (${TEAM_MAX}/${TEAM_MAX}) : retirez un Pokémon depuis Mon équipe.` };
+  }
+  team.push(id);
+  return { ok: true, message: `${pokemon.name} rejoint votre équipe !` };
 }
 
 /**
- * ★
+ * Removes a Pokémon from the team.
  * @param {number} id
  */
 function removeFromTeam(id) {
-  // TODO
+  team = team.filter((teamId) => teamId !== id);
 }
 
 /**
- * Provided: shows a message under the detail button (hidden when empty).
+ * Shows a message under the detail button (hidden when empty).
  * @param {string} text
  */
 function showDetailMessage(text) {
@@ -44,26 +49,50 @@ function showDetailMessage(text) {
 }
 
 /**
- * ★★ Sets #team-toggle: "Retirer" (in team), disabled (team full), or "Ajouter".
+ * Sets the detail button state: add, remove, or blocked.
  * @param {Pokemon} pokemon
  */
 function updateTeamButton(pokemon) {
-  // TODO
+  const button = document.querySelector('#team-toggle');
+  button.classList.remove('button--outline');
+  button.disabled = false;
+  showDetailMessage('');
+
+  if (isInTeam(pokemon.id)) {
+    button.textContent = "Dans l'équipe · Retirer";
+    button.classList.add('button--outline');
+  } else if (team.length >= TEAM_MAX) {
+    button.textContent = "Ajouter à l'équipe";
+    button.disabled = true;
+    showDetailMessage(`Équipe complète (${TEAM_MAX}/${TEAM_MAX}) : retirez un Pokémon depuis Mon équipe.`);
+  } else {
+    button.textContent = "Ajouter à l'équipe";
+  }
 }
 
 /**
- * ★★ Builds a filled slot from #slot-template.
+ * Builds a filled slot from #slot-template.
  * @param {Pokemon} pokemon
  * @returns {HTMLLIElement}
  */
 function createSlot(pokemon) {
   const template = document.querySelector('#slot-template');
   const slot = template.content.firstElementChild.cloneNode(true);
-  // TODO
+  const image = slot.querySelector('.slot__image');
+  image.src = pokemon.image;
+  image.alt = '';
+  slot.querySelector('.slot__number').textContent = `#${pokemon.number}`;
+  slot.querySelector('.slot__name').textContent = pokemon.name;
+  const type = slot.querySelector('.slot__type');
+  type.textContent = pokemon.types[0].label;
+  type.dataset.type = pokemon.types[0].key;
+  const remove = slot.querySelector('.slot__remove');
+  remove.dataset.id = pokemon.id;
+  remove.setAttribute('aria-label', `Retirer ${pokemon.name} de l'équipe`);
   return slot;
 }
 
-/** Provided: builds an empty slot. */
+/** Builds an empty slot. */
 function createEmptySlot() {
   const slot = document.createElement('li');
   slot.className = 'slot slot--empty';
@@ -72,21 +101,84 @@ function createEmptySlot() {
 }
 
 /**
- * Bonus ★★★: covered types and average stat total, in #team-summary.
+ * Bonus: team summary (covered types, average stat total).
  * @param {Pokemon[]} members
  */
 function renderSummary(members) {
-  // TODO (bonus)
+  const container = document.querySelector('#team-summary');
+  if (members.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'summary__empty';
+    empty.textContent = 'Ajoutez des Pokémon depuis leur fiche : le résumé apparaîtra ici.';
+    container.replaceChildren(empty);
+    return;
+  }
+
+  // Covered types without duplicates: a Map keeps the first occurrence of each type.
+  const coveredTypes = new Map(members.flatMap((pokemon) => pokemon.types).map((type) => [type.key, type]));
+  const list = document.createElement('ul');
+  list.className = 'summary__types';
+  for (const type of coveredTypes.values()) {
+    const pill = document.createElement('li');
+    pill.className = 'type-pill';
+    pill.dataset.type = type.key;
+    pill.textContent = type.label;
+    list.append(pill);
+  }
+
+  const totals = members.map((pokemon) => pokemon.stats.reduce((sum, stat) => sum + stat.value, 0));
+  const average = Math.round(totals.reduce((sum, total) => sum + total, 0) / totals.length);
+  const line = document.createElement('p');
+  line.className = 'summary__empty';
+  line.innerHTML = 'Moyenne du total des statistiques : <strong></strong>';
+  line.querySelector('strong').textContent = average;
+
+  container.replaceChildren(list, line);
 }
 
-/** ★★★ Updates everything that depends on the team: counters, slots, cards, save button. */
+/** Updates everything that depends on the team: counters, slots, cards, save button. */
 function renderTeam() {
-  // TODO
+  const members = team.map((id) => allPokemons.find((pokemon) => pokemon.id === id));
+
+  document.querySelector('#team-count').textContent = team.length;
+  document.querySelector('#team-count-badge').textContent = team.length;
+
+  const slots = [];
+  for (let index = 0; index < TEAM_MAX; index += 1) {
+    slots.push(members[index] ? createSlot(members[index]) : createEmptySlot());
+  }
+  document.querySelector('#team-slots').replaceChildren(...slots);
+
+  document.querySelectorAll('.card').forEach((card) => {
+    card.classList.toggle('card--in-team', isInTeam(Number(card.dataset.id)));
+  });
+
+  document.querySelector('#team-form button').disabled = team.length === 0;
+  renderSummary(members);
 }
 
-/** ★★ Add/remove button of the detail view, and the × buttons of the team view. */
+/** Wires the team events. */
 function setupTeam() {
-  // TODO
+  document.querySelector('#team-toggle').addEventListener('click', () => {
+    if (isInTeam(currentPokemon.id)) {
+      removeFromTeam(currentPokemon.id);
+      renderTeam();
+      updateTeamButton(currentPokemon);
+      return;
+    }
+    const result = addToTeam(currentPokemon.id);
+    renderTeam();
+    updateTeamButton(currentPokemon);
+    showDetailMessage(result.message);
+  });
+
+  document.querySelector('#team-slots').addEventListener('click', (event) => {
+    const button = event.target.closest('.slot__remove');
+    if (button) {
+      removeFromTeam(Number(button.dataset.id));
+      renderTeam();
+    }
+  });
 
   // On Tuesday, PHP will handle this form. For now, block the submission.
   document.querySelector('#team-form').addEventListener('submit', (event) => {
