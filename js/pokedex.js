@@ -1,5 +1,4 @@
 // Step 2: the list, search, sort, and the detail view.
-// Levels: ★ easy, ★★ medium, ★★★ hard.
 
 /** The 151 clean Pokémon, set by main.js once loaded. */
 let allPokemons = [];
@@ -19,27 +18,35 @@ const searchInput = document.querySelector('#search');
 const sortButton = document.querySelector('#sort');
 
 /**
- * ★ Builds a card from #card-template. Keep the id in card.dataset.id.
+ * Builds a Pokémon card from #card-template.
  * @param {Pokemon} pokemon
  * @returns {HTMLLIElement}
  */
 function createCard(pokemon) {
   const template = document.querySelector('#card-template');
   const item = template.content.firstElementChild.cloneNode(true);
-  // TODO
+  const card = item.querySelector('.card');
+  card.dataset.id = pokemon.id;
+  card.querySelector('.card__number').textContent = `#${pokemon.number}`;
+  card.querySelector('.card__name').textContent = pokemon.name;
+  const image = card.querySelector('.card__image');
+  image.src = pokemon.image;
+  image.alt = '';
+  card.classList.toggle('card--in-team', isInTeam(pokemon.id));
   return item;
 }
 
 /**
- * ★ Renders the cards in #pokemon-list, or a message in #list-status if empty.
+ * Renders the cards in the grid, or a message when the list is empty.
  * @param {Pokemon[]} pokemons
  */
 function renderList(pokemons) {
-  // TODO
+  listElement.replaceChildren(...pokemons.map(createCard));
+  listStatus.textContent = pokemons.length === 0 ? 'Aucun Pokémon ne correspond à votre recherche.' : '';
 }
 
 /**
- * Provided: lowercase, no accents ("Évoli" -> "evoli").
+ * Lowercase, no accents, so that "evoli" matches "Évoli".
  * @param {string} text
  * @returns {string}
  */
@@ -48,29 +55,107 @@ function normalize(text) {
 }
 
 /**
- * ★★ Pokémon matching listState.query, sorted by listState.sort.
+ * Pokémon matching the search, in the requested order.
+ * Matches the name or the number ("25", "025" or "#025").
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
-  // TODO
-  return allPokemons;
+  const query = normalize(listState.query.trim()).replace(/^#/, '');
+  const filtered = allPokemons.filter((pokemon) => {
+    if (query === '') {
+      return true;
+    }
+    return normalize(pokemon.name).includes(query) || pokemon.number.includes(query.padStart(3, '0'));
+  });
+  const sorted = [...filtered];
+  if (listState.sort === 'name') {
+    sorted.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  } else {
+    sorted.sort((a, b) => a.id - b.id);
+  }
+  return sorted;
 }
 
-/** Provided: renders the list from the current state. */
+/** Renders the list from the current state. */
 function refreshList() {
   renderList(getVisiblePokemons());
 }
 
 /**
- * ★★★ Fills the detail view, then calls showView('detail').
- * Keep the Pokémon in currentPokemon and call updateTeamButton(pokemon) (step 3).
+ * Fills the detail view, then shows it.
  * @param {number} id
  */
 function showDetail(id) {
-  // TODO
+  const pokemon = allPokemons.find((item) => item.id === id);
+  if (!pokemon) {
+    return;
+  }
+  currentPokemon = pokemon;
+
+  const view = document.querySelector('#view-detail');
+  view.dataset.type = pokemon.types[0].key;
+
+  document.querySelector('#detail-name').textContent = pokemon.name;
+  document.querySelector('#detail-number').textContent = `#${pokemon.number}`;
+  const image = document.querySelector('#detail-image');
+  image.src = pokemon.image;
+  image.alt = pokemon.name;
+
+  const types = pokemon.types.map((type) => {
+    const item = document.createElement('li');
+    item.className = 'type-pill';
+    item.dataset.type = type.key;
+    item.textContent = type.label;
+    return item;
+  });
+  document.querySelector('#detail-types').replaceChildren(...types);
+
+  document.querySelector('#detail-weight').textContent = pokemon.weight;
+  document.querySelector('#detail-height').textContent = pokemon.height;
+  document.querySelector('#detail-abilities').replaceChildren(
+    ...pokemon.abilities.flatMap((ability, index) => (index === 0 ? [ability] : [document.createElement('br'), ability])),
+  );
+  document.querySelector('#detail-description').textContent = pokemon.description;
+
+  const template = document.querySelector('#stat-template');
+  const stats = pokemon.stats.map((stat) => {
+    const row = template.content.firstElementChild.cloneNode(true);
+    row.querySelector('.stat__label').textContent = stat.label;
+    row.querySelector('.stat__value').textContent = String(stat.value).padStart(3, '0');
+    row.querySelector('.stat__fill').style.width = `${Math.round((stat.value / 255) * 100)}%`;
+    return row;
+  });
+  document.querySelector('#detail-stats').replaceChildren(...stats);
+
+  document.querySelector('#detail-prev').disabled = pokemon.id === 1;
+  document.querySelector('#detail-next').disabled = pokemon.id === allPokemons.length;
+
+  updateTeamButton(pokemon);
+  showView('detail');
 }
 
-/** ★★ Search input, sort button, card clicks (event delegation), previous and next arrows. */
+/** Wires the list and detail view events. */
 function setupList() {
-  // TODO
+  searchInput.addEventListener('input', () => {
+    listState.query = searchInput.value;
+    refreshList();
+  });
+
+  sortButton.addEventListener('click', () => {
+    listState.sort = listState.sort === 'number' ? 'name' : 'number';
+    sortButton.textContent = listState.sort === 'number' ? '#' : 'A';
+    sortButton.setAttribute('aria-label', listState.sort === 'number' ? 'Trier par nom' : 'Trier par numéro');
+    refreshList();
+  });
+
+  // One listener for the 151 cards: event delegation.
+  listElement.addEventListener('click', (event) => {
+    const card = event.target.closest('.card');
+    if (card) {
+      showDetail(Number(card.dataset.id));
+    }
+  });
+
+  document.querySelector('#detail-prev').addEventListener('click', () => showDetail(currentPokemon.id - 1));
+  document.querySelector('#detail-next').addEventListener('click', () => showDetail(currentPokemon.id + 1));
 }
