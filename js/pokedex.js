@@ -18,21 +18,36 @@ const searchInput = document.querySelector('#search');
 const sortButton = document.querySelector('#sort');
 
 /**
- * Builds a Pokémon card from #card-template.
+ * Builds the card of a Pokémon: <li><button class="card">…</button></li>.
  * @param {Pokemon} pokemon
  * @returns {HTMLLIElement}
  */
 function createCard(pokemon) {
-  const template = document.querySelector('#card-template');
-  const item = template.content.firstElementChild.cloneNode(true);
-  const card = item.querySelector('.card');
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'card';
   card.dataset.id = pokemon.id;
-  card.querySelector('.card__number').textContent = `#${pokemon.number}`;
-  card.querySelector('.card__name').textContent = pokemon.name;
-  const image = card.querySelector('.card__image');
+  card.classList.toggle('card--in-team', isInTeam(pokemon.id));
+
+  const number = document.createElement('span');
+  number.className = 'card__number';
+  number.textContent = `#${pokemon.number}`;
+
+  const image = document.createElement('img');
+  image.className = 'card__image';
   image.src = pokemon.image;
   image.alt = '';
-  card.classList.toggle('card--in-team', isInTeam(pokemon.id));
+  image.width = 72;
+  image.height = 72;
+  image.loading = 'lazy';
+
+  const name = document.createElement('span');
+  name.className = 'card__name';
+  name.textContent = pokemon.name;
+
+  card.append(number, image, name);
+  const item = document.createElement('li');
+  item.append(card);
   return item;
 }
 
@@ -117,12 +132,26 @@ function showDetail(id) {
   );
   document.querySelector('#detail-description').textContent = pokemon.description;
 
-  const template = document.querySelector('#stat-template');
   const stats = pokemon.stats.map((stat) => {
-    const row = template.content.firstElementChild.cloneNode(true);
-    row.querySelector('.stat__label').textContent = stat.label;
-    row.querySelector('.stat__value').textContent = String(stat.value).padStart(3, '0');
-    row.querySelector('.stat__fill').style.width = `${Math.round((stat.value / 255) * 100)}%`;
+    const row = document.createElement('li');
+    row.className = 'stat';
+
+    const label = document.createElement('span');
+    label.className = 'stat__label';
+    label.textContent = stat.label;
+
+    const value = document.createElement('span');
+    value.className = 'stat__value';
+    value.textContent = String(stat.value).padStart(3, '0');
+
+    const bar = document.createElement('span');
+    bar.className = 'stat__bar';
+    const fill = document.createElement('span');
+    fill.className = 'stat__fill';
+    fill.style.width = `${Math.round((stat.value / 255) * 100)}%`;
+    bar.append(fill);
+
+    row.append(label, value, bar);
     return row;
   });
   document.querySelector('#detail-stats').replaceChildren(...stats);
