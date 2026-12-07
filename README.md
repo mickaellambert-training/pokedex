@@ -18,7 +18,7 @@ Le design est fourni : tu n'écris que le JavaScript. Tout se passe dans le doss
    code .
    ```
 3. Ouvre `index.html` dans le navigateur (double-clic, ou l'extension Live Server de VS Code), avec la console ouverte (F12).
-4. Après chaque étape : `git add`, `git commit`, `git push`. C'est l'état de ton dépôt en fin de journée qui compte pour la note du fil rouge.
+4. Un commit dès qu'une fonction marche, et un `git push` après chaque commit : ton travail est à l'abri, et c'est l'état de ton dépôt en fin de journée qui compte pour la note du fil rouge.
 
 ## Les étapes
 
@@ -32,7 +32,15 @@ Ouvre `tests.html` dans le navigateur, à côté d'`index.html` : chaque test di
 
 Les tests vérifient les fonctions qui calculent (données, recherche, règles de l'équipe). L'affichage se vérifie à l'écran, dans `index.html`. Ne modifie pas les tests pour les faire passer : modifie ton code.
 
-**Bloqué ?** Après chaque correction en direct, la solution de l'étape est publiée sur une branche de ce dépôt : `step-1-solution`, `step-2-solution`, `step-3-solution`. Compare avec ton code, ou repars de là. Continuer ton propre code reste le meilleur choix.
+**Bloqué ?** Après chaque correction en direct, la solution de l'étape est sur une branche de ce dépôt : `step-1-solution`, `step-2-solution`, `step-3-solution`. Pour remplacer seulement le fichier de l'étape, sans toucher au reste de ton code :
+
+```bash
+git remote add starter https://github.com/mickaellambert-training/pokedex.git   # une seule fois
+git fetch starter
+git checkout starter/step-1-solution -- js/data.js
+```
+
+(`step-2-solution` et `js/pokedex.js` pour l'étape 2, `step-3-solution` et `js/team.js` pour l'étape 3.) Sans Git, chaque solution se télécharge aussi en zip : [étape 1](https://github.com/mickaellambert-training/pokedex/archive/refs/heads/step-1-solution.zip), [étape 2](https://github.com/mickaellambert-training/pokedex/archive/refs/heads/step-2-solution.zip), [étape 3](https://github.com/mickaellambert-training/pokedex/archive/refs/heads/step-3-solution.zip).
 
 ## Organisation des fichiers
 
