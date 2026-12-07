@@ -71,24 +71,46 @@ function updateTeamButton(pokemon) {
 }
 
 /**
- * Builds a filled slot from #slot-template.
+ * Builds a filled team slot: <li class="slot">…</li>.
  * @param {Pokemon} pokemon
  * @returns {HTMLLIElement}
  */
 function createSlot(pokemon) {
-  const template = document.querySelector('#slot-template');
-  const slot = template.content.firstElementChild.cloneNode(true);
-  const image = slot.querySelector('.slot__image');
+  const slot = document.createElement('li');
+  slot.className = 'slot';
+
+  const image = document.createElement('img');
+  image.className = 'slot__image';
   image.src = pokemon.image;
   image.alt = '';
-  slot.querySelector('.slot__number').textContent = `#${pokemon.number}`;
-  slot.querySelector('.slot__name').textContent = pokemon.name;
-  const type = slot.querySelector('.slot__type');
+  image.width = 40;
+  image.height = 40;
+
+  const number = document.createElement('span');
+  number.className = 'slot__number';
+  number.textContent = `#${pokemon.number}`;
+
+  const name = document.createElement('span');
+  name.className = 'slot__name';
+  name.textContent = pokemon.name;
+
+  const type = document.createElement('span');
+  type.className = 'slot__type type-pill';
   type.textContent = pokemon.types[0].label;
   type.dataset.type = pokemon.types[0].key;
-  const remove = slot.querySelector('.slot__remove');
+
+  const text = document.createElement('span');
+  text.className = 'slot__text';
+  text.append(number, name, type);
+
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'slot__remove';
+  remove.textContent = '×';
   remove.dataset.id = pokemon.id;
   remove.setAttribute('aria-label', `Retirer ${pokemon.name} de l'équipe`);
+
+  slot.append(image, text, remove);
   return slot;
 }
 

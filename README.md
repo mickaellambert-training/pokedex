@@ -24,7 +24,7 @@ Le design est fourni : tu n'écris que le JavaScript. Tout se passe dans le doss
 
 Les énoncés sont sur le site de la formation, dans le projet **Dex 151** : une page par étape, avec sa mission et les chapitres utiles. Ton formateur te donne le lien de l'étape du jour.
 
-Dans le code, chaque fonction à écrire porte un `TODO` et un niveau : ★ facile, ★★ moyen, ★★★ difficile. Commence par les ★, puis monte.
+Dans le code, chaque fonction à écrire porte un `TODO` avec son niveau (★ facile, ★★ moyen, ★★★ difficile) et la section de la page de l'étape où se trouve sa consigne.
 
 ## Les tests
 
@@ -37,7 +37,7 @@ Les tests vérifient les fonctions qui calculent (données, recherche, règles d
 ## Organisation des fichiers
 
 ```
-index.html        les trois vues (liste, fiche, équipe) et les gabarits <template> à cloner
+index.html        les trois vues (liste, fiche, équipe)
 css/style.css     le design, fourni : tu n'as pas à le modifier
 js/data.js        étape 1 : charger et transformer les données
 js/pokedex.js     étape 2 : la liste, la recherche, le tri, la fiche
