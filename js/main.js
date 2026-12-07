@@ -28,7 +28,7 @@ async function start() {
   } catch (error) {
     console.error(error);
     status.textContent = 'Impossible de charger les Pokémon. Vérifiez votre connexion, puis rechargez la page.';
-    status.classList.add('status--error');
+    status.classList.add('status-error');
     return;
   }
   setupList();

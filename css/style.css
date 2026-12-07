@@ -40,8 +40,8 @@
 /* Light types need dark text to keep enough contrast. */
 .type-pill:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]),
 .type-filters button:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]),
-.view--detail:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]) .detail__header,
-.view--detail:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]) .detail__hero .icon-button {
+.view-detail:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]) .detail-header,
+.view-detail:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]) .detail-hero .icon-button {
   color: var(--dark);
 }
 
@@ -129,11 +129,11 @@ svg {
   color: var(--white);
 }
 
-.topbar__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand__icon { width: 24px; height: 24px; stroke-width: 2.2; }
-.brand__name { margin: 0; flex: 1; font-size: 24px; line-height: 32px; font-weight: 700; }
+.brand-icon { width: 24px; height: 24px; stroke-width: 2.2; }
+.brand-name { margin: 0; flex: 1; font-size: 24px; line-height: 32px; font-weight: 700; }
 
 .chip {
   display: inline-flex;
@@ -149,7 +149,7 @@ svg {
   font-weight: 700;
 }
 .chip svg { width: 14px; height: 14px; }
-.chip--static { cursor: default; }
+.chip-static { cursor: default; }
 
 .search {
   flex: 1;
@@ -197,7 +197,7 @@ svg {
   background: transparent;
   color: var(--white);
 }
-.icon-button--small svg { width: 16px; height: 16px; stroke-width: 3; }
+.icon-button-small svg { width: 16px; height: 16px; stroke-width: 3; }
 .icon-button:disabled { opacity: 0.3; cursor: default; }
 
 /* Step 2 bonus: type filters. */
@@ -217,7 +217,7 @@ svg {
 /* ---------- List ---------- */
 .status { margin: 0 0 12px; text-align: center; color: var(--medium); }
 .status:empty { display: none; }
-.status--error { color: var(--primary); font-weight: 700; }
+.status-error { color: var(--primary); font-weight: 700; }
 
 .grid {
   list-style: none;
@@ -245,7 +245,7 @@ svg {
 }
 .card:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
 
-.card__number {
+.card-number {
   position: absolute;
   top: 4px;
   right: 8px;
@@ -254,7 +254,7 @@ svg {
   color: var(--medium);
 }
 
-.card__image {
+.card-image {
   position: absolute;
   left: 50%;
   top: 10px;
@@ -263,7 +263,7 @@ svg {
   transform: translateX(-50%);
 }
 
-.card__name {
+.card-name {
   display: block;
   padding: 22px 4px 4px;
   border-radius: 7px 7px var(--radius) var(--radius);
@@ -272,12 +272,12 @@ svg {
 }
 
 /* Step 3: a card whose Pokémon is in the team. */
-.card--in-team .card__name { background: var(--primary); color: var(--white); font-weight: 700; }
+.card-in-team .card-name { background: var(--primary); color: var(--white); font-weight: 700; }
 
 /* ---------- Detail ---------- */
-.view--detail { position: relative; overflow: hidden; background: var(--type); }
+.view-detail { position: relative; overflow: hidden; background: var(--type); }
 
-.detail__watermark {
+.detail-watermark {
   position: absolute;
   right: 8px;
   top: 8px;
@@ -287,7 +287,7 @@ svg {
   stroke-width: 1.4;
 }
 
-.detail__header {
+.detail-header {
   position: relative;
   display: flex;
   align-items: center;
@@ -295,10 +295,10 @@ svg {
   padding: 20px 20px 0;
   color: var(--white);
 }
-.detail__name { margin: 0; flex: 1; font-size: 24px; line-height: 32px; font-weight: 700; }
-.detail__number { font-weight: 700; }
+.detail-name { margin: 0; flex: 1; font-size: 24px; line-height: 32px; font-weight: 700; }
+.detail-number { font-weight: 700; }
 
-.detail__hero {
+.detail-hero {
   position: relative;
   z-index: 1;
   display: flex;
@@ -307,9 +307,9 @@ svg {
   height: 176px;
   padding: 8px 20px 0;
 }
-.detail__image { width: 200px; height: 200px; margin-bottom: -56px; }
+.detail-image { width: 200px; height: 200px; margin-bottom: -56px; }
 
-.detail__body { display: flex; flex-direction: column; gap: 14px; padding: 60px 20px 16px; }
+.detail-body { display: flex; flex-direction: column; gap: 14px; padding: 60px 20px 16px; }
 
 .types { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 16px; }
 
@@ -324,7 +324,7 @@ svg {
   font-weight: 700;
 }
 
-.detail__title {
+.detail-title {
   margin: 0;
   text-align: center;
   font-size: 14px;
@@ -335,23 +335,23 @@ svg {
 }
 
 .facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.facts__item { padding: 0 4px; text-align: center; }
-.facts__item + .facts__item { border-left: 1px solid var(--light); }
+.facts-item { padding: 0 4px; text-align: center; }
+.facts-item + .facts-item { border-left: 1px solid var(--light); }
 .facts dd { margin: 0; font-size: 10px; line-height: 16px; }
 /* Abilities: one per line, separated by \n in textContent. */
 #detail-abilities { white-space: pre-line; }
 .facts dt { margin-top: 6px; font-size: 8px; line-height: 12px; color: var(--medium); }
 
-.detail__description { margin: 0; font-size: 10px; line-height: 16px; }
+.detail-description { margin: 0; font-size: 10px; line-height: 16px; }
 
 .stats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .stat { display: grid; grid-template-columns: 60px 28px 1fr; align-items: center; gap: 8px; font-size: 10px; }
-.stat__label { white-space: nowrap; padding-right: 8px; border-right: 1px solid var(--light); text-align: right; font-weight: 700; color: var(--type); }
-.stat__bar { height: 4px; border-radius: 4px; background: var(--light); overflow: hidden; }
+.stat-label { white-space: nowrap; padding-right: 8px; border-right: 1px solid var(--light); text-align: right; font-weight: 700; color: var(--type); }
+.stat-bar { height: 4px; border-radius: 4px; background: var(--light); overflow: hidden; }
 /* Bar width is set in JavaScript: fill.style.width = "40%". */
-.stat__fill { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--type); }
+.stat-fill { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--type); }
 
-.detail__actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.detail-actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 
 /* ---------- Buttons and messages ---------- */
 .button {
@@ -363,7 +363,7 @@ svg {
   font-size: 14px;
   font-weight: 700;
 }
-.button--outline { border: 2px solid var(--primary); background: var(--white); color: var(--primary); }
+.button-outline { border: 2px solid var(--primary); background: var(--white); color: var(--primary); }
 .button:disabled { background: var(--light); color: var(--medium); cursor: not-allowed; }
 
 .toast {
@@ -376,7 +376,7 @@ svg {
 }
 
 /* ---------- My team ---------- */
-.topbar--team { flex-direction: row; align-items: center; gap: 8px; }
+.topbar-team { flex-direction: row; align-items: center; gap: 8px; }
 .team { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; }
 
 .slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -391,12 +391,12 @@ svg {
   background: var(--white);
   box-shadow: var(--shadow);
 }
-.slot__image { width: 40px; height: 40px; }
-.slot__text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.slot__number { font-size: 8px; line-height: 12px; color: var(--medium); }
-.slot__name { max-width: 100%; font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.slot__type { margin-top: 2px; padding: 0 8px; font-size: 8px; line-height: 14px; }
-.slot__remove {
+.slot-image { width: 40px; height: 40px; }
+.slot-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.slot-number { font-size: 8px; line-height: 12px; color: var(--medium); }
+.slot-name { max-width: 100%; font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot-type { margin-top: 2px; padding: 0 8px; font-size: 8px; line-height: 14px; }
+.slot-remove {
   align-self: flex-start;
   width: 24px;
   height: 24px;
@@ -407,8 +407,8 @@ svg {
   line-height: 24px;
 }
 
-/* Empty slot: <li class="slot slot--empty">Emplacement libre</li>. */
-.slot--empty {
+/* Empty slot: <li class="slot slot-empty">Emplacement libre</li>. */
+.slot-empty {
   justify-content: center;
   box-shadow: none;
   border: 1.5px dashed var(--light);
@@ -417,10 +417,10 @@ svg {
 }
 
 .summary { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: var(--radius); background: var(--background); }
-.summary__title { margin: 0; font-weight: 700; color: var(--primary); }
-.summary__empty { margin: 0; font-size: 10px; color: var(--medium); }
-.summary__types { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; padding: 0; list-style: none; }
-.summary__types .type-pill { padding: 0 8px; font-size: 8px; line-height: 14px; }
+.summary-title { margin: 0; font-weight: 700; color: var(--primary); }
+.summary-empty { margin: 0; font-size: 10px; color: var(--medium); }
+.summary-types { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; padding: 0; list-style: none; }
+.summary-types .type-pill { padding: 0 8px; font-size: 8px; line-height: 14px; }
 
 .team-form { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 .team-form label { font-size: 10px; font-weight: 700; }
@@ -429,5 +429,5 @@ svg {
 /* ---------- Larger screens ---------- */
 @media (min-width: 600px) {
   .view { padding: 8px; }
-  .detail__body { padding-left: 48px; padding-right: 48px; }
+  .detail-body { padding-left: 48px; padding-right: 48px; }
 }
