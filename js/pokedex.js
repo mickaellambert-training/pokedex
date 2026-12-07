@@ -19,15 +19,12 @@ const searchInput = document.querySelector('#search');
 const sortButton = document.querySelector('#sort');
 
 /**
- * ★ Builds a card from #card-template. Keep the id in card.dataset.id.
+ * ★ Builds the card of a Pokémon: <li><button class="card">…</button></li>.
  * @param {Pokemon} pokemon
  * @returns {HTMLLIElement}
  */
 function createCard(pokemon) {
-  const template = document.querySelector('#card-template');
-  const item = template.content.firstElementChild.cloneNode(true);
-  // TODO
-  return item;
+  // TODO ★ Instructions: step 2 page, section "createCard".
 }
 
 /**
@@ -35,7 +32,7 @@ function createCard(pokemon) {
  * @param {Pokemon[]} pokemons
  */
 function renderList(pokemons) {
-  // TODO
+  // TODO ★ Instructions: step 2 page, section "renderList".
 }
 
 /**
@@ -52,7 +49,7 @@ function normalize(text) {
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
-  // TODO
+  // TODO ★★ Instructions: step 2 page, section "getVisiblePokemons".
   return allPokemons;
 }
 
@@ -67,10 +64,10 @@ function refreshList() {
  * @param {number} id
  */
 function showDetail(id) {
-  // TODO
+  // TODO ★★★ Instructions: step 2 page, section "showDetail".
 }
 
 /** ★★ Search input, sort button, card clicks (event delegation), previous and next arrows. */
 function setupList() {
-  // TODO
+  // TODO ★★ Instructions: step 2 page, section "setupList".
 }

@@ -12,7 +12,7 @@ let team = [];
  * @returns {boolean}
  */
 function isInTeam(id) {
-  // TODO
+  // TODO ★ Instructions: step 3 page, section "isInTeam".
   return false;
 }
 
@@ -22,7 +22,7 @@ function isInTeam(id) {
  * @returns {{ok: boolean, message: string}}
  */
 function addToTeam(id) {
-  // TODO
+  // TODO ★★ Instructions: step 3 page, section "addToTeam".
 }
 
 /**
@@ -30,7 +30,7 @@ function addToTeam(id) {
  * @param {number} id
  */
 function removeFromTeam(id) {
-  // TODO
+  // TODO ★ Instructions: step 3 page, section "removeFromTeam".
 }
 
 /**
@@ -48,19 +48,16 @@ function showDetailMessage(text) {
  * @param {Pokemon} pokemon
  */
 function updateTeamButton(pokemon) {
-  // TODO
+  // TODO ★★ Instructions: step 3 page, section "updateTeamButton".
 }
 
 /**
- * ★★ Builds a filled slot from #slot-template.
+ * ★★ Builds a filled team slot: <li class="slot">…</li>.
  * @param {Pokemon} pokemon
  * @returns {HTMLLIElement}
  */
 function createSlot(pokemon) {
-  const template = document.querySelector('#slot-template');
-  const slot = template.content.firstElementChild.cloneNode(true);
-  // TODO
-  return slot;
+  // TODO ★★ Instructions: step 3 page, section "createSlot".
 }
 
 /** Provided: builds an empty slot. */
@@ -76,17 +73,17 @@ function createEmptySlot() {
  * @param {Pokemon[]} members
  */
 function renderSummary(members) {
-  // TODO (bonus)
+  // TODO Bonus ★★★ Instructions: step 3 page, section "renderSummary".
 }
 
 /** ★★★ Updates everything that depends on the team: counters, slots, cards, save button. */
 function renderTeam() {
-  // TODO
+  // TODO ★★★ Instructions: step 3 page, section "renderTeam".
 }
 
 /** ★★ Add/remove button of the detail view, and the × buttons of the team view. */
 function setupTeam() {
-  // TODO
+  // TODO ★★ Instructions: step 3 page, section "setupTeam".
 
   // On Tuesday, PHP will handle this form. For now, block the submission.
   document.querySelector('#team-form').addEventListener('submit', (event) => {
