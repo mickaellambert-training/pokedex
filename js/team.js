@@ -54,13 +54,13 @@ function showDetailMessage(text) {
  */
 function updateTeamButton(pokemon) {
   const button = document.querySelector('#team-toggle');
-  button.classList.remove('button--outline');
+  button.classList.remove('button-outline');
   button.disabled = false;
   showDetailMessage('');
 
   if (isInTeam(pokemon.id)) {
     button.textContent = "Dans l'équipe · Retirer";
-    button.classList.add('button--outline');
+    button.classList.add('button-outline');
   } else if (team.length >= TEAM_MAX) {
     button.textContent = "Ajouter à l'équipe";
     button.disabled = true;
@@ -80,32 +80,32 @@ function createSlot(pokemon) {
   slot.className = 'slot';
 
   const image = document.createElement('img');
-  image.className = 'slot__image';
+  image.className = 'slot-image';
   image.src = pokemon.image;
   image.alt = '';
   image.width = 40;
   image.height = 40;
 
   const number = document.createElement('span');
-  number.className = 'slot__number';
+  number.className = 'slot-number';
   number.textContent = `#${pokemon.number}`;
 
   const name = document.createElement('span');
-  name.className = 'slot__name';
+  name.className = 'slot-name';
   name.textContent = pokemon.name;
 
   const type = document.createElement('span');
-  type.className = 'slot__type type-pill';
+  type.className = 'slot-type type-pill';
   type.textContent = pokemon.types[0].label;
   type.dataset.type = pokemon.types[0].key;
 
   const text = document.createElement('span');
-  text.className = 'slot__text';
+  text.className = 'slot-text';
   text.append(number, name, type);
 
   const remove = document.createElement('button');
   remove.type = 'button';
-  remove.className = 'slot__remove';
+  remove.className = 'slot-remove';
   remove.textContent = '×';
   remove.dataset.id = pokemon.id;
   remove.setAttribute('aria-label', `Retirer ${pokemon.name} de l'équipe`);
@@ -117,7 +117,7 @@ function createSlot(pokemon) {
 /** Builds an empty slot. */
 function createEmptySlot() {
   const slot = document.createElement('li');
-  slot.className = 'slot slot--empty';
+  slot.className = 'slot slot-empty';
   slot.textContent = 'Emplacement libre';
   return slot;
 }
@@ -130,7 +130,7 @@ function renderSummary(members) {
   const container = document.querySelector('#team-summary');
   if (members.length === 0) {
     const empty = document.createElement('p');
-    empty.className = 'summary__empty';
+    empty.className = 'summary-empty';
     empty.textContent = 'Ajoutez des Pokémon depuis leur fiche : le résumé apparaîtra ici.';
     container.replaceChildren(empty);
     return;
@@ -139,7 +139,7 @@ function renderSummary(members) {
   // Covered types without duplicates: a Map keeps the first occurrence of each type.
   const coveredTypes = new Map(members.flatMap((pokemon) => pokemon.types).map((type) => [type.key, type]));
   const list = document.createElement('ul');
-  list.className = 'summary__types';
+  list.className = 'summary-types';
   for (const type of coveredTypes.values()) {
     const pill = document.createElement('li');
     pill.className = 'type-pill';
@@ -151,7 +151,7 @@ function renderSummary(members) {
   const totals = members.map((pokemon) => pokemon.stats.reduce((sum, stat) => sum + stat.value, 0));
   const average = Math.round(totals.reduce((sum, total) => sum + total, 0) / totals.length);
   const line = document.createElement('p');
-  line.className = 'summary__empty';
+  line.className = 'summary-empty';
   line.innerHTML = 'Moyenne du total des statistiques : <strong></strong>';
   line.querySelector('strong').textContent = average;
 
@@ -172,7 +172,7 @@ function renderTeam() {
   document.querySelector('#team-slots').replaceChildren(...slots);
 
   document.querySelectorAll('.card').forEach((card) => {
-    card.classList.toggle('card--in-team', isInTeam(Number(card.dataset.id)));
+    card.classList.toggle('card-in-team', isInTeam(Number(card.dataset.id)));
   });
 
   document.querySelector('#team-form button').disabled = team.length === 0;
@@ -195,7 +195,7 @@ function setupTeam() {
   });
 
   document.querySelector('#team-slots').addEventListener('click', (event) => {
-    const button = event.target.closest('.slot__remove');
+    const button = event.target.closest('.slot-remove');
     if (button) {
       removeFromTeam(Number(button.dataset.id));
       renderTeam();

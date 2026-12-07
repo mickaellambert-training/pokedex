@@ -27,14 +27,14 @@ function createCard(pokemon) {
   card.type = 'button';
   card.className = 'card';
   card.dataset.id = pokemon.id;
-  card.classList.toggle('card--in-team', isInTeam(pokemon.id));
+  card.classList.toggle('card-in-team', isInTeam(pokemon.id));
 
   const number = document.createElement('span');
-  number.className = 'card__number';
+  number.className = 'card-number';
   number.textContent = `#${pokemon.number}`;
 
   const image = document.createElement('img');
-  image.className = 'card__image';
+  image.className = 'card-image';
   image.src = pokemon.image;
   image.alt = '';
   image.width = 72;
@@ -42,7 +42,7 @@ function createCard(pokemon) {
   image.loading = 'lazy';
 
   const name = document.createElement('span');
-  name.className = 'card__name';
+  name.className = 'card-name';
   name.textContent = pokemon.name;
 
   card.append(number, image, name);
@@ -136,17 +136,17 @@ function showDetail(id) {
     row.className = 'stat';
 
     const label = document.createElement('span');
-    label.className = 'stat__label';
+    label.className = 'stat-label';
     label.textContent = stat.label;
 
     const value = document.createElement('span');
-    value.className = 'stat__value';
+    value.className = 'stat-value';
     value.textContent = String(stat.value).padStart(3, '0');
 
     const bar = document.createElement('span');
-    bar.className = 'stat__bar';
+    bar.className = 'stat-bar';
     const fill = document.createElement('span');
-    fill.className = 'stat__fill';
+    fill.className = 'stat-fill';
     fill.style.width = `${Math.round((stat.value / 255) * 100)}%`;
     bar.append(fill);
 
