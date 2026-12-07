@@ -63,7 +63,7 @@ function createSlot(pokemon) {
 /** Provided: builds an empty slot. */
 function createEmptySlot() {
   const slot = document.createElement('li');
-  slot.className = 'slot slot--empty';
+  slot.className = 'slot slot-empty';
   slot.textContent = 'Emplacement libre';
   return slot;
 }
