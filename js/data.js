@@ -19,7 +19,7 @@ const STAT_LABELS = {
  * @returns {Promise<any>}
  */
 async function fetchJson(fileName) {
-  // TODO
+  // TODO ★★ Instructions: step 1 page, section "fetchJson".
 }
 
 /**
@@ -28,7 +28,7 @@ async function fetchJson(fileName) {
  * @returns {string}
  */
 function formatNumber(id) {
-  // TODO
+  // TODO ★ Instructions: step 1 page, section "formatNumber".
 }
 
 /**
@@ -37,7 +37,7 @@ function formatNumber(id) {
  * @returns {string}
  */
 function getFrenchName(names) {
-  // TODO
+  // TODO ★ Instructions: step 1 page, section "getFrenchName".
 }
 
 /**
@@ -46,7 +46,7 @@ function getFrenchName(names) {
  * @returns {string}
  */
 function formatHeight(decimeters) {
-  // TODO
+  // TODO ★★ Instructions: step 1 page, section "formatHeight".
 }
 
 /**
@@ -55,7 +55,7 @@ function formatHeight(decimeters) {
  * @returns {string}
  */
 function formatWeight(hectograms) {
-  // TODO
+  // TODO ★★ Instructions: step 1 page, section "formatWeight".
 }
 
 /**
@@ -64,7 +64,7 @@ function formatWeight(hectograms) {
  * @returns {string}
  */
 function getDescription(entries) {
-  // TODO
+  // TODO ★★ Instructions: step 1 page, section "getDescription".
 }
 
 /**
@@ -73,7 +73,7 @@ function getDescription(entries) {
  * @returns {Record<string, string>}
  */
 function toFrenchLabels(list) {
-  // TODO
+  // TODO ★★★ Instructions: step 1 page, section "toFrenchLabels".
 }
 
 /**
@@ -84,6 +84,7 @@ function toFrenchLabels(list) {
  * @returns {Pokemon}
  */
 function toPokemon(raw, typeLabels, abilityLabels) {
+  // TODO ★★★ Instructions: step 1 page, section "toPokemon". Fill each field below.
   return {
     id: raw.id,
     number: '', // TODO
@@ -103,7 +104,7 @@ function toPokemon(raw, typeLabels, abilityLabels) {
  * @returns {Promise<Pokemon[]>}
  */
 async function loadPokedex() {
-  // TODO
+  // TODO ★★★ Instructions: step 1 page, section "loadPokedex".
   return [];
 }
 
