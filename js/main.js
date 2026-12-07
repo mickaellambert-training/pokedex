@@ -34,6 +34,9 @@ async function start() {
   setupList();
   setupTeam();
   refreshList();
+  if (allPokemons.length > 0 && listElement.children.length === 0) {
+    status.textContent = `${allPokemons.length} Pokémon chargés : l'étape 1 marche. Leur affichage, c'est l'étape 2, dans js/pokedex.js.`;
+  }
 }
 
 start();

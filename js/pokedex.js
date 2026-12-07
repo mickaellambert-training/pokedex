@@ -127,9 +127,8 @@ function showDetail(id) {
 
   document.querySelector('#detail-weight').textContent = pokemon.weight;
   document.querySelector('#detail-height').textContent = pokemon.height;
-  document.querySelector('#detail-abilities').replaceChildren(
-    ...pokemon.abilities.flatMap((ability, index) => (index === 0 ? [ability] : [document.createElement('br'), ability])),
-  );
+  // One per line: the CSS keeps the line breaks (white-space: pre-line).
+  document.querySelector('#detail-abilities').textContent = pokemon.abilities.join('\n');
   document.querySelector('#detail-description').textContent = pokemon.description;
 
   const stats = pokemon.stats.map((stat) => {
