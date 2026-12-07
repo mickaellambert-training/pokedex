@@ -52,12 +52,12 @@ function updateTeamButton(pokemon) {
 }
 
 /**
- * ★★ Builds a filled team slot: <li class="slot">…</li>.
+ * ★★★ Builds a filled team slot: <li class="slot">…</li>.
  * @param {Pokemon} pokemon
  * @returns {HTMLLIElement}
  */
 function createSlot(pokemon) {
-  // TODO ★★ Instructions: step 3 page, section "createSlot".
+  // TODO ★★★ Instructions: step 3 page, section "createSlot".
 }
 
 /** Provided: builds an empty slot. */

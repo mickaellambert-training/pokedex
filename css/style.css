@@ -338,6 +338,8 @@ svg {
 .facts__item { padding: 0 4px; text-align: center; }
 .facts__item + .facts__item { border-left: 1px solid var(--light); }
 .facts dd { margin: 0; font-size: 10px; line-height: 16px; }
+/* Abilities: one per line, separated by \n in textContent. */
+#detail-abilities { white-space: pre-line; }
 .facts dt { margin-top: 6px; font-size: 8px; line-height: 12px; color: var(--medium); }
 
 .detail__description { margin: 0; font-size: 10px; line-height: 16px; }
