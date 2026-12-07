@@ -119,11 +119,9 @@ function toFrenchLabels(list) {
  * @returns {Promise<Pokemon[]>}
  */
 async function loadPokedex() {
-  const [rawPokemons, types, abilities] = await Promise.all([
-    fetchJson('pokemons.json'),
-    fetchJson('types.json'),
-    fetchJson('abilities.json'),
-  ]);
+  const rawPokemons = await fetchJson('pokemons.json');
+  const types = await fetchJson('types.json');
+  const abilities = await fetchJson('abilities.json');
   const typeLabels = toFrenchLabels(types);
   const abilityLabels = toFrenchLabels(abilities);
   return rawPokemons.map((raw) => toPokemon(raw, typeLabels, abilityLabels));
