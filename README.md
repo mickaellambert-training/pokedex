@@ -26,6 +26,12 @@ Les énoncés sont sur le site de la formation, dans le projet **Dex 151** : une
 
 Dans le code, chaque fonction à écrire porte un `TODO` et un niveau : ★ facile, ★★ moyen, ★★★ difficile. Commence par les ★, puis monte.
 
+## Les tests
+
+Ouvre `tests.html` dans le navigateur, à côté d'`index.html` : chaque test dit `OK` ou `À FAIRE`, avec la valeur attendue et celle que ta fonction renvoie. Au départ, presque tout est à faire ; recharge la page après chaque fonction écrite. `tests.html?step=1` n'affiche que les tests de l'étape 1.
+
+Les tests vérifient les fonctions qui calculent (données, recherche, règles de l'équipe). L'affichage se vérifie à l'écran, dans `index.html`. Ne modifie pas les tests pour les faire passer : modifie ton code.
+
 **Bloqué ?** Après chaque correction en direct, la solution de l'étape est publiée sur une branche de ce dépôt : `step-1-solution`, `step-2-solution`, `step-3-solution`. Compare avec ton code, ou repars de là. Continuer ton propre code reste le meilleur choix.
 
 ## Organisation des fichiers
@@ -37,6 +43,8 @@ js/data.js        étape 1 : charger et transformer les données
 js/pokedex.js     étape 2 : la liste, la recherche, le tri, la fiche
 js/team.js        étape 3 : l'équipe
 js/main.js        fourni : le point d'entrée, qui enchaîne le tout
+tests.html        les tests, à ouvrir dans le navigateur
+tests/            le lanceur et les tests de chaque étape, fournis
 ```
 
 Les données viennent du dépôt [pokedex-data](https://github.com/mickaellambert-training/pokedex-data), qui décrit chaque champ.
