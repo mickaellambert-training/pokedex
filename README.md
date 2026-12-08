@@ -1,4 +1,4 @@
-# Dex 151
+# Pokédex
 
 Le projet fil rouge des trois jours : un Pokédex des 151 premiers Pokémon, avec une équipe à composer.
 
@@ -22,7 +22,7 @@ Le design est fourni : tu n'écris que le JavaScript. Tout se passe dans le doss
 
 ## Les étapes
 
-Les énoncés sont sur le site de la formation, dans le projet **Dex 151** : une page par étape, avec sa mission et les chapitres utiles. Ton formateur te donne le lien de l'étape du jour.
+Les énoncés sont sur le site de la formation, dans le projet **Pokédex** : une page par étape, avec sa mission et les chapitres utiles. Ton formateur te donne le lien de l'étape du jour.
 
 Dans le code, chaque fonction à écrire porte un `TODO` avec son niveau (★ facile, ★★ moyen, ★★★ difficile) et la section de la page de l'étape où se trouve sa consigne.
 
