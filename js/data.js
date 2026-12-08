@@ -74,7 +74,7 @@ function getDescription(entries) {
   if (frenchEntries.length === 0) {
     return '';
   }
-  const latest = frenchEntries[frenchEntries.length - 1];
+  const latest = frenchEntries.at(-1);
   return latest.flavor_text.replace(/\s+/g, ' ').trim();
 }
 
@@ -115,7 +115,7 @@ function toFrenchLabels(list) {
 }
 
 /**
- * Loads the three files in parallel and returns the 151 clean Pokémon.
+ * Loads the three files one after the other and returns the 151 clean Pokémon.
  * @returns {Promise<Pokemon[]>}
  */
 async function loadPokedex() {
