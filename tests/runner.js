@@ -112,9 +112,36 @@ function renderSuite(suite, results) {
   return { section, passed, total: results.length };
 }
 
+/**
+ * A syntax error stops a whole file: every function in it becomes "not defined".
+ * Each file is checked through one function it always defines, and the error says so plainly.
+ */
+function showLoadErrors() {
+  const box = document.querySelector('#load-errors');
+  const markers = { 'js/data.js': 'formatNumber', 'js/pokedex.js': 'createCard', 'js/team.js': 'isInTeam' };
+  for (const [file, name] of Object.entries(markers)) {
+    if (typeof window[name] === 'function' || typeof globalThis[name] === 'function') {
+      continue;
+    }
+    let defined = false;
+    try {
+      defined = typeof eval(name) === 'function';
+    } catch {
+      defined = false;
+    }
+    if (!defined) {
+      const message = document.createElement('p');
+      message.className = 'load-error';
+      message.textContent = `${file} n'a pas pu être lu : il contient sûrement une erreur de syntaxe (une parenthèse, une accolade ou une virgule). Toutes ses fonctions apparaissent donc « not defined » plus bas. Ouvre la console (F12) : elle donne la ligne exacte. Corrige-la, puis recharge la page.`;
+      box.append(message);
+    }
+  }
+}
+
 async function runAll() {
   const output = document.querySelector('#results');
   const summary = document.querySelector('#summary');
+  showLoadErrors();
   const filter = new URLSearchParams(location.search).get('step');
   let passed = 0;
   let total = 0;
