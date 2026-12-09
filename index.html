@@ -111,12 +111,13 @@
           </div>
         </section>
 
-        <!-- This form will be handled by PHP on Tuesday. -->
-        <form id="team-form" class="team-form" method="post">
+        <!-- A classic form: PHP handles it (step 3, save-team.php). -->
+        <form id="team-form" class="team-form" method="post" action="save-team.php">
           <label for="team-name">Nom de l'équipe</label>
-          <input id="team-name" name="name" type="text" placeholder="Ex. : Les invincibles" maxlength="40">
+          <input id="team-name" name="name" type="text" placeholder="Ex. : Les invincibles" maxlength="40" required>
           <button type="submit" class="button" disabled>Enregistrer l'équipe</button>
         </form>
+        <p class="team-saved-link"><a href="my-teams.php">Voir mes équipes enregistrées</a></p>
       </main>
     </section>
 

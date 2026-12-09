@@ -1,4 +1,5 @@
-// Step 3: my team (6 at most, no duplicate, clear messages).
+// Tuesday: the team lives on the server (api/team.php, in the session).
+// This file only displays it and sends the clicks to PHP.
 
 const TEAM_MAX = 6;
 
@@ -14,28 +15,54 @@ function isInTeam(id) {
 }
 
 /**
- * Adds a Pokémon to the team if the rules allow it.
+ * Asks the server to add a Pokémon: the rules are now checked in PHP (api/team.php).
  * @param {number} id
- * @returns {{ok: boolean, message: string}} the result, with a message to display
+ * @returns {Promise<{ok: boolean, message: string}>}
  */
-function addToTeam(id) {
-  const pokemon = allPokemons.find((item) => item.id === id);
-  if (isInTeam(id)) {
-    return { ok: false, message: `${pokemon.name} est déjà dans votre équipe.` };
-  }
-  if (team.length >= TEAM_MAX) {
-    return { ok: false, message: `Équipe complète (${TEAM_MAX}/${TEAM_MAX}) : retirez un Pokémon depuis Mon équipe.` };
-  }
-  team.push(id);
-  return { ok: true, message: `${pokemon.name} rejoint votre équipe !` };
+async function addToTeam(id) {
+  return sendTeamAction('add', id);
 }
 
 /**
- * Removes a Pokémon from the team.
+ * Asks the server to remove a Pokémon from the team.
  * @param {number} id
+ * @returns {Promise<{ok: boolean, message: string}>}
  */
-function removeFromTeam(id) {
-  team = team.filter((teamId) => teamId !== id);
+async function removeFromTeam(id) {
+  return sendTeamAction('remove', id);
+}
+
+/**
+ * Sends an action to api/team.php, like a form would, and keeps the team the server sends back.
+ * @param {"add" | "remove"} action
+ * @param {number} id
+ * @returns {Promise<{ok: boolean, message: string}>}
+ */
+async function sendTeamAction(action, id) {
+  const body = new FormData();
+  body.append('action', action);
+  body.append('id', id);
+  try {
+    const data = await fetchJson('team.php', { method: 'POST', body });
+    if (Array.isArray(data.team)) {
+      team = data.team;
+    }
+    return { ok: Array.isArray(data.team) && !data.error, message: data.message ?? '' };
+  } catch (error) {
+    console.error(error);
+    return { ok: false, message: error.message };
+  }
+}
+
+/** Loads the team kept in the server session (it survives a page reload). */
+async function loadTeam() {
+  try {
+    const data = await fetchJson('team.php');
+    team = Array.isArray(data.team) ? data.team : [];
+  } catch (error) {
+    console.error(error);
+    team = [];
+  }
 }
 
 /**
@@ -180,32 +207,25 @@ function renderTeam() {
 }
 
 /** Wires the team events. */
-function setupTeam() {
-  document.querySelector('#team-toggle').addEventListener('click', () => {
-    if (isInTeam(currentPokemon.id)) {
-      removeFromTeam(currentPokemon.id);
-      renderTeam();
-      updateTeamButton(currentPokemon);
-      return;
-    }
-    const result = addToTeam(currentPokemon.id);
+async function setupTeam() {
+  document.querySelector('#team-toggle').addEventListener('click', async () => {
+    const pokemon = currentPokemon;
+    const result = isInTeam(pokemon.id) ? await removeFromTeam(pokemon.id) : await addToTeam(pokemon.id);
     renderTeam();
-    updateTeamButton(currentPokemon);
+    updateTeamButton(pokemon);
     showDetailMessage(result.message);
   });
 
-  document.querySelector('#team-slots').addEventListener('click', (event) => {
+  document.querySelector('#team-slots').addEventListener('click', async (event) => {
     const button = event.target.closest('.slot-remove');
     if (button) {
-      removeFromTeam(Number(button.dataset.id));
+      await removeFromTeam(Number(button.dataset.id));
       renderTeam();
     }
   });
 
-  // On Tuesday, PHP will handle this form. For now, block the submission.
-  document.querySelector('#team-form').addEventListener('submit', (event) => {
-    event.preventDefault();
-  });
+  // The "Enregistrer l'équipe" form is now a classic form: PHP handles it (save-team.php).
 
+  await loadTeam();
   renderTeam();
 }

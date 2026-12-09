@@ -118,7 +118,7 @@ function renderSuite(suite, results) {
  */
 function showLoadErrors() {
   const box = document.querySelector('#load-errors');
-  const markers = { 'js/data.js': 'formatNumber', 'js/pokedex.js': 'createCard', 'js/team.js': 'isInTeam' };
+  const markers = { 'js/data.js': 'fetchJson', 'js/pokedex.js': 'createCard', 'js/team.js': 'isInTeam' };
   for (const [file, name] of Object.entries(markers)) {
     if (typeof window[name] === 'function' || typeof globalThis[name] === 'function') {
       continue;
