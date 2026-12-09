@@ -1,6 +1,5 @@
 <?php
 // Step 1: turns database rows into the clean Pokémon the JavaScript expects.
-// Levels: ★ easy, ★★ medium, ★★★ hard. toPokemon() and its helpers are provided.
 // It is Monday's toPokemon(), written in PHP: the server now does the work.
 
 const STAT_LABELS = [
@@ -65,12 +64,17 @@ function toPokemon(array $row, array $types, array $abilities): array
  */
 function findAllPokemons(PDO $db): array
 {
-    // ★★ Types of every Pokémon, in one query: [1 => [['key' => 'grass', 'label' => 'Plante'], ...], ...]
+    // Types of every Pokémon, in one query: [1 => [['key' => 'grass', ...], ...], ...]
     $typesById = [];
-    // TODO ★★ Same pattern as the abilities just below, with the pokemon_type and type tables.
-    //         Instructions: step 1 page, section "the types".
+    $sql = 'SELECT pt.pokemon_id, t.type_key, t.label
+            FROM pokemon_type pt
+            JOIN type t ON t.type_key = pt.type_key
+            ORDER BY pt.pokemon_id, pt.slot';
+    foreach ($db->query($sql) as $row) {
+        $typesById[$row['pokemon_id']][] = ['key' => $row['type_key'], 'label' => $row['label']];
+    }
 
-    // Abilities of every Pokémon, in one query: [1 => ['Engrais', 'Chlorophylle'], ...] (provided, as an example)
+    // Abilities of every Pokémon, in one query: [1 => ['Engrais', 'Chlorophylle'], ...]
     $abilitiesById = [];
     $sql = 'SELECT pa.pokemon_id, a.label
             FROM pokemon_ability pa
@@ -80,8 +84,9 @@ function findAllPokemons(PDO $db): array
         $abilitiesById[$row['pokemon_id']][] = $row['label'];
     }
 
-    // ★ The Pokémon themselves, ordered by number, each one turned into a clean array with toPokemon().
     $pokemons = [];
-    // TODO ★ Instructions: step 1 page, section "the Pokémon".
+    foreach ($db->query('SELECT * FROM pokemon ORDER BY id') as $row) {
+        $pokemons[] = toPokemon($row, $typesById[$row['id']] ?? [], $abilitiesById[$row['id']] ?? []);
+    }
     return $pokemons;
 }
