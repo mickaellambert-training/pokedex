@@ -1,9 +1,10 @@
 <?php
 // Step 0: a first PHP page. The server builds the HTML, the browser only receives the result.
+// Levels: ★ easy, ★★ medium, ★★★ hard.
 
 $pageTitle = 'Catalogue';
 
-// Written by hand for now: in step 1, these Pokémon will come from the database.
+// Written by hand for now: in step 1, the Pokémon will come from the database.
 $pokemons = [
     ['id' => 1, 'name' => 'Bulbizarre', 'type' => 'Plante'],
     ['id' => 4, 'name' => 'Salamèche', 'type' => 'Feu'],
@@ -11,18 +12,17 @@ $pokemons = [
     ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
 ];
 
-require __DIR__ . '/partials/header.php';
+// TODO ★★ Include the top of the page (partials/header.php). Instructions: step 0 page, section "include".
 ?>
-<p class="status"><?= count($pokemons) ?> Pokémon</p>
+<p class="status"><!-- TODO ★ The number of Pokémon in $pokemons. --> Pokémon</p>
 <ul class="grid">
-  <?php foreach ($pokemons as $pokemon): ?>
-    <li>
-      <div class="card">
-        <span class="card-number">#<?= str_pad((string) $pokemon['id'], 3, '0', STR_PAD_LEFT) ?></span>
-        <img class="card-image" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/<?= $pokemon['id'] ?>.png" alt="" width="72" height="72">
-        <span class="card-name"><?= htmlspecialchars($pokemon['name']) ?></span>
-      </div>
-    </li>
-  <?php endforeach; ?>
+  <!-- TODO ★★ One card per Pokémon: a foreach loop around the <li> below. Instructions: step 0 page, section "foreach". -->
+  <li>
+    <div class="card">
+      <span class="card-number">#001</span>
+      <img class="card-image" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="" width="72" height="72">
+      <span class="card-name">Bulbizarre</span>
+    </div>
+  </li>
 </ul>
-<?php require __DIR__ . '/partials/footer.php'; ?>
+<?php // TODO ★ Include the bottom of the page (partials/footer.php). ?>

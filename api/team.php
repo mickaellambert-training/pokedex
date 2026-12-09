@@ -8,14 +8,15 @@ require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/json.php';
 require __DIR__ . '/../src/team.php';
 
-session_start();
+// TODO ★ Start the session: without it, $_SESSION stays empty. Instructions: step 2 page, section "session".
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     sendJson(['team' => getTeam()]);
 }
 
-$action = $_POST['action'] ?? '';
-$id = (int) ($_POST['id'] ?? 0);
+// TODO ★ Read the action and the id sent by the JavaScript (in $_POST). Instructions: step 2 page, section "$_POST".
+$action = '';
+$id = 0;
 
 if ($action === 'add') {
     $result = addToTeam(getDb(), $id);

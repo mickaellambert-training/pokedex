@@ -1,5 +1,6 @@
 <?php
 // Step 3: POST save-team.php (the "Enregistrer l'équipe" form) -> saves the team, then redirects.
+// Levels: ★ easy, ★★ medium, ★★★ hard.
 
 require __DIR__ . '/src/db.php';
 require __DIR__ . '/src/team.php';
@@ -11,28 +12,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$name = trim($_POST['name'] ?? '');
+// TODO ★ Read the team name sent by the form ($_POST['name']), without the spaces around it.
+$name = '';
 $team = getTeam();
 
-if ($name === '' || mb_strlen($name) > 40 || count($team) === 0) {
-    header('Location: my-teams.php?error=1');
-    exit;
-}
+// TODO ★ If the name is empty or longer than 40 characters, or the team is empty:
+//         redirect to my-teams.php?error=1 and stop. Instructions: step 3 page, section "validate".
 
-$db = getDb();
-$db->beginTransaction();
+// TODO ★★ Save the team: one INSERT into team, then one INSERT into team_member per Pokémon,
+//          with prepared queries. Instructions: step 3 page, section "INSERT".
 
-$statement = $db->prepare('INSERT INTO team (name) VALUES (:name)');
-$statement->execute(['name' => $name]);
-$teamId = (int) $db->lastInsertId();
+// TODO ★★★ Bonus: wrap the INSERTs in a transaction (all or nothing).
 
-$statement = $db->prepare('INSERT INTO team_member (team_id, pokemon_id, position) VALUES (:team_id, :pokemon_id, :position)');
-foreach ($team as $index => $pokemonId) {
-    $statement->execute(['team_id' => $teamId, 'pokemon_id' => $pokemonId, 'position' => $index + 1]);
-}
-
-$db->commit();
-
-// Post/Redirect/Get: reloading the next page will not save the team twice.
-header('Location: my-teams.php?saved=' . $teamId);
-exit;
+// TODO ★ Redirect to my-teams.php?saved=<the new team id>. Instructions: step 3 page, section "redirect".
