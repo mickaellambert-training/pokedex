@@ -1,0 +1,15 @@
+<?php
+// Provided: deletes the teams saved by the tests (their name starts with "[test]").
+// tests.html calls it after the step 3 tests, so your database stays clean,
+// however many times you run them. Your own teams are never touched.
+
+require __DIR__ . '/../src/db.php';
+require __DIR__ . '/../src/json.php';
+
+try {
+    $statement = getDb()->prepare('DELETE FROM team WHERE name LIKE :prefix');
+    $statement->execute(['prefix' => '[test]%']);
+    sendJson(['deleted' => $statement->rowCount()]);
+} catch (Throwable $error) {
+    sendJson(['deleted' => 0, 'message' => 'Nettoyage impossible pour l\'instant (étape 1 pas encore faite ?).'], 500);
+}

@@ -25,6 +25,8 @@ require __DIR__ . '/partials/header.php';
   <p class="toast">Équipe non enregistrée : donnez-lui un nom (40 caractères au plus) et ajoutez au moins un Pokémon.</p>
 <?php elseif (isset($_GET['saved'])): ?>
   <p class="toast">Équipe enregistrée !</p>
+<?php elseif (isset($_GET['deleted'])): ?>
+  <p class="toast">Équipe supprimée.</p>
 <?php endif; ?>
 
 <?php if (count($teams) === 0): ?>
@@ -32,7 +34,7 @@ require __DIR__ . '/partials/header.php';
 <?php endif; ?>
 
 <ul class="saved-teams">
-  <?php foreach ($teams as $team): ?>
+  <?php foreach ($teams as $teamId => $team): ?>
     <li class="saved-team">
       <h2 class="saved-team-name"><?= htmlspecialchars($team['name']) ?></h2>
       <p class="saved-team-date">Enregistrée le <?= date('d/m/Y à H:i', strtotime($team['created_at'])) ?></p>
@@ -44,6 +46,10 @@ require __DIR__ . '/partials/header.php';
           </li>
         <?php endforeach; ?>
       </ul>
+      <form class="saved-team-delete" method="post" action="delete-team.php">
+        <input type="hidden" name="id" value="<?= (int) $teamId ?>">
+        <button type="submit" class="chip">Supprimer</button>
+      </form>
     </li>
   <?php endforeach; ?>
 </ul>
