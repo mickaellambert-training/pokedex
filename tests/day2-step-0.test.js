@@ -4,19 +4,33 @@ describe('Étape 0 · Une première page PHP (catalog.php)', () => {
   test('★ catalog.php est exécuté par PHP (pas de « <?php » dans la page reçue)', async () => {
     const page = await getText('catalog.php');
     expect(page.status).toBe(200);
-    expect(page.text.includes('<?php') || page.text.includes('<?=')).toBe(false);
-  });
-  test('★ la page affiche une carte par Pokémon du tableau (4 au moins)', async () => {
+    expect(page.text).not.toContain('<?php');
+    expect(page.text).not.toContain('<?=');
+  }, { hint: 'Ouvre la page par le serveur, avec une adresse en http://localhost, jamais en file://.' });
+  test('★ la page affiche le nombre de Pokémon (« 4 Pokémon »)', async () => {
     const doc = parseHtml((await getText('catalog.php')).text);
-    expect(doc.querySelectorAll('.card-name').length >= 4).toBe(true);
-  });
+    const status = doc.querySelector('.status');
+    expect(status && status.textContent.replace(/\s+/g, ' ').trim()).toBe('4 Pokémon');
+  }, { where: 'catalog.php, le TODO « count »', hint: 'count reçoit le tableau, et <?= ?> affiche le résultat.' });
+  test('★ une carte par Pokémon du tableau, chacune avec sa propre image', async () => {
+    const doc = parseHtml((await getText('catalog.php')).text);
+    const images = [...doc.querySelectorAll('.card-image')].map((image) => image.getAttribute('src'));
+    expect(images).toHaveLength(4);
+    expect(new Set(images).size).toBe(4);
+  }, { where: 'catalog.php, le TODO « foreach »', hint: 'Dans la boucle, l’adresse de l’image utilise $pokemon[\'id\'] au lieu du 1 écrit en dur.' });
   test('★ les numéros sont sur trois chiffres (#025)', async () => {
     const doc = parseHtml((await getText('catalog.php')).text);
     const numbers = [...doc.querySelectorAll('.card-number')].map((element) => element.textContent.trim());
     expect(numbers).toContain('#025');
-  });
-  test("★★ l'en-tête vient de partials/header.php (include ou require)", async () => {
+  }, { where: 'catalog.php, le TODO « foreach »', hint: 'Garde le # dans le HTML, devant l’île PHP : #<?= str_pad(…) ?>' });
+  test("★★ l'en-tête vient de partials/header.php", async () => {
     const doc = parseHtml((await getText('catalog.php')).text);
     expect(doc.querySelector('.topbar .brand-name') !== null).toBe(true);
-  }, { hint: 'En haut de catalog.php : require __DIR__ . \'/partials/header.php\';' });
+  }, { where: 'catalog.php, le TODO « include »', hint: 'En haut de catalog.php, dans le bloc PHP : require __DIR__ . \'/partials/header.php\';' });
+  test('★★ le pied de page vient de partials/footer.php', async () => {
+    const page = await getText('catalog.php');
+    const doc = parseHtml(page.text);
+    expect(doc.querySelector('.credits') !== null).toBe(true);
+    expect(page.text).not.toContain('footer.php');
+  }, { where: 'catalog.php, le dernier TODO', hint: 'En bas du fichier, tu es dans le HTML : garde l’île <?php … ?> et remplace seulement le commentaire.' });
 });
