@@ -13,15 +13,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // TODO ★ Read the team name sent by the form ($_POST['name']), without the spaces around it.
+//        If it is empty or longer than 40 characters, or if the team is empty:
+//        redirect to my-teams.php?error=1 and stop.
+//        Instructions: step 7 page, section « Lire et valider ».
 $name = '';
 $team = getTeam();
 
-// TODO ★ If the name is empty or longer than 40 characters, or the team is empty:
-//         redirect to my-teams.php?error=1 and stop. Instructions: step 7 page, section "validate".
-
-// TODO ★★ Save the team: one INSERT into team, then one INSERT into team_member per Pokémon,
-//          with prepared queries. Instructions: step 7 page, section "INSERT".
+// TODO ★★ Save the team with prepared queries: one INSERT into team, then one INSERT into team_member
+//         per Pokémon. Then redirect to my-teams.php?saved=<the new team id>.
+//         Instructions: step 7 page, section « Enregistrer ».
 
 // TODO ★★★ Bonus: wrap the INSERTs in a transaction (all or nothing).
-
-// TODO ★ Redirect to my-teams.php?saved=<the new team id>. Instructions: step 7 page, section "redirect".
+//          Instructions: step 7 page, section « La transaction ».

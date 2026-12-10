@@ -8,7 +8,7 @@ $pageTitle = 'Mes équipes';
 
 // TODO ★★ One row per team member, newest team first, members in their order:
 //          the columns id, name, created_at (of the team), pokemon_id and pokemon_name.
-//          Instructions: step 7 page, section "my teams".
+//          Instructions: step 7 page, section « Mes équipes ».
 $sql = 'SELECT 1 LIMIT 0';
 
 // One row per member: group them by team.
@@ -36,7 +36,7 @@ require __DIR__ . '/partials/header.php';
 <ul class="saved-teams">
   <?php foreach ($teams as $teamId => $team): ?>
     <li class="saved-team">
-      <h2 class="saved-team-name"><?= $team['name'] /* TODO ★★ Escape it: the name was typed by a user. Instructions: step 7 page, section "XSS". */ ?></h2>
+      <h2 class="saved-team-name"><?= $team['name'] /* TODO ★★ Escape it: the name was typed by a user. Instructions: step 7 page, section « L'échappement ». */ ?></h2>
       <p class="saved-team-date">Enregistrée le <?= date('d/m/Y à H:i', strtotime($team['created_at'])) ?></p>
       <ul class="saved-team-members">
         <?php foreach ($team['members'] as $member): ?>
