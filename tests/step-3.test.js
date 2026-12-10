@@ -16,7 +16,7 @@ describe('Étape 3 · Les règles de l’équipe (js/team.js)', () => {
     expect(result.ok).toBe(true);
     expect(result.message).toBeTruthy();
     expect(team).toEqual([7]);
-  });
+  }, { hint: 'Après push(), renvoie un objet { ok: true, message: \'…\' }.' });
   test('★★ addToTeam refuse un doublon, avec un message', () => {
     allPokemons = teamSample;
     team = [7];
@@ -24,7 +24,7 @@ describe('Étape 3 · Les règles de l’équipe (js/team.js)', () => {
     expect(result.ok).toBe(false);
     expect(result.message).toBeTruthy();
     expect(team).toEqual([7]);
-  });
+  }, { hint: 'Vérifie isInTeam(id) avant d\'ajouter, et renvoie { ok: false, message }.' });
   test('★★ addToTeam refuse un 7e Pokémon, avec un message', () => {
     allPokemons = teamSample;
     team = [1, 4, 7, 25, 39, 52];
@@ -32,7 +32,7 @@ describe('Étape 3 · Les règles de l’équipe (js/team.js)', () => {
     expect(result.ok).toBe(false);
     expect(result.message).toBeTruthy();
     expect(team).toHaveLength(6);
-  });
+  }, { hint: 'Compare team.length avec TEAM_MAX avant d\'ajouter.' });
   test('★ removeFromTeam retire le Pokémon et garde l’ordre des autres', () => {
     team = [1, 4, 7];
     removeFromTeam(4);
