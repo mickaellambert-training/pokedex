@@ -22,7 +22,7 @@ describe('Étape 0 · Une première page PHP (catalog.php)', () => {
     const doc = parseHtml((await getText('catalog.php')).text);
     const numbers = [...doc.querySelectorAll('.card-number')].map((element) => element.textContent.trim());
     expect(numbers).toContain('#025');
-  }, { where: 'catalog.php, le TODO « foreach »', hint: 'Garde le # dans le HTML, devant l’île PHP : #<?= str_pad(…) ?>' });
+  }, { where: 'catalog.php, le TODO « foreach »', hint: 'Garde le # dans le HTML, devant la balise PHP : #<?= str_pad(…) ?>' });
   test("★★ l'en-tête vient de partials/header.php", async () => {
     const doc = parseHtml((await getText('catalog.php')).text);
     expect(doc.querySelector('.topbar .brand-name') !== null).toBe(true);
@@ -32,5 +32,5 @@ describe('Étape 0 · Une première page PHP (catalog.php)', () => {
     const doc = parseHtml(page.text);
     expect(doc.querySelector('.credits') !== null).toBe(true);
     expect(page.text).not.toContain('footer.php');
-  }, { where: 'catalog.php, le dernier TODO', hint: 'En bas du fichier, tu es dans le HTML : garde l’île <?php … ?> et remplace seulement le commentaire.' });
+  }, { where: 'catalog.php, le dernier TODO', hint: 'En bas du fichier, tu es dans le HTML : garde la balise <?php … ?> et remplace seulement le commentaire.' });
 });
