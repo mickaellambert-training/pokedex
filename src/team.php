@@ -1,6 +1,6 @@
 <?php
 // Step 6: the team rules, checked by the server.
-// Levels: ★ easy, ★★ medium, ★★★ hard.
+// Levels: ★ easy, ★★ medium.
 
 const TEAM_MAX = 6;
 
