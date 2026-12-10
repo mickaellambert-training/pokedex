@@ -27,7 +27,7 @@ describe("Étape 7 · Enregistrer l'équipe (save-team.php, my-teams.php)", () =
     const page = await getText('my-teams.php');
     expect(page.status).toBe(200);
     expect(parseHtml(page.text).querySelector('.brand-name').textContent).toBe('Mes équipes');
-  }, { section: 'my-teams', where: 'my-teams.php', hint: 'Ouvre my-teams.php dans le navigateur pour lire l’erreur PHP.' });
+  }, { section: 'how-to-work', where: 'my-teams.php', hint: 'Ouvre my-teams.php dans le navigateur pour lire l’erreur PHP.' });
   test('★ un nom fait d’espaces est refusé (my-teams.php?error=…)', async () => {
     await withTestTeam(async () => {
       const result = await postForm('save-team.php', { name: '   ' });
@@ -36,8 +36,12 @@ describe("Étape 7 · Enregistrer l'équipe (save-team.php, my-teams.php)", () =
   }, { section: 'validate', where: 'save-team.php', hint: 'trim() le nom avant de vérifier qu’il est vide, puis header(\'Location: my-teams.php?error=1\') et exit.' });
   test('★ une équipe vide est refusée, même avec un nom', async () => {
     await withEmptyTeam(async () => {
-      const result = await postForm('save-team.php', { name: '[test] Sans Pokémon' });
-      expect(result.url).toContain('my-teams.php?error=');
+      try {
+        const result = await postForm('save-team.php', { name: '[test] Sans Pokémon' });
+        expect(result.url).toContain('my-teams.php?error=');
+      } finally {
+        await fetch('tests/cleanup.php', { method: 'POST' });
+      }
     });
   }, { section: 'validate', where: 'save-team.php', hint: 'count($team) === 0 fait partie des cas refusés.' });
   test('★★ une équipe enregistrée apparaît dans « Mes équipes »', async () => {
