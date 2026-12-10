@@ -47,7 +47,7 @@ async function sendTeamAction(action, id) {
     if (Array.isArray(data.team)) {
       team = data.team;
     }
-    return { ok: Array.isArray(data.team) && !data.error, message: data.message ?? '' };
+    return { ok: data.ok !== false && Array.isArray(data.team), message: data.message ?? '' };
   } catch (error) {
     console.error(error);
     return { ok: false, message: error.message };
