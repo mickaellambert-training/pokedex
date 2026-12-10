@@ -15,7 +15,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 }
 
 $action = $_POST['action'] ?? '';
-$id = (int) ($_POST['id'] ?? 0);
+// filter_var: the whole number, or false (then 0) for "abc", "1 OR 1=1"…
+$id = (int) filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
 
 if ($action === 'add') {
     $result = addToTeam(getDb(), $id);
