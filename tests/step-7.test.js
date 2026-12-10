@@ -1,4 +1,4 @@
-// Step 3 tests: save-team.php, my-teams.php and the bonus delete-team.php.
+// Step 7 tests: save-team.php, my-teams.php and the bonus delete-team.php.
 // The teams they save are named "[test] …" and deleted right after (tests/cleanup.php).
 
 async function postForm(path, fields) {
@@ -22,7 +22,7 @@ async function withTestTeam(run) {
   });
 }
 
-describe("Étape 3 · Enregistrer l'équipe (save-team.php, my-teams.php)", () => {
+describe("Étape 7 · Enregistrer l'équipe (save-team.php, my-teams.php)", () => {
   test('★ my-teams.php affiche la page « Mes équipes »', async () => {
     const page = await getText('my-teams.php');
     expect(page.status).toBe(200);

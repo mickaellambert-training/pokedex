@@ -1,10 +1,10 @@
 <?php
-// Step 0: a first PHP page. The server builds the HTML, the browser only receives the result.
+// Step 4: a first PHP page. The server builds the HTML, the browser only receives the result.
 // Levels: ★ easy, ★★ medium. Do the ★ TODOs first, then the ★★ ones.
 
 $pageTitle = 'Catalogue';
 
-// Written by hand for now: in step 1, the Pokémon will come from the database.
+// Written by hand for now: in step 5, the Pokémon will come from the database.
 $pokemons = [
     ['id' => 1, 'name' => 'Bulbizarre', 'type' => 'Plante'],
     ['id' => 4, 'name' => 'Salamèche', 'type' => 'Feu'],
@@ -12,11 +12,11 @@ $pokemons = [
     ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
 ];
 
-// TODO ★★ Include the top of the page (partials/header.php). Instructions: step 0 page, section « L'en-tête ».
+// TODO ★★ Include the top of the page (partials/header.php). Instructions: step 4 page, section « L'en-tête ».
 ?>
-<p class="status"><!-- TODO ★ The number of Pokémon in $pokemons. Instructions: step 0 page, section « Le nombre de Pokémon ». --> Pokémon</p>
+<p class="status"><!-- TODO ★ The number of Pokémon in $pokemons. Instructions: step 4 page, section « Le nombre de Pokémon ». --> Pokémon</p>
 <ul class="grid">
-  <!-- TODO ★ One card per Pokémon: a foreach loop around the <li> below, the number on 3 digits. Instructions: step 0 page, sections « Une carte par Pokémon » and « Le numéro sur trois chiffres ». -->
+  <!-- TODO ★ One card per Pokémon: a foreach loop around the <li> below, the number on 3 digits. Instructions: step 4 page, sections « Une carte par Pokémon » and « Le numéro sur trois chiffres ». -->
   <li>
     <div class="card">
       <span class="card-number">#001</span>
@@ -25,4 +25,4 @@ $pokemons = [
     </div>
   </li>
 </ul>
-<?php // TODO ★★ Include the bottom of the page (partials/footer.php). Instructions: step 0 page, section « Le pied de page ». ?>
+<?php // TODO ★★ Include the bottom of the page (partials/footer.php). Instructions: step 4 page, section « Le pied de page ». ?>
