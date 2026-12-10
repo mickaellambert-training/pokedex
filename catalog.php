@@ -3,13 +3,10 @@
 
 $pageTitle = 'Catalogue';
 
-// Written by hand for now: in step 5, these Pokémon will come from the database.
-$pokemons = [
-    ['id' => 1, 'name' => 'Bulbizarre', 'type' => 'Plante'],
-    ['id' => 4, 'name' => 'Salamèche', 'type' => 'Feu'],
-    ['id' => 7, 'name' => 'Carapuce', 'type' => 'Eau'],
-    ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
-];
+// Step 5: the Pokémon now come from the database (151 instead of 4).
+require __DIR__ . '/src/db.php';
+require __DIR__ . '/src/pokemon.php';
+$pokemons = findAllPokemons(getDb());
 
 require __DIR__ . '/partials/header.php';
 ?>

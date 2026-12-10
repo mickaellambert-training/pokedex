@@ -60,11 +60,10 @@ function toPokemon(array $row, array $types, array $abilities): array
 }
 
 /**
- * All the Pokémon, ordered by number, with their types and abilities.
+ * Types of every Pokémon, in one query, grouped by Pokémon: [1 => [['key' => 'grass', 'label' => 'Plante'], ...], ...]
  */
-function findAllPokemons(PDO $db): array
+function findTypesById(PDO $db): array
 {
-    // Types of every Pokémon, in one query: [1 => [['key' => 'grass', ...], ...], ...]
     $typesById = [];
     $sql = 'SELECT pt.pokemon_id, t.type_key, t.label
             FROM pokemon_type pt
@@ -73,8 +72,15 @@ function findAllPokemons(PDO $db): array
     foreach ($db->query($sql) as $row) {
         $typesById[$row['pokemon_id']][] = ['key' => $row['type_key'], 'label' => $row['label']];
     }
+    return $typesById;
+}
 
-    // Abilities of every Pokémon, in one query: [1 => ['Engrais', 'Chlorophylle'], ...]
+/**
+ * Abilities of every Pokémon, in one query, grouped by Pokémon: [1 => ['Engrais', 'Chlorophylle'], ...]
+ * Provided: the model for findTypesById() just above.
+ */
+function findAbilitiesById(PDO $db): array
+{
     $abilitiesById = [];
     $sql = 'SELECT pa.pokemon_id, a.label
             FROM pokemon_ability pa
@@ -83,10 +89,36 @@ function findAllPokemons(PDO $db): array
     foreach ($db->query($sql) as $row) {
         $abilitiesById[$row['pokemon_id']][] = $row['label'];
     }
+    return $abilitiesById;
+}
+
+/**
+ * All the Pokémon, ordered by number, each one turned into a clean array with toPokemon().
+ */
+function findAllPokemons(PDO $db): array
+{
+    $typesById = findTypesById($db);
+    $abilitiesById = findAbilitiesById($db);
 
     $pokemons = [];
     foreach ($db->query('SELECT * FROM pokemon ORDER BY id') as $row) {
         $pokemons[] = toPokemon($row, $typesById[$row['id']] ?? [], $abilitiesById[$row['id']] ?? []);
     }
     return $pokemons;
+}
+
+/**
+ * One Pokémon, or null if this id does not exist.
+ * The id comes from the address (api/pokemon.php?id=25): a prepared query, the id never goes into the SQL text.
+ */
+function findPokemon(PDO $db, int $id): ?array
+{
+    $statement = $db->prepare('SELECT * FROM pokemon WHERE id = :id');
+    $statement->execute(['id' => $id]);
+    $row = $statement->fetch();
+    if ($row === false) {
+        return null;
+    }
+    // Simple rather than optimal: the types and abilities of all the Pokémon, then we keep this one's.
+    return toPokemon($row, findTypesById($db)[$id] ?? [], findAbilitiesById($db)[$id] ?? []);
 }
