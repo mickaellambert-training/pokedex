@@ -34,7 +34,7 @@ describe("Étape 2 · L'équipe côté serveur (api/team.php)", () => {
       expect(status).toBe(400);
       expect(body.team).toEqual([25]);
     });
-  });
+  }, { hint: 'Dans addToTeam, si l\'id est déjà dans getTeam() (in_array), renvoie [\'ok\' => false, \'message\' => …] : l\'API répond alors 400 toute seule.' });
   test('★★ un 7e Pokémon est refusé', async () => {
     await withEmptyTeam(async () => {
       for (const id of [1, 4, 7, 10, 13, 16]) await callJson('api/team.php', { action: 'add', id });
@@ -42,14 +42,14 @@ describe("Étape 2 · L'équipe côté serveur (api/team.php)", () => {
       expect(status).toBe(400);
       expect(body.team).toHaveLength(6);
     });
-  });
+  }, { hint: 'Compare count($_SESSION[\'team\']) avec TEAM_MAX.' });
   test('★★ un Pokémon qui n\'existe pas (9999) est refusé (requête préparée)', async () => {
     await withEmptyTeam(async () => {
       const { status, body } = await callJson('api/team.php', { action: 'add', id: 9999 });
       expect(status).toBe(400);
       expect(body.team).toEqual([]);
     });
-  });
+  }, { hint: 'fetchColumn() renvoie false quand la requête préparée ne trouve rien : findPokemonName renvoie alors null, et addToTeam refuse.' });
   test('★ retirer un Pokémon le sort de l\'équipe', async () => {
     await withEmptyTeam(async () => {
       await callJson('api/team.php', { action: 'add', id: 25 });
