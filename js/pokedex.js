@@ -108,7 +108,7 @@ function showDetail(id) {
   currentPokemon = pokemon;
 
   const view = document.querySelector('#view-detail');
-  view.dataset.type = pokemon.types[0].key;
+  view.dataset.type = pokemon.types[0]?.key ?? '';
 
   document.querySelector('#detail-name').textContent = pokemon.name;
   document.querySelector('#detail-number').textContent = `#${pokemon.number}`;
