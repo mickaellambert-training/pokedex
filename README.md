@@ -60,8 +60,9 @@ src/                 les fonctions PHP : base, Pokémon, équipe
 api/                 les adresses appelées par le JavaScript, qui répondent du JSON
 save-team.php        étape 7 : enregistrer l'équipe
 my-teams.php         étape 7 : les équipes enregistrées
+delete-team.php      étape 7, bonus : supprimer une équipe
 js/                  le JavaScript de lundi, branché sur api/
-tests.html, tests/   les tests de mardi
+tests.html, tests/   les tests de mardi (tests/cleanup.php efface les équipes « [test] »)
 ```
 
 

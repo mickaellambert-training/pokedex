@@ -6,6 +6,10 @@
 require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/json.php';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    sendJson(['deleted' => 0, 'message' => 'POST uniquement.'], 405);
+}
+
 try {
     $statement = getDb()->prepare('DELETE FROM team WHERE name LIKE :prefix');
     $statement->execute(['prefix' => '[test]%']);

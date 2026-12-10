@@ -1,28 +1,33 @@
 // Step 6 tests: api/team.php and src/team.php.
 // They use YOUR session: your team is emptied during the tests, then put back.
 
+/** The team as a list, even if the API sent an object like {"1":4} (array_values forgotten). */
+function asList(team) {
+  return Array.isArray(team) ? team : Object.values(team ?? {});
+}
+
 async function withEmptyTeam(run) {
-  const saved = (await callJson('api/team.php')).body.team ?? [];
+  const saved = asList((await callJson('api/team.php')).body.team);
   for (const id of saved) await callJson('api/team.php', { action: 'remove', id });
-  const left = (await callJson('api/team.php')).body.team ?? [];
+  const left = asList((await callJson('api/team.php')).body.team);
   if (left.length > 0) {
     throw new Error('Ton équipe n’a pas pu être vidée avant le test : écris d’abord removeFromTeam (section « Le retrait »), puis relance.');
   }
   try {
     await run();
   } finally {
-    const current = (await callJson('api/team.php')).body.team ?? [];
+    const current = asList((await callJson('api/team.php')).body.team);
     for (const id of current) await callJson('api/team.php', { action: 'remove', id });
     for (const id of saved) await callJson('api/team.php', { action: 'add', id });
   }
 }
 
 describe("Étape 6 · L'équipe côté serveur (api/team.php)", () => {
-  test('★ GET renvoie {"team": [...]} (ce test passe dès le départ)', async () => {
+  test('★ GET renvoie {"team": [...]}, une liste', async () => {
     const { status, body } = await callJson('api/team.php');
     expect(status).toBe(200);
     expect(Array.isArray(body.team)).toBe(true);
-  }, { section: 'session', where: 'api/team.php', hint: 'Ouvre api/team.php dans le navigateur : tu dois lire {"team":[]}.' });
+  }, { section: 'session', where: 'api/team.php', hint: 'Ouvre api/team.php dans le navigateur : tu dois lire une liste entre crochets, comme {"team":[]}. Des accolades, comme {"team":{"1":4}} ? array_values manque dans removeFromTeam : corrige-le, puis clique sur « Retirer » pour chaque Pokémon de ton équipe.' });
   test('★ ajouter Pikachu (25) le garde dans l\'équipe, avec un message', async () => {
     await withEmptyTeam(async () => {
       const { status, body } = await callJson('api/team.php', { action: 'add', id: 25 });

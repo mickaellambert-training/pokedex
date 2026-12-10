@@ -23,7 +23,7 @@ async function withTestTeam(run) {
 }
 
 describe("Étape 7 · Enregistrer l'équipe (save-team.php, my-teams.php)", () => {
-  test('★ my-teams.php affiche la page « Mes équipes » (ce test passe dès le départ)', async () => {
+  test('★ my-teams.php affiche la page « Mes équipes » (passe dès que la connexion de l’étape 5 marche)', async () => {
     const page = await getText('my-teams.php');
     expect(page.status).toBe(200);
     expect(parseHtml(page.text).querySelector('.brand-name').textContent).toBe('Mes équipes');
@@ -67,6 +67,9 @@ describe("Étape 7 · Enregistrer l'équipe (save-team.php, my-teams.php)", () =
       expect(saved.url).toContain('my-teams.php?saved=');
       expect(saved.text).toContain('[test] À supprimer');
       const id = new URL(saved.url, location.href).searchParams.get('saved');
+      // An injection attempt must not delete anything.
+      const attack = await postForm('delete-team.php', { id: '0 OR 1=1' });
+      expect(attack.text).toContain('[test] À supprimer');
       const result = await postForm('delete-team.php', { id });
       expect(result.url).toContain('my-teams.php');
       expect(result.text).not.toContain('[test] À supprimer');
