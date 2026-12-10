@@ -11,6 +11,8 @@ $pokemons = [
     ['id' => 7, 'name' => 'Carapuce', 'type' => 'Eau'],
     ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
 ];
+// TODO ★ Step 5: replace this hand-written array with the Pokémon of the database.
+//        Instructions: step 5 page, section « Le catalogue depuis la base ».
 
 // TODO ★★ Include the top of the page (partials/header.php). Instructions: step 4 page, section « L'en-tête ».
 ?>

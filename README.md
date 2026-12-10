@@ -43,7 +43,7 @@ git checkout starter/step-4-solution -- catalog.php
 | Étape | Branche | Fichiers |
 |---|---|---|
 | 4 | `step-4-solution` | `catalog.php` |
-| 5 | `step-5-solution` | `src/db.php` `src/pokemon.php` |
+| 5 | `step-5-solution` | `src/db.php` `src/pokemon.php` `catalog.php` `api/pokemon.php` |
 | 6 | `step-6-solution` | `src/team.php` `api/team.php` |
 | 7 | `step-7-solution` | `save-team.php` `my-teams.php` `delete-team.php` |
 
