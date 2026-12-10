@@ -27,13 +27,3 @@ async function callJson(path, fields) {
 function parseHtml(text) {
   return new DOMParser().parseFromString(text, 'text/html');
 }
-
-if (location.protocol === 'file:') {
-  window.addEventListener('load', () => {
-    const box = document.querySelector('#load-errors');
-    const message = document.createElement('p');
-    message.className = 'load-error';
-    message.textContent = "Ces tests appellent ton PHP : ouvre-les par le serveur, pas en double-cliquant. Adresse : http://localhost/pokedex/tests.html (XAMPP) ou http://localhost:8888/pokedex/tests.html (MAMP).";
-    box.append(message);
-  });
-}

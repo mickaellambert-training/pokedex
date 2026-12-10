@@ -18,5 +18,5 @@ describe('Étape 0 · Une première page PHP (catalog.php)', () => {
   test("★★ l'en-tête vient de partials/header.php (include ou require)", async () => {
     const doc = parseHtml((await getText('catalog.php')).text);
     expect(doc.querySelector('.topbar .brand-name') !== null).toBe(true);
-  });
+  }, { hint: 'En haut de catalog.php : require __DIR__ . \'/partials/header.php\';' });
 });
