@@ -14,9 +14,9 @@ $pokemons = [
 
 // TODO ★★ Include the top of the page (partials/header.php). Instructions: step 0 page, section "include".
 ?>
-<p class="status"><!-- TODO ★ The number of Pokémon in $pokemons. --> Pokémon</p>
+<p class="status"><!-- TODO ★ The number of Pokémon in $pokemons. Instructions: step 0 page, section "count". --> Pokémon</p>
 <ul class="grid">
-  <!-- TODO ★★ One card per Pokémon: a foreach loop around the <li> below. Instructions: step 0 page, section "foreach". -->
+  <!-- TODO ★ One card per Pokémon: a foreach loop around the <li> below, the number on 3 digits. Instructions: step 0 page, sections "foreach" and "number". -->
   <li>
     <div class="card">
       <span class="card-number">#001</span>
