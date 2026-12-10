@@ -7,5 +7,6 @@ require __DIR__ . '/src/db.php';
 //            Its members are deleted with it (ON DELETE CASCADE in database/pokedex.sql).
 //            Instructions: step 7 page, section « Supprimer une équipe ».
 
-header('Location: my-teams.php?deleted=1');
+// Provided: back to the list (the message only if the request was a POST).
+header('Location: my-teams.php' . ($_SERVER['REQUEST_METHOD'] === 'POST' ? '?deleted=1' : ''));
 exit;
