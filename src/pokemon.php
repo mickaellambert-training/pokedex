@@ -1,5 +1,5 @@
 <?php
-// Step 1: turns database rows into the clean Pokémon the JavaScript expects.
+// Step 5: turns database rows into the clean Pokémon the JavaScript expects.
 // It is Monday's toPokemon(), written in PHP: the server now does the work.
 
 const STAT_LABELS = [

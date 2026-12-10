@@ -1,5 +1,5 @@
 <?php
-// Step 1: GET api/pokemons.php -> the 151 clean Pokémon, in JSON.
+// Step 5: GET api/pokemons.php -> the 151 clean Pokémon, in JSON.
 
 require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/json.php';

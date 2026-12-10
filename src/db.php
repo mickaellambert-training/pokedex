@@ -1,5 +1,5 @@
 <?php
-// Step 1: the connection to the database, shared by every PHP file.
+// Step 5: the connection to the database, shared by every PHP file.
 
 /**
  * Returns the PDO connection, created once and then reused.

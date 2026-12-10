@@ -11,7 +11,7 @@ Tu es sur la base de mardi : la solution de lundi, plus les fichiers PHP à comp
 ## Démarrer
 
 1. Démarre Apache et MySQL (XAMPP ou MAMP).
-2. Ton dépôt doit être dans le dossier `htdocs` : `C:\xampp\htdocs` (XAMPP sur Windows), `/Applications/MAMP/htdocs` (MAMP), `/opt/lampp/htdocs` (XAMPP sur Linux). La marche à suivre complète est au début de l'étape 0, sur le site de la formation.
+2. Ton dépôt doit être dans le dossier `htdocs` : `C:\xampp\htdocs` (XAMPP sur Windows), `/Applications/MAMP/htdocs` (MAMP), `/opt/lampp/htdocs` (XAMPP sur Linux). La marche à suivre complète est au début de l'étape 4, sur le site de la formation.
 3. Ouvre les pages **par le serveur**, jamais en double-cliquant :
 
    | | XAMPP | MAMP |
@@ -19,7 +19,7 @@ Tu es sur la base de mardi : la solution de lundi, plus les fichiers PHP à comp
    | Le catalogue | `http://localhost/pokedex/catalog.php` | `http://localhost:8888/pokedex/catalog.php` |
    | Les tests | `http://localhost/pokedex/tests.html` | `http://localhost:8888/pokedex/tests.html` |
 
-4. À partir de l'étape 1 : copie `config.example.php` en `config.php` et mets-y les identifiants de ta base. `config.php` n'est jamais commité.
+4. À partir de l'étape 5 : copie `config.example.php` en `config.php` et mets-y les identifiants de ta base. `config.php` n'est jamais commité.
 
 ## Les étapes
 
@@ -37,29 +37,29 @@ Après chaque correction en direct, la solution de l'étape est sur une branche 
 
 ```bash
 git fetch starter
-git checkout starter/day-2-step-0-solution -- catalog.php
+git checkout starter/step-4-solution -- catalog.php
 ```
 
 | Étape | Branche | Fichiers |
 |---|---|---|
-| 0 | `day-2-step-0-solution` | `catalog.php` |
-| 1 | `day-2-step-1-solution` | `src/db.php` `src/pokemon.php` |
-| 2 | `day-2-step-2-solution` | `src/team.php` `api/team.php` |
-| 3 | `day-2-step-3-solution` | `save-team.php` `my-teams.php` `delete-team.php` |
+| 4 | `step-4-solution` | `catalog.php` |
+| 5 | `step-5-solution` | `src/db.php` `src/pokemon.php` |
+| 6 | `step-6-solution` | `src/team.php` `api/team.php` |
+| 7 | `step-7-solution` | `save-team.php` `my-teams.php` `delete-team.php` |
 
 Récupérer une solution est permis, mais ça se voit dans l'historique et ça ne compte pas comme une étape faite.
 
 ## Organisation des fichiers
 
 ```
-catalog.php          étape 0 : une première page PHP
+catalog.php          étape 4 : une première page PHP
 partials/            l'en-tête et le pied de page communs, fournis
 config.example.php   modèle de config.php (identifiants de la base)
-database/pokedex.sql la base, à importer dans phpMyAdmin (étape 1)
+database/pokedex.sql la base, à importer dans phpMyAdmin (étape 5)
 src/                 les fonctions PHP : base, Pokémon, équipe
 api/                 les adresses appelées par le JavaScript, qui répondent du JSON
-save-team.php        étape 3 : enregistrer l'équipe
-my-teams.php         étape 3 : les équipes enregistrées
+save-team.php        étape 7 : enregistrer l'équipe
+my-teams.php         étape 7 : les équipes enregistrées
 js/                  le JavaScript de lundi, branché sur api/
 tests.html, tests/   les tests de mardi
 ```

@@ -1,5 +1,5 @@
 <?php
-// Step 2: the team rules, checked by the server.
+// Step 6: the team rules, checked by the server.
 
 const TEAM_MAX = 6;
 
