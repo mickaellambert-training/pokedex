@@ -5,7 +5,9 @@ async function postForm(path, fields) {
   const body = new FormData();
   for (const [key, value] of Object.entries(fields)) body.append(key, value);
   const response = await fetch(path, { method: 'POST', body });
-  return { url: response.url, text: await response.text() };
+  // The address after the redirects, without "http://localhost/…/" (easier to read in the dashboard).
+  const url = response.url.slice(new URL('.', location.href).href.length);
+  return { url, text: await response.text() };
 }
 
 /** Runs a test with Pikachu alone in the team, then deletes the test teams. */
@@ -29,29 +31,32 @@ describe("Étape 3 · Enregistrer l'équipe (save-team.php, my-teams.php)", () =
   test('★★ enregistrer une équipe redirige vers my-teams.php?saved=…', async () => {
     await withTestTeam(async () => {
       const result = await postForm('save-team.php', { name: '[test] Équipe de test' });
-      expect(result.url.includes('my-teams.php?saved=')).toBe(true);
+      expect(result.url).toContain('my-teams.php?saved=');
     });
-  });
+  }, { where: 'save-team.php', hint: "Après les INSERT, header('Location: my-teams.php?saved=' . $teamId) puis exit." });
   test('★★ un nom vide est refusé (my-teams.php?error=…)', async () => {
     await withTestTeam(async () => {
       const result = await postForm('save-team.php', { name: '   ' });
-      expect(result.url.includes('error=')).toBe(true);
+      expect(result.url).toContain('error=');
     });
-  });
+  }, { where: 'save-team.php', hint: 'trim() le nom avant de vérifier qu\'il est vide.' });
   test("★★★ le nom est échappé à l'affichage (pas de faille XSS)", async () => {
     await withTestTeam(async () => {
       const result = await postForm('save-team.php', { name: '[test] <b>XSS</b>' });
-      expect(result.text.includes('[test] &lt;b&gt;XSS&lt;/b&gt;')).toBe(true);
-      expect(result.text.includes('<b>XSS</b>')).toBe(false);
+      expect(result.text).toContain('[test] &lt;b&gt;XSS&lt;/b&gt;');
+      expect(result.text).not.toContain('<b>XSS</b>');
     });
-  });
+  }, { hint: 'htmlspecialchars() sur le nom, au moment de l\'afficher dans my-teams.php.', where: 'my-teams.php', section: 'xss' });
   test('★★★ Bonus : supprimer une équipe (delete-team.php)', async () => {
     await withTestTeam(async () => {
       const saved = await postForm('save-team.php', { name: '[test] À supprimer' });
-      const id = new URL(saved.url).searchParams.get('saved');
+      // The team must be saved first, otherwise there is nothing to delete.
+      expect(saved.url).toContain('my-teams.php?saved=');
+      expect(saved.text).toContain('[test] À supprimer');
+      const id = new URL(saved.url, location.href).searchParams.get('saved');
       const result = await postForm('delete-team.php', { id });
-      expect(result.url.includes('my-teams.php')).toBe(true);
-      expect(result.text.includes('[test] À supprimer')).toBe(false);
+      expect(result.url).toContain('my-teams.php');
+      expect(result.text).not.toContain('[test] À supprimer');
     });
-  });
+  }, { hint: 'DELETE FROM team WHERE id = ? en requête préparée ; les membres partent avec (ON DELETE CASCADE).', where: 'delete-team.php', section: 'bonus' });
 });
