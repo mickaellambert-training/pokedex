@@ -50,7 +50,7 @@ CREATE TABLE pokemon_ability (
   FOREIGN KEY (ability_key) REFERENCES ability (ability_key)
 );
 
--- Étape 3 : les équipes enregistrées.
+-- Étapes 6 et 7 : les équipes enregistrées.
 CREATE TABLE team (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(40) NOT NULL,
