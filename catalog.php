@@ -1,6 +1,6 @@
 <?php
 // Step 0: a first PHP page. The server builds the HTML, the browser only receives the result.
-// Levels: ★ easy, ★★ medium, ★★★ hard.
+// Levels: ★ easy, ★★ medium. Do the ★ TODOs first, then the ★★ ones.
 
 $pageTitle = 'Catalogue';
 
@@ -12,11 +12,11 @@ $pokemons = [
     ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
 ];
 
-// TODO ★★ Include the top of the page (partials/header.php). Instructions: step 0 page, section "include".
+// TODO ★★ Include the top of the page (partials/header.php). Instructions: step 0 page, section « L'en-tête ».
 ?>
-<p class="status"><!-- TODO ★ The number of Pokémon in $pokemons. Instructions: step 0 page, section "count". --> Pokémon</p>
+<p class="status"><!-- TODO ★ The number of Pokémon in $pokemons. Instructions: step 0 page, section « Le nombre de Pokémon ». --> Pokémon</p>
 <ul class="grid">
-  <!-- TODO ★ One card per Pokémon: a foreach loop around the <li> below, the number on 3 digits. Instructions: step 0 page, sections "foreach" and "number". -->
+  <!-- TODO ★ One card per Pokémon: a foreach loop around the <li> below, the number on 3 digits. Instructions: step 0 page, sections « Une carte par Pokémon » and « Le numéro sur trois chiffres ». -->
   <li>
     <div class="card">
       <span class="card-number">#001</span>
@@ -25,4 +25,4 @@ $pokemons = [
     </div>
   </li>
 </ul>
-<?php // TODO ★ Include the bottom of the page (partials/footer.php). ?>
+<?php // TODO ★★ Include the bottom of the page (partials/footer.php). Instructions: step 0 page, section « Le pied de page ». ?>
