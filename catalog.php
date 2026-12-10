@@ -1,9 +1,9 @@
 <?php
-// Step 0: a first PHP page. The server builds the HTML, the browser only receives the result.
+// Step 4: a first PHP page. The server builds the HTML, the browser only receives the result.
 
 $pageTitle = 'Catalogue';
 
-// Written by hand for now: in step 1, these Pokémon will come from the database.
+// Written by hand for now: in step 5, these Pokémon will come from the database.
 $pokemons = [
     ['id' => 1, 'name' => 'Bulbizarre', 'type' => 'Plante'],
     ['id' => 4, 'name' => 'Salamèche', 'type' => 'Feu'],

@@ -1,5 +1,5 @@
 <?php
-// Step 3: GET my-teams.php -> the saved teams, newest first.
+// Step 7: GET my-teams.php -> the saved teams, newest first.
 
 require __DIR__ . '/src/db.php';
 

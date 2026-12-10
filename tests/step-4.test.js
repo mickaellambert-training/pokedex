@@ -1,6 +1,6 @@
-// Step 0 tests: catalog.php.
+// Step 4 tests: catalog.php.
 
-describe('Étape 0 · Une première page PHP (catalog.php)', () => {
+describe('Étape 4 · Une première page PHP (catalog.php)', () => {
   test('★ catalog.php est exécuté par PHP (pas de « <?php » dans la page reçue)', async () => {
     const page = await getText('catalog.php');
     expect(page.status).toBe(200);

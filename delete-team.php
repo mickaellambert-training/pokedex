@@ -1,5 +1,5 @@
 <?php
-// Step 3, bonus: POST delete-team.php (the "Supprimer" button of my-teams.php) -> deletes a team.
+// Step 7, bonus: POST delete-team.php (the "Supprimer" button of my-teams.php) -> deletes a team.
 
 require __DIR__ . '/src/db.php';
 

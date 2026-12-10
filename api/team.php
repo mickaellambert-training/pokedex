@@ -1,5 +1,5 @@
 <?php
-// Step 2: the team, kept in the session.
+// Step 6: the team, kept in the session.
 //   GET  api/team.php                     -> {"team": [1, 4, 7]}
 //   POST api/team.php  action=add&id=25   -> {"team": [...], "message": "Pikachu rejoint votre équipe !"}
 //   POST api/team.php  action=remove&id=25

@@ -1,5 +1,5 @@
 <?php
-// Step 3: POST save-team.php (the "Enregistrer l'équipe" form) -> saves the team, then redirects.
+// Step 7: POST save-team.php (the "Enregistrer l'équipe" form) -> saves the team, then redirects.
 
 require __DIR__ . '/src/db.php';
 require __DIR__ . '/src/team.php';
