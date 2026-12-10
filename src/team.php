@@ -15,24 +15,27 @@ function getTeam(): array
 }
 
 /**
- * ★★ Finds the French name of a Pokémon, or null if this id does not exist.
+ * ★ Finds the French name of a Pokémon, or null if this id does not exist.
  * The id comes from the user: use a prepared query, never put it into the SQL text.
  */
 function findPokemonName(PDO $db, int $id): ?string
 {
-    // TODO ★★ Instructions: step 6 page, section "prepared query".
+    // TODO ★ Instructions: step 6 page, section « Le nom du Pokémon ».
     return null;
 }
 
 /**
- * ★★ Adds a Pokémon to the team if the rules allow it: it exists, it is not already in the team,
- * and the team has fewer than TEAM_MAX Pokémon. The messages are the same as on Monday.
+ * Adds a Pokémon to the team if the rules allow it.
+ *   ★  it exists (otherwise: "Ce Pokémon n'existe pas.")
+ *   ★★ it is not already in the team, and the team has fewer than TEAM_MAX Pokémon
+ * The messages are the same as on Monday.
  *
  * @return array{ok: bool, message: string}
  */
 function addToTeam(PDO $db, int $id): array
 {
-    // TODO ★★ Instructions: step 6 page, section "addToTeam".
+    // TODO ★ Instructions: step 6 page, section « L'ajout ».
+    // TODO ★★ Instructions: step 6 page, section « Les règles ».
     return ['ok' => false, 'message' => "Étape 6 : l'ajout est à écrire dans src/team.php (fonction addToTeam)."];
 }
 
@@ -41,5 +44,5 @@ function addToTeam(PDO $db, int $id): array
  */
 function removeFromTeam(int $id): void
 {
-    // TODO ★ Instructions: step 6 page, section "removeFromTeam".
+    // TODO ★ Instructions: step 6 page, section « Le retrait ».
 }
