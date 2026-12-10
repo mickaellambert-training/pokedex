@@ -19,9 +19,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $name = '';
 $team = getTeam();
 
+// TODO ★★★ Bonus, once the ★★ works: wrap the INSERTs in a transaction (all or nothing).
+//          Instructions: step 7 page, section « La transaction ».
+
 // TODO ★★ Save the team with prepared queries: one INSERT into team, then one INSERT into team_member
 //         per Pokémon. Then redirect to my-teams.php?saved=<the new team id>.
 //         Instructions: step 7 page, section « Enregistrer ».
 
-// TODO ★★★ Bonus: wrap the INSERTs in a transaction (all or nothing).
-//          Instructions: step 7 page, section « La transaction ».
