@@ -1,5 +1,6 @@
 <?php
 // Step 6: the team, kept in the session.
+// Levels: ★ easy, ★★ medium, ★★★ hard.
 //   GET  api/team.php                     -> {"team": [1, 4, 7]}
 //   POST api/team.php  action=add&id=25   -> {"team": [...], "message": "Pikachu rejoint votre équipe !"}
 //   POST api/team.php  action=remove&id=25
@@ -8,13 +9,14 @@ require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/json.php';
 require __DIR__ . '/../src/team.php';
 
-// TODO ★ Start the session: without it, $_SESSION stays empty. Instructions: step 6 page, section "session".
+// TODO ★ Start the session: without it, $_SESSION stays empty. Instructions: step 6 page, section « La session ».
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     sendJson(['team' => getTeam()]);
 }
 
-// TODO ★ Read the action and the id sent by the JavaScript (in $_POST). Instructions: step 6 page, section "$_POST".
+// TODO ★ Read the action and the id sent by the JavaScript, like a form (in $_POST).
+//        Instructions: step 6 page, section « Les données envoyées ».
 $action = '';
 $id = 0;
 
