@@ -9,5 +9,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $statement->execute(['id' => (int) ($_POST['id'] ?? 0)]);
 }
 
-header('Location: my-teams.php?deleted=1');
+header('Location: my-teams.php' . ($_SERVER['REQUEST_METHOD'] === 'POST' ? '?deleted=1' : ''));
 exit;
