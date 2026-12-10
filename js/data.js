@@ -18,7 +18,7 @@ async function fetchJson(path, options) {
     data = JSON.parse(text);
   } catch {
     // Usually a PHP error or warning printed before the JSON: open the URL to read it.
-    throw new Error(`${path} n'a pas renvoyé du JSON. Ouvrez ${API_URL + path} dans le navigateur pour lire l'erreur PHP.`);
+    throw new Error(`${path} n'a pas renvoyé du JSON. Ouvre ${API_URL + path} dans le navigateur pour lire l'erreur PHP.`);
   }
   if (!response.ok && !(data && data.message)) {
     throw new Error(`${path} a répondu avec le statut ${response.status}.`);
