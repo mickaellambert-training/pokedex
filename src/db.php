@@ -3,9 +3,11 @@
 
 /**
  * Returns the PDO connection, created once and then reused.
+ * The settings (host, port, dbname, user, password) are in config.php.
  */
 function getDb(): PDO
 {
+    // static: the variable survives between two calls, so the connection is opened only once.
     static $pdo = null;
     if ($pdo === null) {
         $config = require __DIR__ . '/../config.php';
