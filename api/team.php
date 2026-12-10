@@ -19,7 +19,7 @@ $id = (int) ($_POST['id'] ?? 0);
 
 if ($action === 'add') {
     $result = addToTeam(getDb(), $id);
-    sendJson(['team' => getTeam(), 'message' => $result['message']], $result['ok'] ? 200 : 400);
+    sendJson(['ok' => $result['ok'], 'team' => getTeam(), 'message' => $result['message']], $result['ok'] ? 200 : 400);
 }
 
 if ($action === 'remove') {
