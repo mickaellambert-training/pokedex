@@ -1,5 +1,5 @@
 <?php
-// Step 1: turns database rows into the clean Pokémon the JavaScript expects.
+// Step 5: turns database rows into the clean Pokémon the JavaScript expects.
 // Levels: ★ easy, ★★ medium, ★★★ hard. toPokemon() and its helpers are provided.
 // It is Monday's toPokemon(), written in PHP: the server now does the work.
 
@@ -68,7 +68,7 @@ function findAllPokemons(PDO $db): array
     // ★★ Types of every Pokémon, in one query: [1 => [['key' => 'grass', 'label' => 'Plante'], ...], ...]
     $typesById = [];
     // TODO ★★ Same pattern as the abilities just below, with the pokemon_type and type tables.
-    //         Instructions: step 1 page, section "the types".
+    //         Instructions: step 5 page, section "the types".
 
     // Abilities of every Pokémon, in one query: [1 => ['Engrais', 'Chlorophylle'], ...] (provided, as an example)
     $abilitiesById = [];
@@ -82,6 +82,6 @@ function findAllPokemons(PDO $db): array
 
     // ★ The Pokémon themselves, ordered by number, each one turned into a clean array with toPokemon().
     $pokemons = [];
-    // TODO ★ Instructions: step 1 page, section "the Pokémon".
+    // TODO ★ Instructions: step 5 page, section "the Pokémon".
     return $pokemons;
 }

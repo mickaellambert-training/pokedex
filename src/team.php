@@ -1,5 +1,5 @@
 <?php
-// Step 2: the team rules, checked by the server.
+// Step 6: the team rules, checked by the server.
 // Levels: ★ easy, ★★ medium, ★★★ hard.
 
 const TEAM_MAX = 6;
@@ -20,7 +20,7 @@ function getTeam(): array
  */
 function findPokemonName(PDO $db, int $id): ?string
 {
-    // TODO ★★ Instructions: step 2 page, section "prepared query".
+    // TODO ★★ Instructions: step 6 page, section "prepared query".
     return null;
 }
 
@@ -32,7 +32,7 @@ function findPokemonName(PDO $db, int $id): ?string
  */
 function addToTeam(PDO $db, int $id): array
 {
-    // TODO ★★ Instructions: step 2 page, section "addToTeam".
+    // TODO ★★ Instructions: step 6 page, section "addToTeam".
     return ['ok' => false, 'message' => "Étape 2 : l'ajout est à écrire dans src/team.php (fonction addToTeam)."];
 }
 
@@ -41,5 +41,5 @@ function addToTeam(PDO $db, int $id): array
  */
 function removeFromTeam(int $id): void
 {
-    // TODO ★ Instructions: step 2 page, section "removeFromTeam".
+    // TODO ★ Instructions: step 6 page, section "removeFromTeam".
 }

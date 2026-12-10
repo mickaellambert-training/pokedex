@@ -1,5 +1,5 @@
 <?php
-// Step 1: the connection to the database, shared by every PHP file.
+// Step 5: the connection to the database, shared by every PHP file.
 // Levels: ★ easy, ★★ medium, ★★★ hard.
 
 /**
@@ -8,6 +8,6 @@
  */
 function getDb(): PDO
 {
-    // TODO ★★ Instructions: step 1 page, section "getDb".
+    // TODO ★★ Instructions: step 5 page, section "getDb".
     throw new RuntimeException('Étape 1 : la connexion PDO est à écrire dans src/db.php (fonction getDb).');
 }

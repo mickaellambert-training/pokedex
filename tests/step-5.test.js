@@ -1,4 +1,4 @@
-// Step 1 tests: api/pokemons.php and src/pokemon.php.
+// Step 5 tests: api/pokemons.php and src/pokemon.php.
 
 const expectedSquirtle = {
   id: 7,
@@ -10,7 +10,7 @@ const expectedSquirtle = {
   abilities: ['Torrent', 'Cuvette'],
 };
 
-describe('Étape 1 · La vraie base (api/pokemons.php)', () => {
+describe('Étape 5 · La vraie base (api/pokemons.php)', () => {
   test('★ api/pokemons.php renvoie du JSON avec le statut 200', async () => {
     const { status, body } = await callJson('api/pokemons.php');
     expect(status).toBe(200);

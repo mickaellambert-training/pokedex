@@ -1,4 +1,4 @@
-// Step 2 tests: api/team.php and src/team.php.
+// Step 6 tests: api/team.php and src/team.php.
 // They use YOUR session: your team is emptied during the tests, then put back.
 
 async function withEmptyTeam(run) {
@@ -13,7 +13,7 @@ async function withEmptyTeam(run) {
   }
 }
 
-describe("Étape 2 · L'équipe côté serveur (api/team.php)", () => {
+describe("Étape 6 · L'équipe côté serveur (api/team.php)", () => {
   test('★ GET renvoie {"team": [...]}', async () => {
     const { status, body } = await callJson('api/team.php');
     expect(status).toBe(200);
