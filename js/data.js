@@ -1,5 +1,7 @@
 // Step 1: fetch the Pokémon and turn raw data into clean objects.
 
+// If github.io is blocked on your network, use the copy in this repository instead:
+// const DATA_URL = 'data/';
 const DATA_URL = 'https://mickaellambert-training.github.io/pokedex-data/';
 
 /** French stat labels, in display order. */
