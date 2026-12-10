@@ -123,8 +123,8 @@ function createSlot(pokemon) {
 
   const type = document.createElement('span');
   type.className = 'slot-type type-pill';
-  type.textContent = pokemon.types[0].label;
-  type.dataset.type = pokemon.types[0].key;
+  type.textContent = pokemon.types[0]?.label ?? '';
+  type.dataset.type = pokemon.types[0]?.key ?? '';
 
   const text = document.createElement('span');
   text.className = 'slot-text';
