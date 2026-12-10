@@ -33,7 +33,7 @@ function findPokemonName(PDO $db, int $id): ?string
 function addToTeam(PDO $db, int $id): array
 {
     // TODO ★★ Instructions: step 6 page, section "addToTeam".
-    return ['ok' => false, 'message' => "Étape 2 : l'ajout est à écrire dans src/team.php (fonction addToTeam)."];
+    return ['ok' => false, 'message' => "Étape 6 : l'ajout est à écrire dans src/team.php (fonction addToTeam)."];
 }
 
 /**

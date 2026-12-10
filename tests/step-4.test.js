@@ -10,13 +10,16 @@ describe('Étape 4 · Une première page PHP (catalog.php)', () => {
   test('★ la page affiche le nombre de Pokémon (« 4 Pokémon »)', async () => {
     const doc = parseHtml((await getText('catalog.php')).text);
     const status = doc.querySelector('.status');
-    expect(status && status.textContent.replace(/\s+/g, ' ').trim()).toBe('4 Pokémon');
+    const cards = doc.querySelectorAll('.card').length;
+    // 4 with the hand-written array, 151 once step 5 brings the database: the number must match the cards.
+    expect(cards >= 4).toBe(true);
+    expect(status && status.textContent.replace(/\s+/g, ' ').trim()).toBe(`${cards} Pokémon`);
   }, { where: 'catalog.php, le TODO « count »', hint: 'count reçoit le tableau, et <?= ?> affiche le résultat.' });
   test('★ une carte par Pokémon du tableau, chacune avec sa propre image', async () => {
     const doc = parseHtml((await getText('catalog.php')).text);
     const images = [...doc.querySelectorAll('.card-image')].map((image) => image.getAttribute('src'));
-    expect(images).toHaveLength(4);
-    expect(new Set(images).size).toBe(4);
+    expect(images.length >= 4).toBe(true);
+    expect(new Set(images).size).toBe(images.length);
   }, { where: 'catalog.php, le TODO « foreach »', hint: 'Dans la boucle, l’adresse de l’image utilise $pokemon[\'id\'] au lieu du 1 écrit en dur.' });
   test('★ les numéros sont sur trois chiffres (#025)', async () => {
     const doc = parseHtml((await getText('catalog.php')).text);

@@ -61,16 +61,22 @@ function toPokemon(array $row, array $types, array $abilities): array
 }
 
 /**
- * All the Pokémon, ordered by number, with their types and abilities.
+ * ★★ Types of every Pokémon, in one query, grouped by Pokémon: [1 => [['key' => 'grass', 'label' => 'Plante'], ...], ...]
  */
-function findAllPokemons(PDO $db): array
+function findTypesById(PDO $db): array
 {
-    // ★★ Types of every Pokémon, in one query: [1 => [['key' => 'grass', 'label' => 'Plante'], ...], ...]
     $typesById = [];
-    // TODO ★★ Same pattern as the abilities just below, with the pokemon_type and type tables.
-    //         Instructions: step 5 page, section "the types".
+    // TODO ★★ Same pattern as findAbilitiesById() just below, with the pokemon_type and type tables.
+    //         Instructions: step 5 page, section « Les types ».
+    return $typesById;
+}
 
-    // Abilities of every Pokémon, in one query: [1 => ['Engrais', 'Chlorophylle'], ...] (provided, as an example)
+/**
+ * Abilities of every Pokémon, in one query, grouped by Pokémon: [1 => ['Engrais', 'Chlorophylle'], ...]
+ * Provided: the model for findTypesById() just above.
+ */
+function findAbilitiesById(PDO $db): array
+{
     $abilitiesById = [];
     $sql = 'SELECT pa.pokemon_id, a.label
             FROM pokemon_ability pa
@@ -79,9 +85,28 @@ function findAllPokemons(PDO $db): array
     foreach ($db->query($sql) as $row) {
         $abilitiesById[$row['pokemon_id']][] = $row['label'];
     }
+    return $abilitiesById;
+}
 
-    // ★ The Pokémon themselves, ordered by number, each one turned into a clean array with toPokemon().
+/**
+ * ★ All the Pokémon, ordered by number, each one turned into a clean array with toPokemon().
+ */
+function findAllPokemons(PDO $db): array
+{
+    $typesById = findTypesById($db);
+    $abilitiesById = findAbilitiesById($db);
+
     $pokemons = [];
-    // TODO ★ Instructions: step 5 page, section "the Pokémon".
+    // TODO ★ Instructions: step 5 page, section « Les Pokémon ».
     return $pokemons;
+}
+
+/**
+ * ★★★ One Pokémon, or null if this id does not exist.
+ * The id comes from the address (api/pokemon.php?id=25): use a prepared query, never put it into the SQL text.
+ */
+function findPokemon(PDO $db, int $id): ?array
+{
+    // TODO ★★★ Instructions: step 5 page, section « Un seul Pokémon ».
+    return null;
 }
