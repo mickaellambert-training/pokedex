@@ -17,32 +17,32 @@ describe('Étape 2 · La recherche et le tri (js/pokedex.js)', () => {
     listState.query = '';
     listState.sort = 'number';
     expect(namesOf(getVisiblePokemons())).toEqual(['Bulbizarre', 'Carapuce', 'Évoli']);
-  });
+  }, { hint: 'Copie le tableau avant de trier ([...allPokemons]), puis sort() sur id.' });
   test('★★ « evoli » trouve Évoli (accents et majuscules ignorés)', () => {
     allPokemons = sampleList;
     listState.query = 'evoli';
     listState.sort = 'number';
     expect(namesOf(getVisiblePokemons())).toEqual(['Évoli']);
-  });
+  }, { hint: 'Normalise les deux côtés : toLowerCase() puis normalize(\'NFD\') et retire les accents.' });
   test('★★ « CARA » trouve Carapuce', () => {
     allPokemons = sampleList;
     listState.query = 'CARA';
     listState.sort = 'number';
     expect(namesOf(getVisiblePokemons())).toEqual(['Carapuce']);
-  });
+  }, { hint: 'includes() sur le nom normalisé, comme pour « evoli ».' });
   test('★★ le tri par nom suit l’ordre alphabétique français', () => {
     allPokemons = sampleList;
     listState.query = '';
     listState.sort = 'name';
     expect(namesOf(getVisiblePokemons())).toEqual(['Bulbizarre', 'Carapuce', 'Évoli']);
-  });
+  }, { hint: 'sort((a, b) => a.name.localeCompare(b.name, \'fr\')).' });
   test('★★ getVisiblePokemons ne modifie pas allPokemons', () => {
     allPokemons = [...sampleList];
     listState.query = '';
     listState.sort = 'name';
     getVisiblePokemons();
     expect(namesOf(allPokemons)).toEqual(['Évoli', 'Bulbizarre', 'Carapuce']);
-  });
+  }, { hint: 'sort() trie le tableau sur place : trie une copie, jamais allPokemons.' });
   test('Bonus · « #007 » trouve Carapuce par son numéro', () => {
     allPokemons = sampleList;
     listState.query = '#007';
