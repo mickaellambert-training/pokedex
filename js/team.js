@@ -152,8 +152,9 @@ function renderSummary(members) {
   const average = Math.round(totals.reduce((sum, total) => sum + total, 0) / totals.length);
   const line = document.createElement('p');
   line.className = 'summary-empty';
-  line.innerHTML = 'Moyenne du total des statistiques : <strong></strong>';
-  line.querySelector('strong').textContent = average;
+  const value = document.createElement('strong');
+  value.textContent = average;
+  line.append('Moyenne du total des statistiques : ', value);
 
   container.replaceChildren(list, line);
 }
