@@ -1,7 +1,9 @@
 // Step 1: fetch the Pokémon and turn raw data into clean objects.
 // Levels: ★ easy, ★★ medium, ★★★ hard.
 
-// If github.io is blocked on your network, use the copy in this repository instead:
+// If github.io is blocked on your network, use the copy in this repository instead.
+// It only works through a local server (Live Server in VS Code, or python3 -m http.server),
+// not with a double-click: the browser refuses fetch on file:// addresses.
 // const DATA_URL = 'data/';
 const DATA_URL = 'https://mickaellambert-training.github.io/pokedex-data/';
 
