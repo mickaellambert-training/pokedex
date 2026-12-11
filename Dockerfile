@@ -7,7 +7,7 @@ FROM php:8.3-apache
 # PDO can talk to MySQL and MariaDB only with this extension.
 RUN docker-php-ext-install pdo_mysql
 
-# The project, in the folder served by Apache (.dockerignore keeps config.php and .git out).
+# The project, in the folder served by Apache (.dockerignore keeps out config.php, .git and the files the app does not need).
 COPY . /var/www/html/
 
 # The settings of the database come from environment variables (see compose.yaml).
