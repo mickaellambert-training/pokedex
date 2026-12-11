@@ -40,10 +40,11 @@ describe('Étape 2 · La recherche et le tri (js/pokedex.js)', () => {
     allPokemons = [...sampleList];
     listState.query = '';
     listState.sort = 'name';
-    getVisiblePokemons();
+    // The sorted copy first, so that the provided code (which returns allPokemons as is) does not pass.
+    expect(namesOf(getVisiblePokemons())).toEqual(['Bulbizarre', 'Carapuce', 'Évoli']);
     expect(namesOf(allPokemons)).toEqual(['Évoli', 'Bulbizarre', 'Carapuce']);
   }, { hint: 'sort() trie le tableau sur place : trie une copie, jamais allPokemons.' });
-  test('Bonus · « #007 » trouve Carapuce par son numéro', () => {
+  test('★★★ Bonus · « #007 » trouve Carapuce par son numéro', () => {
     allPokemons = sampleList;
     listState.query = '#007';
     listState.sort = 'number';
