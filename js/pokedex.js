@@ -67,7 +67,11 @@ function showDetail(id) {
   // TODO ★★★ Instructions: step 2 page, section "showDetail".
 }
 
-/** ★★ Search input, sort button, card clicks (event delegation), previous and next arrows. */
+/**
+ * ★★ Search input, sort button, card clicks (event delegation).
+ * ★★★ Previous and next arrows of the detail view: write them here too, after showDetail.
+ */
 function setupList() {
   // TODO ★★ Instructions: step 2 page, section "setupList".
+  // TODO ★★★ Instructions: step 2 page, section "Les flèches".
 }
