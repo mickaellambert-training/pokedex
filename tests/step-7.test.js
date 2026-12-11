@@ -2,12 +2,12 @@
 // The teams they save are named "[test] …" and deleted right after (tests/cleanup.php).
 
 async function postForm(path, fields) {
-  const body = new FormData();
-  for (const [key, value] of Object.entries(fields)) body.append(key, value);
-  const response = await fetch(path, { method: 'POST', body });
+  const response = await fetch(path, { method: 'POST', body: formBody(fields) });
   // The address after the redirects, without "http://localhost/…/" (easier to read in the dashboard).
   const url = response.url.slice(new URL('.', location.href).href.length);
-  return { url, text: await response.text() };
+  const text = await response.text();
+  rememberCsrf(text);
+  return { url, text };
 }
 
 /** Runs a test with Pikachu alone in the team, then deletes the test teams. */
