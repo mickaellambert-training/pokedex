@@ -14,26 +14,26 @@ describe('Étape 4 · Une première page PHP (catalog.php)', () => {
     // 4 with the hand-written array, 151 once step 5 brings the database: the number must match the cards.
     expect(cards >= 4).toBe(true);
     expect(status && status.textContent.replace(/\s+/g, ' ').trim()).toBe(`${cards} Pokémon`);
-  }, { where: 'catalog.php, le TODO « count »', hint: 'count reçoit le tableau, et <?= ?> affiche le résultat.' });
+  }, { where: 'catalog.php, section « Le nombre de Pokémon »', hint: 'count reçoit le tableau, et <?= ?> affiche le résultat.' });
   test('★ une carte par Pokémon du tableau, chacune avec sa propre image', async () => {
     const doc = parseHtml((await getText('catalog.php')).text);
     const images = [...doc.querySelectorAll('.card-image')].map((image) => image.getAttribute('src'));
     expect(images.length >= 4).toBe(true);
     expect(new Set(images).size).toBe(images.length);
-  }, { where: 'catalog.php, le TODO « foreach »', hint: 'Dans la boucle, l’adresse de l’image utilise $pokemon[\'id\'] au lieu du 1 écrit en dur.' });
+  }, { where: 'catalog.php, section « Une carte par Pokémon »', hint: 'Dans la boucle, l’adresse de l’image utilise $pokemon[\'id\'] au lieu du 1 écrit en dur.' });
   test('★ les numéros sont sur trois chiffres (#025)', async () => {
     const doc = parseHtml((await getText('catalog.php')).text);
     const numbers = [...doc.querySelectorAll('.card-number')].map((element) => element.textContent.trim());
     expect(numbers).toContain('#025');
-  }, { where: 'catalog.php, le TODO « foreach »', hint: 'Garde le # dans le HTML, devant la balise PHP : #<?= str_pad(…) ?>' });
+  }, { where: 'catalog.php, section « Le numéro sur trois chiffres »', hint: 'Garde le # dans le HTML, devant la balise PHP : #<?= str_pad(…) ?>' });
   test("★★ l'en-tête vient de partials/header.php", async () => {
     const doc = parseHtml((await getText('catalog.php')).text);
     expect(doc.querySelector('.topbar .brand-name') !== null).toBe(true);
-  }, { where: 'catalog.php, le TODO « include »', hint: 'En haut de catalog.php, dans le bloc PHP : require __DIR__ . \'/partials/header.php\';' });
+  }, { where: "catalog.php, section « L'en-tête »", hint: 'En haut de catalog.php, dans le bloc PHP : require __DIR__ . \'/partials/header.php\';' });
   test('★★ le pied de page vient de partials/footer.php', async () => {
     const page = await getText('catalog.php');
     const doc = parseHtml(page.text);
     expect(doc.querySelector('.credits') !== null).toBe(true);
     expect(page.text).not.toContain('footer.php');
-  }, { where: 'catalog.php, le dernier TODO', hint: 'En bas du fichier, tu es dans le HTML : garde la balise <?php … ?> et remplace seulement le commentaire.' });
+  }, { where: 'catalog.php, section « Le pied de page »', hint: 'En bas du fichier, tu es dans le HTML : garde la balise <?php … ?> et remplace seulement le commentaire.' });
 });
