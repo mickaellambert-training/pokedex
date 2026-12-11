@@ -67,8 +67,9 @@ describe("Étape 7 · Enregistrer l'équipe (save-team.php, my-teams.php)", () =
       expect(saved.url).toContain('my-teams.php?saved=');
       expect(saved.text).toContain('[test] À supprimer');
       const id = new URL(saved.url, location.href).searchParams.get('saved');
-      // An injection attempt must not delete anything.
-      const attack = await postForm('delete-team.php', { id: '0 OR 1=1' });
+      // An injection attempt must not delete anything. It only targets the "[test]…" teams
+      // (0x5b746573745d25 is '[test]%' in hexadecimal): an injectable query never touches your own teams.
+      const attack = await postForm('delete-team.php', { id: '0 OR name LIKE 0x5b746573745d25' });
       expect(attack.text).toContain('[test] À supprimer');
       const result = await postForm('delete-team.php', { id });
       expect(result.url).toContain('my-teams.php');
