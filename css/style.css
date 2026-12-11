@@ -431,3 +431,97 @@ svg {
   .view { padding: 8px; }
   .detail-body { padding-left: 48px; padding-right: 48px; }
 }
+
+/* ---------- Animations (provided) ----------
+   Small, quick movements so that each change on screen is easy to follow.
+   Pure CSS: your JavaScript has nothing to do. Turned off for people who
+   ask their system to reduce motion. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-medium: 260ms;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.9); }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+}
+@keyframes float {
+  50% { transform: translateY(-4px); }
+}
+
+/* A view that appears (the hidden attribute is removed). */
+.view:not([hidden]) { animation: fade-in var(--dur-medium) var(--ease-out); }
+.view:not([hidden]) .panel { animation: fade-up var(--dur-medium) var(--ease-out); }
+
+/* Cards of the list: they arrive one after the other (the first 12 only, so that a search stays quick). */
+.grid > li { animation: fade-up var(--dur-medium) var(--ease-out) both; }
+.grid > li:nth-child(2)  { animation-delay: 20ms; }
+.grid > li:nth-child(3)  { animation-delay: 40ms; }
+.grid > li:nth-child(4)  { animation-delay: 60ms; }
+.grid > li:nth-child(5)  { animation-delay: 80ms; }
+.grid > li:nth-child(6)  { animation-delay: 100ms; }
+.grid > li:nth-child(7)  { animation-delay: 120ms; }
+.grid > li:nth-child(8)  { animation-delay: 140ms; }
+.grid > li:nth-child(9)  { animation-delay: 160ms; }
+.grid > li:nth-child(10) { animation-delay: 180ms; }
+.grid > li:nth-child(11) { animation-delay: 200ms; }
+.grid > li:nth-child(n + 12) { animation-delay: 220ms; }
+
+/* A card lifts under the mouse, and sinks a little when clicked. */
+.card { transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+.card:hover { transform: translateY(-2px); }
+.card:active { transform: translateY(0) scale(0.98); }
+.card .card-image { transition: transform var(--dur-medium) var(--ease-out); }
+.card:hover .card-image { transform: translateX(-50%) scale(1.08); }
+.card-name { transition: background-color var(--dur-medium), color var(--medium); }
+
+/* Detail: the Pokémon pops in and floats gently, the stat bars fill up. */
+.view-detail { transition: background-color var(--dur-medium) var(--ease-out); }
+.view-detail:not([hidden]) .detail-image { animation: pop var(--dur-medium) var(--ease-out), float 3s ease-in-out 400ms infinite; }
+.types > li { animation: pop var(--dur-medium) var(--ease-out) both; }
+.stat-fill { transform-origin: left; animation: grow-x 600ms var(--ease-out) both; }
+.stat:nth-child(2) .stat-fill { animation-delay: 40ms; }
+.stat:nth-child(3) .stat-fill { animation-delay: 80ms; }
+.stat:nth-child(4) .stat-fill { animation-delay: 120ms; }
+.stat:nth-child(5) .stat-fill { animation-delay: 160ms; }
+.stat:nth-child(6) .stat-fill { animation-delay: 200ms; }
+
+/* Buttons and chips answer to the click. */
+.button, .chip, .round-button, .icon-button, .type-filters button, .slot-remove {
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast);
+}
+.button:not(:disabled):active, .chip:active, .round-button:active, .type-filters button:active, .slot-remove:active { transform: scale(0.95); }
+.icon-button:not(:disabled):active { transform: scale(0.88); }
+.icon-button:not(:disabled):hover { transform: scale(1.1); }
+
+/* Messages slide in. */
+.toast:not([hidden]) { animation: fade-up var(--dur-medium) var(--ease-out); }
+.status:not(:empty) { animation: fade-in var(--dur-medium); }
+.status-error { animation: pop var(--dur-medium) var(--ease-out); }
+
+/* Team: a Pokémon lands in its slot. */
+.slot:not(.slot-empty) { animation: pop var(--dur-medium) var(--ease-out) both; }
+.summary-types .type-pill { animation: pop var(--dur-medium) var(--ease-out) both; }
+
+/* Tuesday pages: the saved teams arrive in turn. */
+.saved-team { animation: fade-up var(--dur-medium) var(--ease-out) both; }
+.saved-team:nth-child(2) { animation-delay: 40ms; }
+.saved-team:nth-child(n + 3) { animation-delay: 80ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
