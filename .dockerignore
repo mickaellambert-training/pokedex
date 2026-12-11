@@ -1,0 +1,7 @@
+# Wednesday (provided): what never goes into the image.
+.git
+.vscode
+.DS_Store
+node_modules
+# Your local settings (XAMPP, MAMP): the image gets config.docker.php instead.
+config.php
