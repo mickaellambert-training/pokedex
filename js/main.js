@@ -5,10 +5,22 @@
  * @param {"list" | "detail" | "team"} name
  */
 function showView(name) {
-  document.querySelectorAll('.view').forEach((view) => {
-    view.hidden = view.id !== `view-${name}`;
-  });
-  window.scrollTo(0, 0);
+  const swap = () => {
+    document.querySelectorAll('.view').forEach((view) => {
+      view.hidden = view.id !== `view-${name}`;
+    });
+    window.scrollTo(0, 0);
+  };
+  // Animation (see the end of css/style.css): forward to a detail or the team, back to the list.
+  const current = document.querySelector('.view:not([hidden])');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || reduceMotion || !current) {
+    swap();
+    return;
+  }
+  const same = current.id === `view-${name}`;
+  document.documentElement.dataset.direction = same ? 'same' : name === 'list' ? 'back' : 'forward';
+  document.startViewTransition(swap);
 }
 
 document.querySelectorAll('[data-back]').forEach((button) => {
@@ -33,6 +45,10 @@ async function start() {
   }
   setupList();
   setupTeam();
+  // First display only: the cards arrive one after the other (css/style.css).
+  const list = document.querySelector('#pokemon-list');
+  list.classList.add('grid-enter');
+  setTimeout(() => list.classList.remove('grid-enter'), 1000);
   refreshList();
 }
 
