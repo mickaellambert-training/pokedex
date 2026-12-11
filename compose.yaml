@@ -20,6 +20,9 @@ services:
   # Step 9: the application, built from the Dockerfile.
   app:
     build: .
+    # Step 10: the name of the image on Docker Hub (DOCKER_USER: your Docker Hub username).
+    # docker compose build, then docker compose push.
+    image: ${DOCKER_USER:-local}/pokedex:1.0
     ports:
       - "8080:80"
     environment:
