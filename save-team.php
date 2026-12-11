@@ -1,6 +1,6 @@
 <?php
 // Step 7: POST save-team.php (the "Enregistrer l'équipe" form) -> saves the team, then redirects.
-// Levels: ★ easy, ★★ medium, ★★★ hard.
+// Levels: ★ easy, ★★ medium.
 
 require __DIR__ . '/src/db.php';
 require __DIR__ . '/src/team.php';
@@ -18,9 +18,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 //        Instructions: step 7 page, section « Lire et valider ».
 $name = '';
 $team = getTeam();
-
-// TODO ★★★ Bonus, once the ★★ works: wrap the INSERTs in a transaction (all or nothing).
-//          Instructions: step 7 page, section « La transaction ».
 
 // TODO ★★ Save the team with prepared queries: one INSERT into team, then one INSERT into team_member
 //         per Pokémon. Then redirect to my-teams.php?saved=<the new team id>.
