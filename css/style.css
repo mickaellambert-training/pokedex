@@ -458,23 +458,34 @@ svg {
   50% { transform: translateY(-4px); }
 }
 
-/* A view that appears (the hidden attribute is removed). */
-.view:not([hidden]) { animation: fade-in var(--dur-medium) var(--ease-out); }
-.view:not([hidden]) .panel { animation: fade-up var(--dur-medium) var(--ease-out); }
+/* Changing view (list, detail, team): showView() in js/main.js asks the
+   browser for a view transition; the new view opens like a card zooming in,
+   and closes the other way. The direction comes from data-direction on <html>. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 300ms; animation-timing-function: var(--ease-out); }
+html[data-direction="forward"]::view-transition-old(root) { animation-name: view-leave-back; }
+html[data-direction="forward"]::view-transition-new(root) { animation-name: view-enter-front; }
+html[data-direction="back"]::view-transition-old(root) { animation-name: view-leave-front; }
+html[data-direction="back"]::view-transition-new(root) { animation-name: view-enter-back; }
+@keyframes view-enter-front { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+@keyframes view-leave-back  { to { opacity: 0; transform: scale(0.98); } }
+@keyframes view-leave-front { to { opacity: 0; transform: translateY(24px) scale(0.97); } }
+@keyframes view-enter-back  { from { opacity: 0; transform: scale(0.98); } }
 
-/* Cards of the list: they arrive one after the other (the first 12 only, so that a search stays quick). */
-.grid > li { animation: fade-up var(--dur-medium) var(--ease-out) both; }
-.grid > li:nth-child(2)  { animation-delay: 20ms; }
-.grid > li:nth-child(3)  { animation-delay: 40ms; }
-.grid > li:nth-child(4)  { animation-delay: 60ms; }
-.grid > li:nth-child(5)  { animation-delay: 80ms; }
-.grid > li:nth-child(6)  { animation-delay: 100ms; }
-.grid > li:nth-child(7)  { animation-delay: 120ms; }
-.grid > li:nth-child(8)  { animation-delay: 140ms; }
-.grid > li:nth-child(9)  { animation-delay: 160ms; }
-.grid > li:nth-child(10) { animation-delay: 180ms; }
-.grid > li:nth-child(11) { animation-delay: 200ms; }
-.grid > li:nth-child(n + 12) { animation-delay: 220ms; }
+/* Cards of the list: on first load only (class added by js/main.js), they
+   arrive one after the other. A search or a sort shows the result at once. */
+.grid-enter > li { animation: fade-up var(--dur-medium) var(--ease-out) both; }
+.grid-enter > li:nth-child(2)  { animation-delay: 20ms; }
+.grid-enter > li:nth-child(3)  { animation-delay: 40ms; }
+.grid-enter > li:nth-child(4)  { animation-delay: 60ms; }
+.grid-enter > li:nth-child(5)  { animation-delay: 80ms; }
+.grid-enter > li:nth-child(6)  { animation-delay: 100ms; }
+.grid-enter > li:nth-child(7)  { animation-delay: 120ms; }
+.grid-enter > li:nth-child(8)  { animation-delay: 140ms; }
+.grid-enter > li:nth-child(9)  { animation-delay: 160ms; }
+.grid-enter > li:nth-child(10) { animation-delay: 180ms; }
+.grid-enter > li:nth-child(11) { animation-delay: 200ms; }
+.grid-enter > li:nth-child(n + 12) { animation-delay: 220ms; }
 
 /* A card lifts under the mouse, and sinks a little when clicked. */
 .card { transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
@@ -484,9 +495,9 @@ svg {
 .card:hover .card-image { transform: translateX(-50%) scale(1.08); }
 .card-name { transition: background-color var(--dur-medium), color var(--medium); }
 
-/* Detail: the Pokémon pops in and floats gently, the stat bars fill up. */
+/* Detail: the Pokémon floats gently, the stat bars fill up. */
 .view-detail { transition: background-color var(--dur-medium) var(--ease-out); }
-.view-detail:not([hidden]) .detail-image { animation: pop var(--dur-medium) var(--ease-out), float 3s ease-in-out 400ms infinite; }
+.view-detail:not([hidden]) .detail-image { animation: float 3s ease-in-out 400ms infinite; }
 .types > li { animation: pop var(--dur-medium) var(--ease-out) both; }
 .stat-fill { transform-origin: left; animation: grow-x 600ms var(--ease-out) both; }
 .stat:nth-child(2) .stat-fill { animation-delay: 40ms; }
