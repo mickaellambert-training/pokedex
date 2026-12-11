@@ -20,7 +20,6 @@ if ($name === '' || mb_strlen($name) > 40 || count($team) === 0) {
 }
 
 $db = getDb();
-$db->beginTransaction();
 
 $statement = $db->prepare('INSERT INTO team (name) VALUES (:name)');
 $statement->execute(['name' => $name]);
@@ -30,8 +29,6 @@ $statement = $db->prepare('INSERT INTO team_member (team_id, pokemon_id, positio
 foreach ($team as $index => $pokemonId) {
     $statement->execute(['team_id' => $teamId, 'pokemon_id' => $pokemonId, 'position' => $index + 1]);
 }
-
-$db->commit();
 
 // Post/Redirect/Get: reloading the next page will not save the team twice.
 header('Location: my-teams.php?saved=' . $teamId);
