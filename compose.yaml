@@ -21,8 +21,11 @@ services:
   app:
     build: .
     # Step 10: the name of the image on Docker Hub. Replace ton-compte with your Docker Hub username.
-    # docker compose build, then docker compose push.
+    # docker compose build, then docker compose push app.
     image: ton-compte/pokedex:1.0
+    # On a Mac with an M chip, uncomment the next line: compose then builds the image for the servers (amd64),
+    # even with docker compose up --build, and the pushed tag never becomes an ARM image.
+    # platform: linux/amd64
     ports:
       - "8080:80"
     environment:
