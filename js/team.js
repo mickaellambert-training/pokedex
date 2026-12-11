@@ -76,14 +76,22 @@ function renderSummary(members) {
   // TODO Bonus ★★★ Instructions: step 3 page, section "renderSummary".
 }
 
-/** ★★★ Updates everything that depends on the team: counters, slots, cards, save button. */
+/**
+ * ★★ Updates everything that depends on the team: counters, cards, save button.
+ * ★★★ Then the 6 slots of the team view, with createSlot.
+ */
 function renderTeam() {
-  // TODO ★★★ Instructions: step 3 page, section "renderTeam".
+  // TODO ★★ Instructions: step 3 page, section "renderTeam".
+  // TODO ★★★ Instructions: step 3 page, section "Les emplacements".
 }
 
-/** ★★ Add/remove button of the detail view, and the × buttons of the team view. */
+/**
+ * ★★ Add/remove button of the detail view.
+ * ★★★ The × buttons of the team view.
+ */
 function setupTeam() {
   // TODO ★★ Instructions: step 3 page, section "setupTeam".
+  // TODO ★★★ Instructions: step 3 page, section "Les emplacements".
 
   // On Tuesday, PHP will handle this form. For now, block the submission.
   document.querySelector('#team-form').addEventListener('submit', (event) => {
