@@ -37,10 +37,10 @@ describe('Étape 1 · Les données (js/data.js)', () => {
   });
   test('★★ formatHeight(7) renvoie "0,7 m"', () => {
     expect(formatHeight(7)).toBe('0,7 m');
-  }, { hint: 'La taille est en décimètres : divise par 10, puis toFixed(1) et remplace le point par une virgule.' });
+  }, { hint: 'La taille est en décimètres : divise par 10, puis toLocaleString(\'fr-FR\', { minimumFractionDigits: 1 }) met la virgule et garde un chiffre après.' });
   test('★★ formatWeight(90) renvoie "9,0 kg", avec un chiffre après la virgule', () => {
     expect(formatWeight(90)).toBe('9,0 kg');
-  }, { hint: 'Le poids est en hectogrammes : même principe que formatHeight, avec « kg ». toFixed(1) garde le 0 de 9,0.' });
+  }, { hint: 'Le poids est en hectogrammes : même principe que formatHeight, avec « kg ». minimumFractionDigits: 1 garde le 0 de 9,0.' });
   test('★★ getDescription renvoie la dernière description française, sans \\n ni \\f', () => {
     expect(getDescription(rawSquirtle.flavor_text_entries)).toBe('Il se protège en se réfugiant dans sa carapace.');
   }, { hint: 'filter() sur language === \'fr\', prends le dernier élément, puis replace() les \\n et \\f par des espaces.' });
@@ -49,9 +49,16 @@ describe('Étape 1 · Les données (js/data.js)', () => {
   }, { hint: 'Sans élément français, le dernier élément du tableau filtré est undefined : vérifie-le avant de lire flavor_text.' });
   test('★★ fetchJson("types.json") renvoie les 17 types', async () => {
     expect(await fetchJson('types.json')).toHaveLength(17);
-  }, { hint: 'await fetch(DATA_URL + file), puis return await response.json().' });
-  test('★★ fetchJson lance une erreur quand le fichier n’existe pas', async () => {
-    await expect(fetchJson('missing.json')).toReject();
+  }, { hint: 'await fetch(DATA_URL + fileName), puis return await response.json(). « Failed to fetch » : la requête n\'est même pas partie. Ouvre dans un onglet l\'adresse construite avec DATA_URL + fileName, puis vérifie ta connexion. Avec la copie locale (DATA_URL = \'data/\'), la page doit être ouverte par un serveur, pas en double-cliquant.' });
+  test('★★ fetchJson lance une erreur quand la réponse n’est pas bonne (404)', async () => {
+    // A 404 whose body is valid JSON: only a check of response.ok can turn it into an error.
+    const dashboardFetch = window.fetch;
+    window.fetch = async () => new Response('[]', { status: 404, statusText: 'Not Found' });
+    try {
+      await expect(fetchJson('missing.json')).toReject();
+    } finally {
+      window.fetch = dashboardFetch;
+    }
   }, { hint: 'fetch() ne lance pas d\'erreur sur une 404 : regarde response.ok et lance toi-même une Error.' });
   test('★★★ toFrenchLabels transforme la liste en objet { clé: libellé }', () => {
     const list = [
