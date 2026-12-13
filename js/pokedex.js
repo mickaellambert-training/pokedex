@@ -2,25 +2,36 @@
 // Niveaux : ★ facile, ★★ moyen, ★★★ difficile. Les fonctions à écrire sont rangées dans cet ordre.
 // Chaque fonction a sa spécification juste au-dessus d'elle : ce qu'elle reçoit, ce qu'elle renvoie
 // ou ce qu'elle fait (avec le HTML à fabriquer) et ses règles. La page de l'étape 2 dit pourquoi elle
-// existe et donne des indices. Le CSS est déjà écrit : avec les bonnes balises et les bonnes classes,
-// tes éléments sont stylés tout seuls.
+// existe, comment la découper et comment vérifier qu'elle marche. Le CSS est déjà écrit : avec les
+// bonnes balises et les bonnes classes, tes éléments sont stylés tout seuls.
 
-/** Les 151 Pokémon propres, rangés ici par main.js une fois chargés. */
+/**
+ * Les 151 Pokémon propres de l'étape 1.
+ * Ici, le tableau est vide : c'est main.js qui le remplit au démarrage, avec
+ *   allPokemons = await loadPokedex();
+ * Les fichiers JavaScript d'une même page partagent leurs variables globales : main.js peut donc
+ * remplir cette variable, et tes fonctions la lisent une fois la page chargée.
+ * Vérifie-le : dans la console de index.html, tape allPokemons.length (151).
+ */
 let allPokemons = [];
 
-/** Ce que l'utilisateur a demandé. */
-const listState = {
-  query: '',
-  sort: 'number', // "number" ou "name"
+/**
+ * Les critères choisis par l'utilisateur : ce qu'il cherche, et comment il trie.
+ * setupList les met à jour, getVisiblePokemons s'en sert pour calculer la liste à afficher.
+ */
+const criteria = {
+  query: '', // le texte tapé dans la recherche, "" au départ
+  sort: 'number', // 'number' (par numéro) ou 'name' (par nom)
 };
 
-/** Le Pokémon affiché dans la fiche détaillée. */
+/** Le Pokémon affiché dans la fiche détaillée (null tant qu'aucune fiche n'est ouverte). */
 let currentPokemon = null;
 
-const listElement = document.querySelector('#pokemon-list');
-const listStatus = document.querySelector('#list-status');
-const searchInput = document.querySelector('#search');
-const sortButton = document.querySelector('#sort');
+// Les éléments de la page dont tu as besoin, déjà récupérés une fois pour toutes : utilise-les.
+const listElement = document.querySelector('#pokemon-list'); // la liste des cartes (<ul>)
+const listStatus = document.querySelector('#list-status'); // le message sous la liste
+const searchInput = document.querySelector('#search'); // le champ de recherche
+const sortButton = document.querySelector('#sort'); // le bouton de tri (# ou A)
 
 /**
  * ★ createCard : la carte d'un Pokémon, prête à être ajoutée à la liste.
@@ -36,6 +47,7 @@ const sortButton = document.querySelector('#sort');
  *     </button>
  *   </li>
  * Règles :
+ *   - elle fabrique l'élément et le renvoie, elle ne l'ajoute pas à la page (c'est le travail de renderList) ;
  *   - les textes se remplissent avec textContent, jamais avec innerHTML ;
  *   - l'image est décorative (le nom est écrit juste en dessous) : son alt reste vide ;
  *   - data-id contient l'identifiant du Pokémon : il dira plus tard sur quelle carte on a cliqué.
@@ -44,12 +56,6 @@ const sortButton = document.querySelector('#sort');
  * @returns {HTMLLIElement}
  */
 function createCard(pokemon) {
-  const card = document.createElement('button');
-  card.type = 'button';
-  card.className = 'card';
-  card.dataset.id = pokemon.id;
-  card.classList.toggle('card-in-team', isInTeam(pokemon.id));
-
   const number = document.createElement('span');
   number.className = 'card-number';
   number.textContent = `#${pokemon.number}`;
@@ -60,40 +66,59 @@ function createCard(pokemon) {
   image.alt = '';
   image.width = 72;
   image.height = 72;
-  image.loading = 'lazy';
 
   const name = document.createElement('span');
   name.className = 'card-name';
   name.textContent = pokemon.name;
 
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'card';
+  card.dataset.id = pokemon.id;
   card.append(number, image, name);
+  // Étape 3 : une carte déjà dans l'équipe garde sa marque.
+  card.classList.toggle('card-in-team', isInTeam(pokemon.id));
+
   const item = document.createElement('li');
   item.append(card);
   return item;
 }
 
 /**
- * ★ renderList : affiche une liste de Pokémon, une carte par Pokémon.
+ * ★ renderList : affiche la liste de Pokémon qu'on lui donne, une carte par Pokémon.
  *
  * Reçoit : une liste de Pokémon propres (les 151, ou le résultat d'une recherche).
  *   [{ id: 1, name: "Bulbizarre", … }, { id: 2, name: "Herbizarre", … }]
  * Fait :
- *   - remplace tout le contenu de #pokemon-list par une carte par Pokémon (createCard) ;
- *   - si la liste est vide, écrit « Aucun Pokémon ne correspond à votre recherche. » dans #list-status ;
+ *   - vide listElement (la liste #pokemon-list), puis y ajoute une carte par Pokémon (createCard) ;
+ *   - si la liste reçue est vide, écrit « Aucun Pokémon ne correspond à votre recherche. » dans listStatus ;
  *   - sinon, vide ce message.
  * Règles :
- *   - elle ne sait pas d'où viennent les Pokémon : elle affiche ce qu'on lui donne ;
+ *   - elle ne sait pas d'où viennent les Pokémon, ni pourquoi la liste a changé : elle affiche ce qu'on lui donne ;
  *   - les anciennes cartes disparaissent : après une recherche, il ne reste que les nouvelles.
  *
  * @param {Pokemon[]} pokemons
  */
 function renderList(pokemons) {
-  listElement.replaceChildren(...pokemons.map(createCard));
-  listStatus.textContent = pokemons.length === 0 ? 'Aucun Pokémon ne correspond à votre recherche.' : '';
+  // 1. Vider la liste.
+  listElement.replaceChildren();
+
+  // 2. Une carte par Pokémon.
+  for (const pokemon of pokemons) {
+    listElement.append(createCard(pokemon));
+  }
+
+  // 3. Le message, seulement si aucun Pokémon ne correspond.
+  if (pokemons.length === 0) {
+    listStatus.textContent = 'Aucun Pokémon ne correspond à votre recherche.';
+  } else {
+    listStatus.textContent = '';
+  }
 }
 
 /**
- * En minuscules et sans accents, pour que "evoli" trouve "Évoli".
+ * Fourni : met un texte en minuscules et sans accents, pour comparer ce que l'utilisateur tape
+ * avec nos données. "Évoli", "EVOLI" et "evoli" deviennent tous "evoli".
  * @param {string} text
  * @returns {string}
  */
@@ -102,32 +127,43 @@ function normalize(text) {
 }
 
 /**
- * ★★ getVisiblePokemons : les Pokémon à afficher, d'après ce que l'utilisateur a demandé.
+ * ★★ getVisiblePokemons : les Pokémon à afficher, d'après les critères de l'utilisateur.
  *
- * Reçoit : rien. Elle lit allPokemons et listState, en haut de ce fichier.
- *   listState = { query: "evoli", sort: "number" }
- * Renvoie : les Pokémon dont le nom contient listState.query, triés selon listState.sort.
+ * Reçoit : rien. Elle lit allPokemons et criteria, en haut de ce fichier.
+ *   criteria = { query: "evoli", sort: "number" }
+ * Renvoie : les Pokémon dont le nom contient criteria.query, triés selon criteria.sort.
  *   [{ id: 133, name: "Évoli", … }]
  * Règles :
  *   - la recherche ignore les majuscules et les accents : "evoli" trouve "Évoli" (normalize est fournie) ;
  *   - une recherche vide garde les 151 Pokémon ;
- *   - listState.sort vaut "number" (tri par id) ou "name" (tri par nom, à la française) ;
+ *   - criteria.sort vaut "number" (tri par id) ou "name" (tri par nom, à la française) ;
  *   - allPokemons ne doit jamais changer d'ordre : trie une copie ;
  *   - elle ne touche pas au DOM (c'est ce qui la rend facile à tester dans tests.html).
- *   - bonus (fait ici) : la recherche trouve aussi le numéro ("25", "025" ou "#025").
  *
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
-  const query = normalize(listState.query.trim()).replace(/^#/, '');
-  const filtered = allPokemons.filter((pokemon) => {
-    if (query === '') {
-      return true;
-    }
-    return normalize(pokemon.name).includes(query) || pokemon.number.includes(query.padStart(3, '0'));
-  });
-  const sorted = [...filtered];
-  if (listState.sort === 'name') {
+  // 1. Ce que l'utilisateur a tapé, dans le même format que nos noms.
+  const query = normalize(criteria.query.trim());
+
+  // 2. Rien de tapé : on garde tout. Sinon, on garde ceux dont le nom contient la recherche.
+  let visible;
+  if (query === '') {
+    visible = allPokemons;
+  } else {
+    visible = allPokemons.filter((pokemon) => {
+      const nameMatches = normalize(pokemon.name).includes(query);
+      // Bonus : "25", "025" ou "#025" trouvent aussi Pikachu par son numéro.
+      const numberMatches = pokemon.number.includes(query.replace(/^#/, '').padStart(3, '0'));
+      return nameMatches || numberMatches;
+    });
+  }
+
+  // 3. Une copie, pour que le tri ne change pas l'ordre de allPokemons.
+  const sorted = visible.slice();
+
+  // 4. Le tri, selon le critère choisi.
+  if (criteria.sort === 'name') {
     sorted.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
   } else {
     sorted.sort((a, b) => a.id - b.id);
@@ -135,7 +171,7 @@ function getVisiblePokemons() {
   return sorted;
 }
 
-/** Affiche la liste selon l'état actuel. */
+/** Fourni : affiche la liste selon les critères actuels. */
 function refreshList() {
   renderList(getVisiblePokemons());
 }
@@ -144,13 +180,14 @@ function refreshList() {
  * ★★ setupList : branche les événements de la liste. main.js l'appelle une fois, au démarrage.
  *
  * Reçoit : rien.
- * Fait :
- *   - chaque lettre tapée dans #search (événement input) met à jour listState.query, puis appelle refreshList() ;
- *   - un clic sur #sort bascule listState.sort entre "number" et "name", le texte du bouton entre "#" et "A",
- *     et son aria-label entre "Trier par nom" et "Trier par numéro", puis appelle refreshList() ;
- *   - un clic sur une carte ouvre sa fiche : showDetail(id).
+ * Fait, en trois écouteurs :
+ *   1. La recherche : chaque lettre tapée dans searchInput (événement input) met à jour criteria.query,
+ *      puis appelle refreshList().
+ *   2. Le tri : un clic sur sortButton bascule criteria.sort entre "number" et "name", le texte du bouton
+ *      entre "#" et "A", et son aria-label entre "Trier par nom" et "Trier par numéro", puis appelle refreshList().
+ *   3. Le clic sur une carte : ouvre sa fiche avec showDetail(id).
  * Règles :
- *   - un seul écouteur de clic pour les 151 cartes, posé sur #pokemon-list (délégation d'événements) ;
+ *   - un seul écouteur de clic pour les 151 cartes, posé sur listElement (délégation d'événements) ;
  *   - un clic entre deux cartes ne fait rien ;
  *   - l'aria-label annonce ce que fera le prochain clic (un lecteur d'écran le lit).
  * ★★★ Les flèches de la fiche (#detail-prev, #detail-next) s'écrivent ici aussi, une fois showDetail écrite :
@@ -159,28 +196,41 @@ function refreshList() {
  *   - elles ont besoin de showDetail et de currentPokemon.
  */
 function setupList() {
+  // 1. La recherche : à chaque lettre, on met à jour le critère puis on réaffiche.
   searchInput.addEventListener('input', () => {
-    listState.query = searchInput.value;
+    criteria.query = searchInput.value;
     refreshList();
   });
 
+  // 2. Le tri : on bascule le critère, le texte et l'aria-label du bouton, puis on réaffiche.
   sortButton.addEventListener('click', () => {
-    listState.sort = listState.sort === 'number' ? 'name' : 'number';
-    sortButton.textContent = listState.sort === 'number' ? '#' : 'A';
-    sortButton.setAttribute('aria-label', listState.sort === 'number' ? 'Trier par nom' : 'Trier par numéro');
+    if (criteria.sort === 'number') {
+      criteria.sort = 'name';
+      sortButton.textContent = 'A';
+      sortButton.setAttribute('aria-label', 'Trier par numéro');
+    } else {
+      criteria.sort = 'number';
+      sortButton.textContent = '#';
+      sortButton.setAttribute('aria-label', 'Trier par nom');
+    }
     refreshList();
   });
 
-  // Un seul écouteur pour les 151 cartes : la délégation d'événements.
+  // 3. Le clic sur une carte : un seul écouteur sur la liste pour les 151 cartes (délégation d'événements).
   listElement.addEventListener('click', (event) => {
-    const card = event.target.closest('.card');
+    const card = event.target.closest('.card'); // la carte cliquée, ou null entre deux cartes
     if (card) {
-      showDetail(Number(card.dataset.id));
+      showDetail(Number(card.dataset.id)); // data-id est une chaîne : "7" devient 7
     }
   });
 
-  document.querySelector('#detail-prev').addEventListener('click', () => showDetail(currentPokemon.id - 1));
-  document.querySelector('#detail-next').addEventListener('click', () => showDetail(currentPokemon.id + 1));
+  // ★★★ Les flèches de la fiche : le numéro d'avant ou d'après.
+  document.querySelector('#detail-prev').addEventListener('click', () => {
+    showDetail(currentPokemon.id - 1);
+  });
+  document.querySelector('#detail-next').addEventListener('click', () => {
+    showDetail(currentPokemon.id + 1);
+  });
 }
 
 /**
@@ -217,34 +267,35 @@ function showDetail(id) {
   }
   currentPokemon = pokemon;
 
-  const view = document.querySelector('#view-detail');
-  view.dataset.type = pokemon.types[0]?.key ?? '';
+  // La couleur de la fiche vient du type principal.
+  document.querySelector('#view-detail').dataset.type = pokemon.types[0]?.key ?? '';
 
+  // Les textes et l'image.
   document.querySelector('#detail-name').textContent = pokemon.name;
   document.querySelector('#detail-number').textContent = `#${pokemon.number}`;
   const image = document.querySelector('#detail-image');
   image.src = pokemon.image;
   image.alt = pokemon.name;
-
-  const types = pokemon.types.map((type) => {
-    const item = document.createElement('li');
-    item.className = 'type-pill';
-    item.dataset.type = type.key;
-    item.textContent = type.label;
-    return item;
-  });
-  document.querySelector('#detail-types').replaceChildren(...types);
-
   document.querySelector('#detail-weight').textContent = pokemon.weight;
   document.querySelector('#detail-height').textContent = pokemon.height;
-  // Une par ligne : le CSS garde les retours à la ligne (white-space: pre-line).
-  document.querySelector('#detail-abilities').textContent = pokemon.abilities.join('\n');
+  document.querySelector('#detail-abilities').textContent = pokemon.abilities.join('\n'); // une par ligne
   document.querySelector('#detail-description').textContent = pokemon.description;
 
-  const stats = pokemon.stats.map((stat) => {
-    const row = document.createElement('li');
-    row.className = 'stat';
+  // Les types : on vide, puis une pastille par type.
+  const typesList = document.querySelector('#detail-types');
+  typesList.replaceChildren();
+  for (const type of pokemon.types) {
+    const pill = document.createElement('li');
+    pill.className = 'type-pill';
+    pill.dataset.type = type.key;
+    pill.textContent = type.label;
+    typesList.append(pill);
+  }
 
+  // Les statistiques : on vide, puis une ligne par statistique, fabriquée comme une carte.
+  const statsList = document.querySelector('#detail-stats');
+  statsList.replaceChildren();
+  for (const stat of pokemon.stats) {
     const label = document.createElement('span');
     label.className = 'stat-label';
     label.textContent = stat.label;
@@ -253,18 +304,20 @@ function showDetail(id) {
     value.className = 'stat-value';
     value.textContent = String(stat.value).padStart(3, '0');
 
-    const bar = document.createElement('span');
-    bar.className = 'stat-bar';
     const fill = document.createElement('span');
     fill.className = 'stat-fill';
     fill.style.width = `${Math.round((stat.value / 255) * 100)}%`;
+    const bar = document.createElement('span');
+    bar.className = 'stat-bar';
     bar.append(fill);
 
+    const row = document.createElement('li');
+    row.className = 'stat';
     row.append(label, value, bar);
-    return row;
-  });
-  document.querySelector('#detail-stats').replaceChildren(...stats);
+    statsList.append(row);
+  }
 
+  // Les flèches : pas de précédent avant le n° 1, pas de suivant après le dernier.
   document.querySelector('#detail-prev').disabled = pokemon.id === 1;
   document.querySelector('#detail-next').disabled = pokemon.id === allPokemons.length;
 
