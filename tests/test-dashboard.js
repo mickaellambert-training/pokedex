@@ -302,13 +302,22 @@ function render(selectedStep) {
     stepList.append(item);
   }
 
-  const failed = all.filter((test) => test.result && !test.result.ok).length;
-  document.querySelector('#count-all').textContent = `Tous · ${total}`;
-  document.querySelector('#count-ko').textContent = `À faire · ${failed}`;
-  document.querySelector('#count-ok').textContent = `Réussis · ${all.filter((test) => test.result?.ok).length}`;
-
   const suite = suites.find((candidate) => candidate.step === selectedStep) || suites[0];
   if (!suite) return;
+
+  // The filters sort the tests of the step shown below, so they count that step only:
+  // Tous = À faire + Réussis + Non lancés (a test of another step, or skipped by ?test=).
+  const shown = suite.tests;
+  const failed = shown.filter((test) => test.result && !test.result.ok).length;
+  const notRun = shown.filter((test) => !test.result).length;
+  document.querySelector('#count-all').textContent = `Tous · ${shown.length}`;
+  document.querySelector('#count-ko').textContent = `À faire · ${failed}`;
+  document.querySelector('#count-ok').textContent = `Réussis · ${shown.filter((test) => test.result?.ok).length}`;
+  const notRunButton = document.querySelector('#count-skipped');
+  if (notRunButton) {
+    notRunButton.textContent = `Non lancés · ${notRun}`;
+    notRunButton.hidden = notRun === 0;
+  }
   document.querySelector('#step-kicker').textContent = `Étape ${suite.step}`;
   document.querySelector('#step-title').textContent = suite.title;
   document.querySelector('#step-files').textContent = suite.file;
@@ -326,6 +335,7 @@ function render(selectedStep) {
     const isKo = test.result && !test.result.ok;
     if (filter === 'ko' && !isKo) continue;
     if (filter === 'ok' && !test.result?.ok) continue;
+    if (filter === 'skipped' && test.result) continue;
     const open = isKo && (location.hash === `#test-${test.id}` || (!firstFailOpened && !location.hash.startsWith('#test-')));
     if (open) firstFailOpened = true;
     list.append(renderTest(suite, test, open));

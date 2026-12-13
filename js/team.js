@@ -1,9 +1,9 @@
-// Step 3: my team (6 at most, no duplicate, clear messages).
-// Levels: ★ easy, ★★ medium, ★★★ hard.
+// Étape 3 : mon équipe (6 au maximum, sans doublon, avec des messages clairs).
+// Niveaux : ★ facile, ★★ moyen, ★★★ difficile.
 
 const TEAM_MAX = 6;
 
-/** Ids of the team members, in the order they were added. */
+/** Les id des membres de l'équipe, dans l'ordre où ils ont été ajoutés. */
 let team = [];
 
 /**
@@ -12,17 +12,17 @@ let team = [];
  * @returns {boolean}
  */
 function isInTeam(id) {
-  // TODO ★ Instructions: step 3 page, section "isInTeam".
+  // TODO ★ Consignes : page de l'étape 3, section « isInTeam ».
   return false;
 }
 
 /**
- * ★★ Adds a Pokémon if the rules allow it. No DOM here: only return the result.
+ * ★★ Ajoute un Pokémon si les règles le permettent. Pas de DOM ici : renvoie seulement le résultat.
  * @param {number} id
  * @returns {{ok: boolean, message: string}}
  */
 function addToTeam(id) {
-  // TODO ★★ Instructions: step 3 page, section "addToTeam".
+  // TODO ★★ Consignes : page de l'étape 3, section « addToTeam ».
 }
 
 /**
@@ -30,11 +30,11 @@ function addToTeam(id) {
  * @param {number} id
  */
 function removeFromTeam(id) {
-  // TODO ★ Instructions: step 3 page, section "removeFromTeam".
+  // TODO ★ Consignes : page de l'étape 3, section « removeFromTeam ».
 }
 
 /**
- * Provided: shows a message under the detail button (hidden when empty).
+ * Fourni : affiche un message sous le bouton de la fiche (caché quand il est vide).
  * @param {string} text
  */
 function showDetailMessage(text) {
@@ -44,23 +44,23 @@ function showDetailMessage(text) {
 }
 
 /**
- * ★★ Sets #team-toggle: "Retirer" (in team), disabled (team full), or "Ajouter".
+ * ★★ Règle #team-toggle : « Retirer » (dans l'équipe), désactivé (équipe complète) ou « Ajouter ».
  * @param {Pokemon} pokemon
  */
 function updateTeamButton(pokemon) {
-  // TODO ★★ Instructions: step 3 page, section "updateTeamButton".
+  // TODO ★★ Consignes : page de l'étape 3, section « updateTeamButton ».
 }
 
 /**
- * ★★★ Builds a filled team slot: <li class="slot">…</li>.
+ * ★★★ Construit un emplacement d'équipe rempli : <li class="slot">…</li>.
  * @param {Pokemon} pokemon
  * @returns {HTMLLIElement}
  */
 function createSlot(pokemon) {
-  // TODO ★★★ Instructions: step 3 page, section "createSlot".
+  // TODO ★★★ Consignes : page de l'étape 3, section « createSlot ».
 }
 
-/** Provided: builds an empty slot. */
+/** Fourni : construit un emplacement vide. */
 function createEmptySlot() {
   const slot = document.createElement('li');
   slot.className = 'slot slot-empty';
@@ -69,31 +69,31 @@ function createEmptySlot() {
 }
 
 /**
- * Bonus ★★★: covered types and average stat total, in #team-summary.
+ * Bonus ★★★ : les types couverts et la moyenne du total des statistiques, dans #team-summary.
  * @param {Pokemon[]} members
  */
 function renderSummary(members) {
-  // TODO Bonus ★★★ Instructions: step 3 page, section "renderSummary".
+  // TODO Bonus ★★★ Consignes : page de l'étape 3, section « renderSummary ».
 }
 
 /**
- * ★★ Updates everything that depends on the team: counters, cards, save button.
- * ★★★ Then the 6 slots of the team view, with createSlot.
+ * ★★ Met à jour tout ce qui dépend de l'équipe : compteurs, cartes, bouton d'enregistrement.
+ * ★★★ Puis les 6 emplacements de la vue de l'équipe, avec createSlot.
  */
 function renderTeam() {
-  // TODO ★★ Instructions: step 3 page, section "renderTeam".
-  // TODO ★★★ Instructions: step 3 page, section "Les emplacements".
+  // TODO ★★ Consignes : page de l'étape 3, section « renderTeam ».
+  // TODO ★★★ Consignes : page de l'étape 3, section « Les emplacements ».
 }
 
 /**
- * ★★ Add/remove button of the detail view.
- * ★★★ The × buttons of the team view.
+ * ★★ Le bouton Ajouter / Retirer de la fiche.
+ * ★★★ Les boutons × de la vue de l'équipe.
  */
 function setupTeam() {
-  // TODO ★★ Instructions: step 3 page, section "setupTeam".
-  // TODO ★★★ Instructions: step 3 page, section "Les emplacements".
+  // TODO ★★ Consignes : page de l'étape 3, section « setupTeam ».
+  // TODO ★★★ Consignes : page de l'étape 3, section « Les emplacements ».
 
-  // On Tuesday, PHP will handle this form. For now, block the submission.
+  // Mardi, PHP traitera ce formulaire. Pour l'instant, on bloque l'envoi.
   document.querySelector('#team-form').addEventListener('submit', (event) => {
     event.preventDefault();
   });
