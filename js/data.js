@@ -1,13 +1,13 @@
-// Tuesday: the data now comes from YOUR server (api/pokemons.php).
-// On Monday, this file fetched three raw files and cleaned them with toPokemon().
-// Today, PHP does that work: the API sends Pokémon that are already clean.
+// Mardi : les données viennent maintenant de TON serveur (api/pokemons.php).
+// Lundi, ce fichier chargeait trois fichiers bruts et les nettoyait avec toPokemon().
+// Aujourd'hui, c'est PHP qui fait ce travail : l'API envoie des Pokémon déjà propres.
 
 const API_URL = 'api/';
 
 /**
- * Calls the API and returns its JSON answer.
- * @param {string} path e.g. "pokemons.php"
- * @param {RequestInit} [options] fetch options (method, body…)
+ * Appelle l'API et renvoie sa réponse JSON.
+ * @param {string} path par exemple "pokemons.php"
+ * @param {RequestInit} [options] les options de fetch (method, body…)
  * @returns {Promise<any>}
  */
 async function fetchJson(path, options) {
@@ -17,7 +17,7 @@ async function fetchJson(path, options) {
   try {
     data = JSON.parse(text);
   } catch {
-    // Usually a PHP error or warning printed before the JSON: open the URL to read it.
+    // Le plus souvent, une erreur ou un avertissement PHP affiché avant le JSON : ouvre l'adresse pour le lire.
     throw new Error(`${path} n'a pas renvoyé du JSON. Ouvre ${API_URL + path} dans le navigateur pour lire l'erreur PHP.`);
   }
   if (!response.ok && !(data && data.message)) {
@@ -27,7 +27,7 @@ async function fetchJson(path, options) {
 }
 
 /**
- * Loads the 151 clean Pokémon from the API.
+ * Charge les 151 Pokémon propres depuis l'API.
  * @returns {Promise<Pokemon[]>}
  */
 async function loadPokedex() {
@@ -44,6 +44,6 @@ async function loadPokedex() {
  * @property {string} weight "9,0 kg"
  * @property {string[]} abilities ["Torrent", "Cuvette"]
  * @property {string} description
- * @property {string} image official artwork URL
+ * @property {string} image l'adresse de l'illustration officielle
  * @property {{key: string, label: string, value: number}[]} stats
  */
