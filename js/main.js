@@ -1,7 +1,7 @@
-// Entry point (provided): loads the data, then starts the list and the team.
+// Point d'entrée (fourni) : charge les données, puis lance la liste et l'équipe.
 
 /**
- * Shows one view and hides the others.
+ * Affiche une vue et cache les autres.
  * @param {"list" | "detail" | "team"} name
  */
 function showView(name) {
@@ -11,7 +11,7 @@ function showView(name) {
     });
     window.scrollTo(0, 0);
   };
-  // Animation (see the end of css/style.css): forward to a detail or the team, back to the list.
+  // Animation (voir la fin de css/style.css) : en avant vers une fiche ou l'équipe, en arrière vers la liste.
   const current = document.querySelector('.view:not([hidden])');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!document.startViewTransition || reduceMotion || !current) {
@@ -29,6 +29,22 @@ document.querySelectorAll('[data-back]').forEach((button) => {
 
 document.querySelector('#open-team').addEventListener('click', () => showView('team'));
 
+/**
+ * L'étape 1 marche, mais l'étape 2 n'affiche pas encore les cartes : montre ce que ton code a produit,
+ * un bandeau avec le nombre de Pokémon, puis le Pokémon n° 7 en JSON. Les cartes de l'étape 2 prennent le relais.
+ */
+function showDataPreview() {
+  const preview = document.querySelector('#data-preview');
+  const showIt = allPokemons.length > 0 && listElement.children.length === 0;
+  preview.hidden = !showIt;
+  if (!showIt) {
+    return;
+  }
+  document.querySelector('#data-preview-title').textContent = `${allPokemons.length} Pokémon chargés`;
+  const squirtle = allPokemons.find((pokemon) => pokemon.id === 7) ?? allPokemons[0];
+  document.querySelector('#data-preview-json').textContent = JSON.stringify(squirtle, null, 2);
+}
+
 async function start() {
   const status = document.querySelector('#list-status');
   try {
@@ -38,21 +54,20 @@ async function start() {
       ? "Aucun Pokémon chargé pour l'instant : c'est l'étape 1, dans js/data.js."
       : '';
   } catch (error) {
+    // Le réseau (github.io bloqué, pas de connexion) ou une erreur dans js/data.js : la console (F12) dit laquelle.
     console.error(error);
-    status.textContent = 'Impossible de charger les Pokémon. Vérifiez votre connexion, puis rechargez la page.';
+    status.textContent = `Impossible de charger les Pokémon : ${error.message}. Ouvre la console (F12) pour en savoir plus.`;
     status.classList.add('status-error');
     return;
   }
   setupList();
   setupTeam();
-  // First display only: the cards arrive one after the other (css/style.css).
+  // Au premier affichage seulement : les cartes arrivent l'une après l'autre (css/style.css).
   const list = document.querySelector('#pokemon-list');
   list.classList.add('grid-enter');
   setTimeout(() => list.classList.remove('grid-enter'), 1000);
   refreshList();
-  if (allPokemons.length > 0 && listElement.children.length === 0) {
-    status.textContent = `${allPokemons.length} Pokémon chargés : l'étape 1 marche. Leur affichage, c'est l'étape 2, dans js/pokedex.js.`;
-  }
+  showDataPreview();
 }
 
 start();

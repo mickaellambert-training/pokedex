@@ -1,22 +1,22 @@
-// Step 3: my team (6 at most, no duplicate, clear messages).
+// Étape 3 : mon équipe (6 au maximum, sans doublon, avec des messages clairs).
 
 const TEAM_MAX = 6;
 
-/** Ids of the team members, in the order they were added. */
+/** Les id des membres de l'équipe, dans l'ordre où ils ont été ajoutés. */
 let team = [];
 
 /**
  * @param {number} id
- * @returns {boolean} true if the Pokémon is already in the team
+ * @returns {boolean} true si le Pokémon est déjà dans l'équipe
  */
 function isInTeam(id) {
   return team.includes(id);
 }
 
 /**
- * Adds a Pokémon to the team if the rules allow it.
+ * Ajoute un Pokémon à l'équipe si les règles le permettent.
  * @param {number} id
- * @returns {{ok: boolean, message: string}} the result, with a message to display
+ * @returns {{ok: boolean, message: string}} le résultat, avec un message à afficher
  */
 function addToTeam(id) {
   const pokemon = allPokemons.find((item) => item.id === id);
@@ -31,7 +31,7 @@ function addToTeam(id) {
 }
 
 /**
- * Removes a Pokémon from the team.
+ * Retire un Pokémon de l'équipe.
  * @param {number} id
  */
 function removeFromTeam(id) {
@@ -39,7 +39,7 @@ function removeFromTeam(id) {
 }
 
 /**
- * Shows a message under the detail button (hidden when empty).
+ * Affiche un message sous le bouton de la fiche (caché quand il est vide).
  * @param {string} text
  */
 function showDetailMessage(text) {
@@ -49,7 +49,7 @@ function showDetailMessage(text) {
 }
 
 /**
- * Sets the detail button state: add, remove, or blocked.
+ * Règle le bouton de la fiche : ajouter, retirer ou bloqué.
  * @param {Pokemon} pokemon
  */
 function updateTeamButton(pokemon) {
@@ -71,7 +71,7 @@ function updateTeamButton(pokemon) {
 }
 
 /**
- * Builds a filled team slot: <li class="slot">…</li>.
+ * Construit un emplacement d'équipe rempli : <li class="slot">…</li>.
  * @param {Pokemon} pokemon
  * @returns {HTMLLIElement}
  */
@@ -114,7 +114,7 @@ function createSlot(pokemon) {
   return slot;
 }
 
-/** Builds an empty slot. */
+/** Construit un emplacement vide. */
 function createEmptySlot() {
   const slot = document.createElement('li');
   slot.className = 'slot slot-empty';
@@ -123,7 +123,7 @@ function createEmptySlot() {
 }
 
 /**
- * Bonus: team summary (covered types, average stat total).
+ * Bonus : le résumé de l'équipe (types couverts, moyenne du total des statistiques).
  * @param {Pokemon[]} members
  */
 function renderSummary(members) {
@@ -136,7 +136,7 @@ function renderSummary(members) {
     return;
   }
 
-  // Covered types without duplicates: a Map keeps the first occurrence of each type.
+  // Les types couverts, sans doublon : une Map garde la première occurrence de chaque type.
   const coveredTypes = new Map(members.flatMap((pokemon) => pokemon.types).map((type) => [type.key, type]));
   const list = document.createElement('ul');
   list.className = 'summary-types';
@@ -159,7 +159,7 @@ function renderSummary(members) {
   container.replaceChildren(list, line);
 }
 
-/** Updates everything that depends on the team: counters, slots, cards, save button. */
+/** Met à jour tout ce qui dépend de l'équipe : compteurs, emplacements, cartes, bouton d'enregistrement. */
 function renderTeam() {
   const members = team.map((id) => allPokemons.find((pokemon) => pokemon.id === id));
 
@@ -180,7 +180,7 @@ function renderTeam() {
   renderSummary(members);
 }
 
-/** Wires the team events. */
+/** Branche les événements de l'équipe. */
 function setupTeam() {
   document.querySelector('#team-toggle').addEventListener('click', () => {
     if (isInTeam(currentPokemon.id)) {
@@ -203,7 +203,7 @@ function setupTeam() {
     }
   });
 
-  // On Tuesday, PHP will handle this form. For now, block the submission.
+  // Mardi, PHP traitera ce formulaire. Pour l'instant, on bloque l'envoi.
   document.querySelector('#team-form').addEventListener('submit', (event) => {
     event.preventDefault();
   });
