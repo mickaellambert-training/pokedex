@@ -139,32 +139,87 @@ function setupList() {
 }
 
 /**
- * ★★★ showDetail : remplit la fiche d'un Pokémon, puis l'affiche.
+ * Fourni : la pastille d'un type, pour la fiche.
+ *   { key: "water", label: "Eau" } donne <li class="type-pill" data-type="water">Eau</li>
+ * @param {{key: string, label: string}} type
+ * @returns {HTMLLIElement}
+ */
+function createTypePill(type) {
+  const pill = document.createElement('li');
+  pill.className = 'type-pill';
+  pill.dataset.type = type.key;
+  pill.textContent = type.label;
+  return pill;
+}
+
+/**
+ * Fourni : la ligne d'une statistique, pour la fiche. La barre fait value / 255 de la largeur.
+ *   { label: "PV", value: 44 } donne
+ *   <li class="stat">
+ *     <span class="stat-label">PV</span>
+ *     <span class="stat-value">044</span>
+ *     <span class="stat-bar"><span class="stat-fill" style="width: 17%"></span></span>
+ *   </li>
+ * @param {{label: string, value: number}} stat
+ * @returns {HTMLLIElement}
+ */
+function createStatRow(stat) {
+  const label = document.createElement('span');
+  label.className = 'stat-label';
+  label.textContent = stat.label;
+
+  const value = document.createElement('span');
+  value.className = 'stat-value';
+  value.textContent = String(stat.value).padStart(3, '0');
+
+  const fill = document.createElement('span');
+  fill.className = 'stat-fill';
+  fill.style.width = `${Math.round((stat.value / 255) * 100)}%`;
+  const bar = document.createElement('span');
+  bar.className = 'stat-bar';
+  bar.append(fill);
+
+  const row = document.createElement('li');
+  row.className = 'stat';
+  row.append(label, value, bar);
+  return row;
+}
+
+/**
+ * ★★★ showDetail : remplit la fiche d'un Pokémon.
  *
  * Reçoit : l'identifiant d'un Pokémon, un nombre.
  *   7
- * Fait : remplit la vue #view-detail avec ce Pokémon, puis appelle showView('detail') (fournie).
+ * Déjà fourni dans la fonction : retrouver le Pokémon, le garder dans currentPokemon, et afficher la fiche.
+ * Un clic sur une carte ouvre donc déjà la fiche, avec ses textes d'attente (« À remplir »).
+ * Fait (à toi, au milieu de la fonction) : remplace les textes d'attente par les données du Pokémon.
  *   Les id sont déjà dans index.html :
  *   - #detail-name, #detail-number : le nom, et le numéro avec son # ("#007") ;
  *   - #detail-image : l'image, avec le nom du Pokémon en alt ;
  *   - #detail-weight, #detail-height, #detail-description : le poids, la taille et la description ;
  *   - #detail-abilities : les capacités, une par ligne, reliées par "\n" (le CSS respecte les retours à la ligne) ;
  *   - #view-detail : le type principal (types[0].key) dans l'attribut data-type, qui colore la fiche ;
- *   - #detail-types : un <li class="type-pill" data-type="water">Eau</li> par type ;
- *   - #detail-stats : une ligne par statistique, la barre fait value / 255 de la largeur :
- *       <li class="stat">
- *         <span class="stat-label">PV</span>
- *         <span class="stat-value">044</span>
- *         <span class="stat-bar"><span class="stat-fill" style="width: 17%"></span></span>
- *       </li>
+ *   - #detail-types : une pastille par type, fabriquée par createTypePill(type) (fournie) ;
+ *   - #detail-stats : une ligne par statistique, fabriquée par createStatRow(stat) (fournie) ;
  *   - #detail-prev, #detail-next : désactivés (disabled) sur le premier et sur le dernier Pokémon.
  * Règles :
- *   - garde le Pokémon affiché dans currentPokemon (les flèches en ont besoin) ;
- *   - appelle updateTeamButton(pokemon) : l'étape 3 s'en servira ;
- *   - chaque clic remplace le contenu de la fiche : rien ne reste du Pokémon d'avant.
+ *   - chaque clic remplace le contenu de la fiche : vide les listes des types et des statistiques avant
+ *     de les remplir, sinon les pastilles du Pokémon d'avant restent.
  *
  * @param {number} id
  */
 function showDetail(id) {
-  // TODO ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « showDetail ».
+  // Fourni : retrouver le Pokémon cliqué, et le garder pour les flèches.
+  const pokemon = allPokemons.find((item) => item.id === id);
+  if (!pokemon) {
+    return;
+  }
+  currentPokemon = pokemon;
+
+  // TODO ★★★ À toi de jouer : remplis la fiche avec ce Pokémon (spécification ci-dessus).
+  // Pourquoi, découpage et indices : page de l'étape 2, section « showDetail ».
+
+  // Fourni : le bouton de l'équipe (étape 3), puis l'affichage de la fiche.
+  updateTeamButton(pokemon);
+  showView('detail');
 }
