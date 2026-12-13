@@ -1,21 +1,21 @@
-// Tuesday: the team lives on the server (api/team.php, in the session).
-// This file only displays it and sends the clicks to PHP.
+// Mardi : l'équipe vit sur le serveur (api/team.php, dans la session).
+// Ce fichier ne fait que l'afficher et envoyer les clics à PHP.
 
 const TEAM_MAX = 6;
 
-/** Ids of the team members, in the order they were added. */
+/** Les id des membres de l'équipe, dans l'ordre où ils ont été ajoutés. */
 let team = [];
 
 /**
  * @param {number} id
- * @returns {boolean} true if the Pokémon is already in the team
+ * @returns {boolean} true si le Pokémon est déjà dans l'équipe
  */
 function isInTeam(id) {
   return team.includes(id);
 }
 
 /**
- * Asks the server to add a Pokémon: the rules are now checked in PHP (api/team.php).
+ * Demande au serveur d'ajouter un Pokémon : les règles sont maintenant vérifiées en PHP (api/team.php).
  * @param {number} id
  * @returns {Promise<{ok: boolean, message: string}>}
  */
@@ -24,7 +24,7 @@ async function addToTeam(id) {
 }
 
 /**
- * Asks the server to remove a Pokémon from the team.
+ * Demande au serveur de retirer un Pokémon de l'équipe.
  * @param {number} id
  * @returns {Promise<{ok: boolean, message: string}>}
  */
@@ -33,7 +33,7 @@ async function removeFromTeam(id) {
 }
 
 /**
- * Sends an action to api/team.php, like a form would, and keeps the team the server sends back.
+ * Envoie une action à api/team.php, comme le ferait un formulaire, et garde l'équipe que le serveur renvoie.
  * @param {"add" | "remove"} action
  * @param {number} id
  * @returns {Promise<{ok: boolean, message: string}>}
@@ -54,7 +54,7 @@ async function sendTeamAction(action, id) {
   }
 }
 
-/** Loads the team kept in the server session (it survives a page reload). */
+/** Charge l'équipe gardée dans la session du serveur (elle survit au rechargement de la page). */
 async function loadTeam() {
   try {
     const data = await fetchJson('team.php');
@@ -66,7 +66,7 @@ async function loadTeam() {
 }
 
 /**
- * Shows a message under the detail button (hidden when empty).
+ * Affiche un message sous le bouton de la fiche (caché quand il est vide).
  * @param {string} text
  */
 function showDetailMessage(text) {
@@ -76,7 +76,7 @@ function showDetailMessage(text) {
 }
 
 /**
- * Sets the detail button state: add, remove, or blocked.
+ * Règle le bouton de la fiche : ajouter, retirer ou bloqué.
  * @param {Pokemon} pokemon
  */
 function updateTeamButton(pokemon) {
@@ -98,7 +98,7 @@ function updateTeamButton(pokemon) {
 }
 
 /**
- * Builds a filled team slot: <li class="slot">…</li>.
+ * Construit un emplacement d'équipe rempli : <li class="slot">…</li>.
  * @param {Pokemon} pokemon
  * @returns {HTMLLIElement}
  */
@@ -141,7 +141,7 @@ function createSlot(pokemon) {
   return slot;
 }
 
-/** Builds an empty slot. */
+/** Construit un emplacement vide. */
 function createEmptySlot() {
   const slot = document.createElement('li');
   slot.className = 'slot slot-empty';
@@ -150,7 +150,7 @@ function createEmptySlot() {
 }
 
 /**
- * Bonus: team summary (covered types, average stat total).
+ * Bonus : le résumé de l'équipe (types couverts, moyenne du total des statistiques).
  * @param {Pokemon[]} members
  */
 function renderSummary(members) {
@@ -163,7 +163,7 @@ function renderSummary(members) {
     return;
   }
 
-  // Covered types without duplicates: a Map keeps the first occurrence of each type.
+  // Les types couverts, sans doublon : une Map garde la première occurrence de chaque type.
   const coveredTypes = new Map(members.flatMap((pokemon) => pokemon.types).map((type) => [type.key, type]));
   const list = document.createElement('ul');
   list.className = 'summary-types';
@@ -186,7 +186,7 @@ function renderSummary(members) {
   container.replaceChildren(list, line);
 }
 
-/** Updates everything that depends on the team: counters, slots, cards, save button. */
+/** Met à jour tout ce qui dépend de l'équipe : compteurs, emplacements, cartes, bouton d'enregistrement. */
 function renderTeam() {
   const members = team.map((id) => allPokemons.find((pokemon) => pokemon.id === id));
 
@@ -207,7 +207,7 @@ function renderTeam() {
   renderSummary(members);
 }
 
-/** Wires the team events. */
+/** Branche les événements de l'équipe. */
 async function setupTeam() {
   document.querySelector('#team-toggle').addEventListener('click', async () => {
     const pokemon = currentPokemon;
@@ -225,7 +225,7 @@ async function setupTeam() {
     }
   });
 
-  // The "Enregistrer l'équipe" form is now a classic form: PHP handles it (save-team.php).
+  // Le formulaire « Enregistrer l'équipe » est maintenant un formulaire classique : PHP le traite (save-team.php).
 
   await loadTeam();
   renderTeam();

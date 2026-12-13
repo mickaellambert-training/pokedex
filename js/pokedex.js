@@ -1,15 +1,15 @@
-// Step 2: the list, search, sort, and the detail view.
+// Étape 2 : la liste, la recherche, le tri et la fiche détaillée.
 
-/** The 151 clean Pokémon, set by main.js once loaded. */
+/** Les 151 Pokémon propres, rangés ici par main.js une fois chargés. */
 let allPokemons = [];
 
-/** What the user asked for. */
+/** Ce que l'utilisateur a demandé. */
 const listState = {
   query: '',
-  sort: 'number', // "number" or "name"
+  sort: 'number', // "number" ou "name"
 };
 
-/** The Pokémon shown in the detail view. */
+/** Le Pokémon affiché dans la fiche détaillée. */
 let currentPokemon = null;
 
 const listElement = document.querySelector('#pokemon-list');
@@ -18,7 +18,7 @@ const searchInput = document.querySelector('#search');
 const sortButton = document.querySelector('#sort');
 
 /**
- * Builds the card of a Pokémon: <li><button class="card">…</button></li>.
+ * Construit la carte d'un Pokémon : <li><button class="card">…</button></li>.
  * @param {Pokemon} pokemon
  * @returns {HTMLLIElement}
  */
@@ -52,7 +52,7 @@ function createCard(pokemon) {
 }
 
 /**
- * Renders the cards in the grid, or a message when the list is empty.
+ * Affiche les cartes dans la grille, ou un message quand la liste est vide.
  * @param {Pokemon[]} pokemons
  */
 function renderList(pokemons) {
@@ -61,7 +61,7 @@ function renderList(pokemons) {
 }
 
 /**
- * Lowercase, no accents, so that "evoli" matches "Évoli".
+ * En minuscules et sans accents, pour que "evoli" trouve "Évoli".
  * @param {string} text
  * @returns {string}
  */
@@ -70,8 +70,8 @@ function normalize(text) {
 }
 
 /**
- * Pokémon matching the search, in the requested order.
- * Matches the name or the number ("25", "025" or "#025").
+ * Les Pokémon qui correspondent à la recherche, dans l'ordre demandé.
+ * Cherche dans le nom ou le numéro ("25", "025" ou "#025").
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
@@ -91,13 +91,13 @@ function getVisiblePokemons() {
   return sorted;
 }
 
-/** Renders the list from the current state. */
+/** Affiche la liste selon l'état actuel. */
 function refreshList() {
   renderList(getVisiblePokemons());
 }
 
 /**
- * Fills the detail view, then shows it.
+ * Remplit la fiche détaillée, puis l'affiche.
  * @param {number} id
  */
 function showDetail(id) {
@@ -127,7 +127,7 @@ function showDetail(id) {
 
   document.querySelector('#detail-weight').textContent = pokemon.weight;
   document.querySelector('#detail-height').textContent = pokemon.height;
-  // One per line: the CSS keeps the line breaks (white-space: pre-line).
+  // Une par ligne : le CSS garde les retours à la ligne (white-space: pre-line).
   document.querySelector('#detail-abilities').textContent = pokemon.abilities.join('\n');
   document.querySelector('#detail-description').textContent = pokemon.description;
 
@@ -162,7 +162,7 @@ function showDetail(id) {
   showView('detail');
 }
 
-/** Wires the list and detail view events. */
+/** Branche les événements de la liste et de la fiche. */
 function setupList() {
   searchInput.addEventListener('input', () => {
     listState.query = searchInput.value;
@@ -176,7 +176,7 @@ function setupList() {
     refreshList();
   });
 
-  // One listener for the 151 cards: event delegation.
+  // Un seul écouteur pour les 151 cartes : la délégation d'événements.
   listElement.addEventListener('click', (event) => {
     const card = event.target.closest('.card');
     if (card) {

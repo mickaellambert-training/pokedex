@@ -1,7 +1,7 @@
-// Entry point (provided): loads the data from the API, then starts the list and the team.
+// Point d'entrée (fourni) : charge les données depuis l'API, puis lance la liste et l'équipe.
 
 /**
- * Shows one view and hides the others.
+ * Affiche une vue et cache les autres.
  * @param {"list" | "detail" | "team"} name
  */
 function showView(name) {
@@ -11,7 +11,7 @@ function showView(name) {
     });
     window.scrollTo(0, 0);
   };
-  // Animation (see the end of css/style.css): forward to a detail or the team, back to the list.
+  // Animation (voir la fin de css/style.css) : en avant vers une fiche ou l'équipe, en arrière vers la liste.
   const current = document.querySelector('.view:not([hidden])');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!document.startViewTransition || reduceMotion || !current) {
@@ -45,7 +45,7 @@ async function start() {
   }
   setupList();
   setupTeam();
-  // First display only: the cards arrive one after the other (css/style.css).
+  // Au premier affichage seulement : les cartes arrivent l'une après l'autre (css/style.css).
   const list = document.querySelector('#pokemon-list');
   list.classList.add('grid-enter');
   setTimeout(() => list.classList.remove('grid-enter'), 1000);
