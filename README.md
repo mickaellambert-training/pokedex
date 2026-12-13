@@ -17,7 +17,7 @@ Le design est fourni : tu n'écris que le JavaScript. Tout se passe dans le doss
    cd pokedex
    code .
    ```
-3. Ouvre `index.html` dans le navigateur (double-clic, ou l'extension Live Server de VS Code), avec la console ouverte (F12).
+3. Ouvre `index.html` dans le navigateur (double-clic sur le fichier, depuis ton explorateur de fichiers), avec la console ouverte (F12).
 4. Un commit dès qu'une fonction marche, et un `git push` après chaque commit : ton travail est à l'abri, et c'est l'état de ton dépôt en fin de journée qui compte pour la note du fil rouge.
 
 ## Les étapes
