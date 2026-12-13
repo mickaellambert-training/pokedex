@@ -14,40 +14,40 @@ function namesOf(pokemons) {
 describe('Étape 2 · La recherche et le tri (js/pokedex.js)', () => {
   test('★★ sans recherche, la liste est triée par numéro', () => {
     allPokemons = sampleList;
-    listState.query = '';
-    listState.sort = 'number';
+    criteria.query = '';
+    criteria.sort = 'number';
     expect(namesOf(getVisiblePokemons())).toEqual(['Bulbizarre', 'Carapuce', 'Évoli']);
-  }, { hint: 'Copie le tableau avant de trier ([...allPokemons]), puis sort() sur id.' });
+  }, { hint: 'Fais une copie avant de trier (slice()), puis sort() sur id : (a, b) => a.id - b.id.' });
   test('★★ « evoli » trouve Évoli (accents et majuscules ignorés)', () => {
     allPokemons = sampleList;
-    listState.query = 'evoli';
-    listState.sort = 'number';
+    criteria.query = 'evoli';
+    criteria.sort = 'number';
     expect(namesOf(getVisiblePokemons())).toEqual(['Évoli']);
-  }, { hint: 'Normalise les deux côtés : toLowerCase() puis normalize(\'NFD\') et retire les accents.' });
+  }, { hint: 'Passe les deux côtés dans normalize (fournie) : le nom du Pokémon et criteria.query.' });
   test('★★ « CARA » trouve Carapuce', () => {
     allPokemons = sampleList;
-    listState.query = 'CARA';
-    listState.sort = 'number';
+    criteria.query = 'CARA';
+    criteria.sort = 'number';
     expect(namesOf(getVisiblePokemons())).toEqual(['Carapuce']);
   }, { hint: 'includes() sur le nom normalisé, comme pour « evoli ».' });
   test('★★ le tri par nom suit l’ordre alphabétique français', () => {
     allPokemons = sampleList;
-    listState.query = '';
-    listState.sort = 'name';
+    criteria.query = '';
+    criteria.sort = 'name';
     expect(namesOf(getVisiblePokemons())).toEqual(['Bulbizarre', 'Carapuce', 'Évoli']);
   }, { hint: 'sort((a, b) => a.name.localeCompare(b.name, \'fr\')).' });
   test('★★ getVisiblePokemons ne modifie pas allPokemons', () => {
     allPokemons = [...sampleList];
-    listState.query = '';
-    listState.sort = 'name';
+    criteria.query = '';
+    criteria.sort = 'name';
     // The sorted copy first, so that the provided code (which returns allPokemons as is) does not pass.
     expect(namesOf(getVisiblePokemons())).toEqual(['Bulbizarre', 'Carapuce', 'Évoli']);
     expect(namesOf(allPokemons)).toEqual(['Évoli', 'Bulbizarre', 'Carapuce']);
   }, { hint: 'sort() trie le tableau sur place : trie une copie, jamais allPokemons.' });
   test('★★★ Bonus · « #007 » trouve Carapuce par son numéro', () => {
     allPokemons = sampleList;
-    listState.query = '#007';
-    listState.sort = 'number';
+    criteria.query = '#007';
+    criteria.sort = 'number';
     expect(namesOf(getVisiblePokemons())).toEqual(['Carapuce']);
   });
 });
