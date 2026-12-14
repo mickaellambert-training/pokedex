@@ -3,7 +3,7 @@
 
 require __DIR__ . '/src/db.php';
 
-// TODO ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 7, section « Supprimer une équipe ».
+// TODO 5 ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 7, section « TODO 5 ».
 //   Si la requête est un POST : supprime l'équipe dont l'id est dans $_POST['id'], avec une requête préparée.
 //   Ses membres partent avec elle (ON DELETE CASCADE dans database/pokedex.sql).
 
