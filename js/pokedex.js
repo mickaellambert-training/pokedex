@@ -76,8 +76,6 @@ function createCard(pokemon) {
   card.className = 'card';
   card.dataset.id = pokemon.id;
   card.append(number, image, name);
-  // Étape 3 : une carte déjà dans l'équipe garde sa marque.
-  card.classList.toggle('card-in-team', isInTeam(pokemon.id));
 
   const item = document.createElement('li');
   item.append(card);
