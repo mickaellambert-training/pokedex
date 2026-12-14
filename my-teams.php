@@ -1,17 +1,17 @@
 <?php
-// Step 7: GET my-teams.php -> the saved teams, newest first.
-// Levels: ★ easy, ★★ medium, ★★★ hard.
+// Étape 7 : GET my-teams.php affiche les équipes enregistrées, la plus récente en premier.
+// Niveaux : ★★ moyen.
 
 require __DIR__ . '/src/db.php';
 
 $pageTitle = 'Mes équipes';
 
-// TODO ★★ One row per team member, newest team first, members in their order:
-//          the columns id, name, created_at (of the team), pokemon_id and pokemon_name.
-//          Instructions: step 7 page, section « Mes équipes ».
+// TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 7, section « Mes équipes ».
+//   Une requête qui donne une ligne par membre d'équipe, l'équipe la plus récente en premier, les membres dans leur ordre,
+//   avec ces colonnes : id, name, created_at (de l'équipe), pokemon_id et pokemon_name.
 $sql = 'SELECT 1 LIMIT 0';
 
-// One row per member: group them by team.
+// Fourni : une ligne par membre, regroupées par équipe.
 $teams = [];
 foreach (getDb()->query($sql) as $row) {
     $teams[$row['id']]['name'] = $row['name'];
@@ -36,7 +36,7 @@ require __DIR__ . '/partials/header.php';
 <ul class="saved-teams">
   <?php foreach ($teams as $teamId => $team): ?>
     <li class="saved-team">
-      <h2 class="saved-team-name"><?= $team['name'] /* TODO ★★ Escape it: the name was typed by a user. Instructions: step 7 page, section « L'échappement ». */ ?></h2>
+      <h2 class="saved-team-name"><?= $team['name'] /* TODO ★★ À toi de jouer : échappe ce nom, il a été tapé par un utilisateur. Pourquoi, découpage et indices : page de l'étape 7, section « L'échappement ». */ ?></h2>
       <p class="saved-team-date">Enregistrée le <?= date('d/m/Y à H:i', strtotime($team['created_at'])) ?></p>
       <ul class="saved-team-members">
         <?php foreach ($team['members'] as $member): ?>
