@@ -1,11 +1,13 @@
 <?php
-// Step 6: the team rules, checked by the server.
-// Levels: ★ easy, ★★ medium.
+// Étape 6 : les règles de l'équipe, vérifiées par le serveur. Ce sont les règles de lundi, en PHP.
+// Niveaux : ★ facile, ★★ moyen. Les fonctions à écrire sont rangées dans l'ordre de la page de l'étape 6.
 
 const TEAM_MAX = 6;
 
 /**
- * Ids of the team stored in the session, in the order they were added.
+ * Fourni : l'équipe rangée dans la session, les id dans l'ordre où ils ont été ajoutés.
+ * Une session vide donne une équipe vide.
+ *   [7, 25, 133]
  *
  * @return int[]
  */
@@ -15,34 +17,56 @@ function getTeam(): array
 }
 
 /**
- * ★ Finds the French name of a Pokémon, or null if this id does not exist.
- * The id comes from the user: use a prepared query, never put it into the SQL text.
+ * ★ findPokemonName : le nom français d'un Pokémon, ou null si cet id n'existe pas.
+ *
+ * Reçoit : la connexion PDO et l'id d'un Pokémon.
+ *   25
+ * Renvoie : son nom, ou null.
+ *   findPokemonName($db, 25) renvoie "Pikachu", findPokemonName($db, 999) renvoie null.
+ * Règles :
+ *   - l'id vient de l'utilisateur : une requête préparée, l'id ne va jamais dans le texte du SQL.
  */
 function findPokemonName(PDO $db, int $id): ?string
 {
-    // TODO ★ Instructions: step 6 page, section « Le nom du Pokémon ».
+    // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « Le nom du Pokémon ».
     return null;
 }
 
 /**
- * Adds a Pokémon to the team if the rules allow it.
- *   ★  it exists (otherwise: "Ce Pokémon n'existe pas.")
- *   ★★ it is not already in the team, and the team has fewer than TEAM_MAX Pokémon
- * The messages are the same as on Monday.
+ * ★ et ★★ addToTeam : ajoute un Pokémon à l'équipe de la session, si les règles le permettent.
+ *
+ * Reçoit : la connexion PDO et l'id d'un Pokémon.
+ *   7
+ * Renvoie : un résultat ['ok' => …, 'message' => …], avec les messages de lundi.
+ *   ★  id inconnu : ['ok' => false, 'message' => "Ce Pokémon n'existe pas."] ;
+ *   ★★ déjà dans l'équipe : ['ok' => false, 'message' => "Carapuce est déjà dans votre équipe."] ;
+ *   ★★ équipe pleine (TEAM_MAX) : ['ok' => false, 'message' => "Équipe complète (6/6) : retirez un Pokémon depuis Mon équipe."] ;
+ *   ★  sinon : ajoute l'id à la fin de l'équipe, dans $_SESSION['team'], et renvoie
+ *      ['ok' => true, 'message' => "Carapuce rejoint votre équipe !"].
+ * Règles :
+ *   - l'équipe de la session ne change que si l'ajout réussit.
  *
  * @return array{ok: bool, message: string}
  */
 function addToTeam(PDO $db, int $id): array
 {
-    // TODO ★ Instructions: step 6 page, section « L'ajout ».
-    // TODO ★★ Instructions: step 6 page, section « Les règles ».
+    // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « L'ajout ».
+    // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « Les règles ».
     return ['ok' => false, 'message' => "Étape 6 : l'ajout est à écrire dans src/team.php (fonction addToTeam)."];
 }
 
 /**
- * ★ Removes a Pokémon from the team (nothing happens if it is not in it).
+ * ★ removeFromTeam : retire un Pokémon de l'équipe de la session.
+ *
+ * Reçoit : l'id d'un Pokémon.
+ *   25
+ * Fait : retire cet id de $_SESSION['team'], sans changer l'ordre des autres.
+ *   [7, 25, 133] devient [7, 133].
+ * Règles :
+ *   - un Pokémon absent de l'équipe ne change rien ;
+ *   - le tableau rangé dans la session reste une vraie liste (0, 1, 2…), sans trou dans les index.
  */
 function removeFromTeam(int $id): void
 {
-    // TODO ★ Instructions: step 6 page, section « Le retrait ».
+    // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « Le retrait ».
 }
