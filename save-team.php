@@ -1,6 +1,6 @@
 <?php
 // Étape 7 : POST save-team.php (le formulaire « Enregistrer l'équipe ») enregistre l'équipe, puis redirige.
-// Niveaux : ★ facile, ★★ moyen.
+// Niveaux : ★ facile, ★★ moyen. Fais les TODO dans l'ordre de leurs numéros (les TODO 3 et 4 sont dans my-teams.php).
 
 require __DIR__ . '/src/db.php';
 require __DIR__ . '/src/team.php';
