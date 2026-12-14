@@ -1,8 +1,9 @@
 <?php
-// Step 6: the team, kept in the session.
-//   GET  api/team.php                     -> {"team": [1, 4, 7]}
-//   POST api/team.php  action=add&id=25   -> {"team": [...], "message": "Pikachu rejoint votre équipe !"}
-//   POST api/team.php  action=remove&id=25
+// Étape 6 : l'équipe, gardée dans la session.
+//   GET  api/team.php                     donne {"team": [1, 4, 7]}
+//   POST api/team.php  action=add&id=25   donne {"ok": true, "team": [...], "message": "Pikachu rejoint votre équipe !"}
+//   POST api/team.php  action=remove&id=25 donne {"team": [...]}
+// Le JavaScript de l'équipe (js/team.js) appelle déjà ce fichier : fourni.
 
 require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/json.php';
@@ -15,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 }
 
 $action = $_POST['action'] ?? '';
-// filter_var: the whole number, or false (then 0) for "abc", "1 OR 1=1"…
+// filter_var : le nombre entier, ou false (donc 0) pour "abc", "1 OR 1=1"…
 $id = (int) filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
 
 if ($action === 'add') {
