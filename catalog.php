@@ -1,9 +1,10 @@
 <?php
-// Step 4: a first PHP page. The server builds the HTML, the browser only receives the result.
+// Étape 4 : une première page PHP. Le serveur fabrique le HTML, le navigateur ne reçoit que le résultat.
+// Niveaux : ★ facile, ★★ moyen. Fais d'abord les TODO ★, dans l'ordre de la page de l'étape 4, puis les ★★.
 
 $pageTitle = 'Catalogue';
 
-// Step 5: the Pokémon now come from the database (151 instead of 4).
+// Étape 5 : les Pokémon viennent maintenant de la base de données (151 au lieu de 4).
 require __DIR__ . '/src/db.php';
 require __DIR__ . '/src/pokemon.php';
 $pokemons = findAllPokemons(getDb());
