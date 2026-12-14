@@ -1,6 +1,6 @@
 <?php
 // Étape 5 : transforme les lignes de la base en Pokémon propres, ceux qu'attend le JavaScript.
-// Niveaux : ★ facile, ★★ moyen, ★★★ difficile. Les fonctions à écrire sont rangées dans l'ordre de la page de l'étape 5.
+// Niveaux : ★ facile, ★★ moyen, ★★★ difficile. Fais les TODO dans l'ordre de leurs numéros (le TODO 1 est dans src/db.php, le TODO 5 dans api/pokemon.php).
 // toPokemon() et ses petites fonctions sont fournies : c'est le toPokemon() de lundi, écrit en PHP.
 
 const STAT_LABELS = [
