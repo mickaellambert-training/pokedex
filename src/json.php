@@ -1,9 +1,9 @@
 <?php
-// Provided: sends a JSON response and stops the script.
+// Fourni : envoie une réponse JSON, puis arrête le script.
 
 /**
- * @param mixed $data what to send (array, number, string…)
- * @param int $status HTTP status code: 200 OK, 400 bad request, 404 not found…
+ * @param mixed $data ce qu'on envoie (tableau, nombre, texte…)
+ * @param int $status le code HTTP : 200 OK, 400 requête invalide, 404 introuvable…
  */
 function sendJson(mixed $data, int $status = 200): never
 {

@@ -1,12 +1,12 @@
 <?php
-// Step 7, bonus ★★★: POST delete-team.php (the "Supprimer" button of my-teams.php) -> deletes a team.
+// Étape 7, bonus ★★★ : POST delete-team.php (le bouton « Supprimer » de my-teams.php) supprime une équipe.
 
 require __DIR__ . '/src/db.php';
 
-// TODO ★★★ If the request is a POST: delete the team whose id is in $_POST['id'], with a prepared query.
-//            Its members are deleted with it (ON DELETE CASCADE in database/pokedex.sql).
-//            Instructions: step 7 page, section « Supprimer une équipe ».
+// TODO ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 7, section « Supprimer une équipe ».
+//   Si la requête est un POST : supprime l'équipe dont l'id est dans $_POST['id'], avec une requête préparée.
+//   Ses membres partent avec elle (ON DELETE CASCADE dans database/pokedex.sql).
 
-// Provided: back to the list (the message only if the request was a POST).
+// Fourni : retour à la liste (avec le message seulement si la requête était un POST).
 header('Location: my-teams.php' . ($_SERVER['REQUEST_METHOD'] === 'POST' ? '?deleted=1' : ''));
 exit;

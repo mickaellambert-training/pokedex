@@ -1,17 +1,18 @@
 <?php
-// Step 4: a first PHP page. The server builds the HTML, the browser only receives the result.
+// Étape 4 : une première page PHP. Le serveur fabrique le HTML, le navigateur ne reçoit que le résultat.
+// Niveaux : ★ facile, ★★ moyen. Fais d'abord les TODO ★, dans l'ordre de la page de l'étape 4, puis les ★★.
 
 $pageTitle = 'Catalogue';
 
-// Written by hand for now: in step 5, these Pokémon will come from the database.
+// Écrits à la main pour l'instant : à l'étape 5, les Pokémon viendront de la base de données.
 $pokemons = [
     ['id' => 1, 'name' => 'Bulbizarre', 'type' => 'Plante'],
     ['id' => 4, 'name' => 'Salamèche', 'type' => 'Feu'],
     ['id' => 7, 'name' => 'Carapuce', 'type' => 'Eau'],
     ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
 ];
-// TODO ★ Step 5: replace this hand-written array with the Pokémon of the database.
-//        Instructions: step 5 page, section « Le catalogue depuis la base ».
+// TODO ★ Étape 5 : remplace ce tableau écrit à la main par les Pokémon de la base.
+//        Pourquoi, découpage et indices : page de l'étape 5, section « Le catalogue depuis la base ».
 
 require __DIR__ . '/partials/header.php';
 ?>

@@ -1,10 +1,10 @@
 <?php
-// Step 5 ★★★ (bonus): GET api/pokemon.php?id=25 -> one clean Pokémon, in JSON.
-//   400 if the id is missing or is not a whole number, 404 if no Pokémon has this id.
+// Étape 5 ★★★ (bonus) : GET api/pokemon.php?id=25 donne un seul Pokémon propre, en JSON.
+//   Réponses : 400 si l'id manque ou n'est pas un nombre entier, 404 si aucun Pokémon n'a cet id.
 
 require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/json.php';
 require __DIR__ . '/../src/pokemon.php';
 
-// TODO ★★★ Instructions: step 5 page, section « Un seul Pokémon ».
+// TODO ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « Un seul Pokémon ».
 sendJson(['error' => 'Étape 5 : api/pokemon.php est à écrire (bonus ★★★).'], 501);

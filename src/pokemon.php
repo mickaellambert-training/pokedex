@@ -1,7 +1,7 @@
 <?php
-// Step 5: turns database rows into the clean Pokémon the JavaScript expects.
-// Levels: ★ easy, ★★ medium, ★★★ hard. toPokemon() and its helpers are provided.
-// It is Monday's toPokemon(), written in PHP: the server now does the work.
+// Étape 5 : transforme les lignes de la base en Pokémon propres, ceux qu'attend le JavaScript.
+// Niveaux : ★ facile, ★★ moyen, ★★★ difficile. Les fonctions à écrire sont rangées dans l'ordre de la page de l'étape 5.
+// toPokemon() et ses petites fonctions sont fournies : c'est le toPokemon() de lundi, écrit en PHP.
 
 const STAT_LABELS = [
     'hp' => 'PV',
@@ -13,7 +13,7 @@ const STAT_LABELS = [
 ];
 
 /**
- * 7 -> "007"
+ * Fourni : 7 donne "007".
  */
 function formatNumber(int $id): string
 {
@@ -21,7 +21,7 @@ function formatNumber(int $id): string
 }
 
 /**
- * 0.5 -> "0,5 m" (French decimal comma).
+ * Fourni : 0.5 donne "0,5 m" (virgule à la française).
  */
 function formatMeasure(float $value, string $unit): string
 {
@@ -29,9 +29,9 @@ function formatMeasure(float $value, string $unit): string
 }
 
 /**
- * Builds a clean Pokémon, in the exact shape of Monday's objects.
+ * Fourni : fabrique un Pokémon propre, exactement au format des objets de lundi.
  *
- * @param array $row a row of the pokemon table
+ * @param array $row une ligne de la table pokemon
  * @param array $types [['key' => 'grass', 'label' => 'Plante'], ...]
  * @param string[] $abilities ['Engrais', 'Chlorophylle']
  */
@@ -61,19 +61,9 @@ function toPokemon(array $row, array $types, array $abilities): array
 }
 
 /**
- * ★★ Types of every Pokémon, in one query, grouped by Pokémon: [1 => [['key' => 'grass', 'label' => 'Plante'], ...], ...]
- */
-function findTypesById(PDO $db): array
-{
-    $typesById = [];
-    // TODO ★★ Same pattern as findAbilitiesById() just below, with the pokemon_type and type tables.
-    //         Instructions: step 5 page, section « Les types ».
-    return $typesById;
-}
-
-/**
- * Abilities of every Pokémon, in one query, grouped by Pokémon: [1 => ['Engrais', 'Chlorophylle'], ...]
- * Provided: the model for findTypesById() just above.
+ * Fourni : les capacités de tous les Pokémon, en une seule requête, rangées par Pokémon.
+ * C'est le modèle de findTypesById(), juste en dessous.
+ *   [1 => ['Engrais', 'Chlorophylle'], 2 => ['Engrais', 'Chlorophylle'], ...]
  */
 function findAbilitiesById(PDO $db): array
 {
@@ -89,7 +79,16 @@ function findAbilitiesById(PDO $db): array
 }
 
 /**
- * ★ All the Pokémon, ordered by number, each one turned into a clean array with toPokemon().
+ * ★ findAllPokemons : tous les Pokémon, du n° 1 au n° 151, chacun au format propre de lundi.
+ *
+ * Reçoit : la connexion PDO.
+ * Renvoie : un tableau de 151 Pokémon propres, rangés par numéro.
+ *   [['id' => 1, 'number' => '001', 'name' => 'Bulbizarre', 'types' => [...], ...], ...]
+ * Règles :
+ *   - une seule requête sur la table pokemon, triée par id ;
+ *   - chaque ligne passe par toPokemon() (fourni), avec ses types et ses capacités,
+ *     déjà récupérés en haut de la fonction ($typesById et $abilitiesById, rangés par id) ;
+ *   - un Pokémon sans type ni capacité reçoit un tableau vide, pas une erreur.
  */
 function findAllPokemons(PDO $db): array
 {
@@ -97,16 +96,40 @@ function findAllPokemons(PDO $db): array
     $abilitiesById = findAbilitiesById($db);
 
     $pokemons = [];
-    // TODO ★ Instructions: step 5 page, section « Les Pokémon ».
+    // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « Les Pokémon ».
     return $pokemons;
 }
 
 /**
- * ★★★ One Pokémon, or null if this id does not exist.
- * The id comes from the address (api/pokemon.php?id=25): use a prepared query, never put it into the SQL text.
+ * ★★ findTypesById : les types de tous les Pokémon, en une seule requête, rangés par Pokémon.
+ *
+ * Reçoit : la connexion PDO.
+ * Renvoie : pour chaque id de Pokémon, la liste de ses types, chacun avec sa clé anglaise et son nom français.
+ *   [1 => [['key' => 'grass', 'label' => 'Plante'], ['key' => 'poison', 'label' => 'Poison']], 4 => [...], ...]
+ * Règles :
+ *   - même modèle que findAbilitiesById(), juste au-dessus, avec les tables pokemon_type et type ;
+ *   - les types d'un Pokémon gardent leur ordre (la colonne slot) : le premier colore la fiche.
+ */
+function findTypesById(PDO $db): array
+{
+    $typesById = [];
+    // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « Les types ».
+    return $typesById;
+}
+
+/**
+ * ★★★ findPokemon : un seul Pokémon, au format propre, ou null si cet id n'existe pas.
+ *
+ * Reçoit : la connexion PDO et l'id d'un Pokémon.
+ *   25
+ * Renvoie : le Pokémon propre (le même format que dans findAllPokemons), ou null.
+ * Règles :
+ *   - l'id vient de l'adresse (api/pokemon.php?id=25), donc de l'utilisateur : une requête préparée,
+ *     l'id ne va jamais dans le texte du SQL ;
+ *   - pour ses types et ses capacités, le plus simple suffit : findTypesById($db)[$id] ?? [].
  */
 function findPokemon(PDO $db, int $id): ?array
 {
-    // TODO ★★★ Instructions: step 5 page, section « Un seul Pokémon ».
+    // TODO ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « Un seul Pokémon ».
     return null;
 }
