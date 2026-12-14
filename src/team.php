@@ -1,6 +1,6 @@
 <?php
 // Étape 6 : les règles de l'équipe, vérifiées par le serveur. Ce sont les règles de lundi, en PHP.
-// Niveaux : ★ facile, ★★ moyen. Les fonctions à écrire sont rangées dans l'ordre de la page de l'étape 6.
+// Niveaux : ★ facile, ★★ moyen. Fais les TODO dans l'ordre de leurs numéros (les TODO 1 et 2 sont dans api/team.php).
 
 const TEAM_MAX = 6;
 
@@ -28,7 +28,7 @@ function getTeam(): array
  */
 function findPokemonName(PDO $db, int $id): ?string
 {
-    // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « Le nom du Pokémon ».
+    // TODO 3 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 3 ».
     return null;
 }
 
@@ -50,8 +50,8 @@ function findPokemonName(PDO $db, int $id): ?string
  */
 function addToTeam(PDO $db, int $id): array
 {
-    // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « L'ajout ».
-    // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « Les règles ».
+    // TODO 4 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 4 ».
+    // TODO 6 ★★ À toi de jouer (après le TODO 5) : les deux règles de lundi. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 6 ».
     return ['ok' => false, 'message' => "Étape 6 : l'ajout est à écrire dans src/team.php (fonction addToTeam)."];
 }
 
@@ -68,5 +68,5 @@ function addToTeam(PDO $db, int $id): array
  */
 function removeFromTeam(int $id): void
 {
-    // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « Le retrait ».
+    // TODO 5 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 5 ».
 }

@@ -1,6 +1,6 @@
 <?php
 // Étape 4 : une première page PHP. Le serveur fabrique le HTML, le navigateur ne reçoit que le résultat.
-// Niveaux : ★ facile, ★★ moyen. Fais d'abord les TODO ★, dans l'ordre de la page de l'étape 4, puis les ★★.
+// Niveaux : ★ facile, ★★ moyen. Fais les TODO dans l'ordre de leurs numéros : 1, 2 et 3 (★), puis 4 et 5 (★★).
 
 $pageTitle = 'Catalogue';
 
@@ -11,8 +11,6 @@ $pokemons = [
     ['id' => 7, 'name' => 'Carapuce', 'type' => 'Eau'],
     ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
 ];
-// TODO ★ Étape 5 : remplace ce tableau écrit à la main par les Pokémon de la base.
-//        Pourquoi, découpage et indices : page de l'étape 5, section « Le catalogue depuis la base ».
 
 require __DIR__ . '/partials/header.php';
 ?>

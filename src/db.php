@@ -16,6 +16,17 @@
  */
 function getDb(): PDO
 {
-    // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « La connexion ».
-    throw new RuntimeException('Étape 5 : la connexion PDO est à écrire dans src/db.php (fonction getDb).');
+    // static : la variable survit entre deux appels, donc la connexion ne s'ouvre qu'une fois.
+    static $pdo = null;
+    if ($pdo === null) {
+        $config = require __DIR__ . '/../config.php';
+        // TODO 1 ★ À toi de jouer : complète l'adresse de connexion (le DSN). Remplace chaque … par le nom du morceau, sur le modèle de host, puis supprime la ligne throw. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 1 ».
+        $dsn = "mysql:host={$config['host']};…={$config['port']};…={$config['dbname']};…=utf8mb4";
+        throw new RuntimeException('Étape 5 : complète le DSN dans src/db.php (fonction getDb), puis supprime cette ligne throw.');
+        $pdo = new PDO($dsn, $config['user'], $config['password'], [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]);
+    }
+    return $pdo;
 }

@@ -1,6 +1,6 @@
 <?php
 // Étape 5 : transforme les lignes de la base en Pokémon propres, ceux qu'attend le JavaScript.
-// Niveaux : ★ facile, ★★ moyen, ★★★ difficile. Les fonctions à écrire sont rangées dans l'ordre de la page de l'étape 5.
+// Niveaux : ★ facile, ★★ moyen, ★★★ difficile. Fais les TODO dans l'ordre de leurs numéros (le TODO 1 est dans src/db.php, le TODO 5 dans api/pokemon.php).
 // toPokemon() et ses petites fonctions sont fournies : c'est le toPokemon() de lundi, écrit en PHP.
 
 const STAT_LABELS = [
@@ -96,7 +96,7 @@ function findAllPokemons(PDO $db): array
     $abilitiesById = findAbilitiesById($db);
 
     $pokemons = [];
-    // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « Les Pokémon ».
+    // TODO 2 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 2 ».
     return $pokemons;
 }
 
@@ -113,7 +113,7 @@ function findAllPokemons(PDO $db): array
 function findTypesById(PDO $db): array
 {
     $typesById = [];
-    // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « Les types ».
+    // TODO 3 ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 3 ».
     return $typesById;
 }
 
@@ -130,6 +130,6 @@ function findTypesById(PDO $db): array
  */
 function findPokemon(PDO $db, int $id): ?array
 {
-    // TODO ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « Un seul Pokémon ».
+    // TODO 4 ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 4 ».
     return null;
 }

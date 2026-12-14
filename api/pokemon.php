@@ -6,5 +6,5 @@ require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/json.php';
 require __DIR__ . '/../src/pokemon.php';
 
-// TODO ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « Un seul Pokémon ».
+// TODO 5 ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 5 ».
 sendJson(['error' => 'Étape 5 : api/pokemon.php est à écrire (bonus ★★★).'], 501);
