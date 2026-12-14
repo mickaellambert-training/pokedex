@@ -1,6 +1,6 @@
 <?php
 // Étape 6 : les règles de l'équipe, vérifiées par le serveur. Ce sont les règles de lundi, en PHP.
-// Niveaux : ★ facile, ★★ moyen. Les fonctions à écrire sont rangées dans l'ordre de la page de l'étape 6.
+// Niveaux : ★ facile, ★★ moyen. Fais les TODO dans l'ordre de leurs numéros (les TODO 1 et 2 sont dans api/team.php).
 
 const TEAM_MAX = 6;
 
