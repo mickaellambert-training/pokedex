@@ -1,17 +1,19 @@
 <?php
-// Step 7: GET my-teams.php -> the saved teams, newest first.
+// Étape 7 : GET my-teams.php affiche les équipes enregistrées, la plus récente en premier.
+// Niveaux : ★★ moyen.
 
 require __DIR__ . '/src/db.php';
 
 $pageTitle = 'Mes équipes';
 
+// Une ligne par membre : les trois tables reliées par leurs clés.
 $sql = 'SELECT t.id, t.name, t.created_at, p.id AS pokemon_id, p.name AS pokemon_name
         FROM team t
         JOIN team_member m ON m.team_id = t.id
         JOIN pokemon p ON p.id = m.pokemon_id
         ORDER BY t.created_at DESC, t.id DESC, m.position';
 
-// One row per member: group them by team.
+// Fourni : une ligne par membre, regroupées par équipe.
 $teams = [];
 foreach (getDb()->query($sql) as $row) {
     $teams[$row['id']]['name'] = $row['name'];
