@@ -33,7 +33,7 @@ describe("Étape 7 · Enregistrer l'équipe (save-team.php, my-teams.php)", () =
       const result = await postForm('save-team.php', { name: '   ' });
       expect(result.url).toContain('my-teams.php?error=');
     });
-  }, { section: 'validate', where: 'save-team.php', hint: 'trim() le nom avant de vérifier qu’il est vide, puis header(\'Location: my-teams.php?error=1\') et exit.' });
+  }, { section: 'validate', where: 'save-team.php, TODO 1', hint: 'trim() le nom avant de vérifier qu’il est vide, puis header(\'Location: my-teams.php?error=1\') et exit.' });
   test('★ une équipe vide est refusée, même avec un nom', async () => {
     await withEmptyTeam(async () => {
       try {
@@ -43,7 +43,7 @@ describe("Étape 7 · Enregistrer l'équipe (save-team.php, my-teams.php)", () =
         await fetch('tests/cleanup.php', { method: 'POST' });
       }
     });
-  }, { section: 'validate', where: 'save-team.php', hint: 'count($team) === 0 fait partie des cas refusés.' });
+  }, { section: 'validate', where: 'save-team.php, TODO 1', hint: 'count($team) === 0 fait partie des cas refusés.' });
   test('★★ une équipe enregistrée apparaît dans « Mes équipes »', async () => {
     await withTestTeam(async () => {
       const result = await postForm('save-team.php', { name: '[test] Équipe de test' });
@@ -52,14 +52,14 @@ describe("Étape 7 · Enregistrer l'équipe (save-team.php, my-teams.php)", () =
         .find((item) => item.querySelector('.saved-team-name').textContent === '[test] Équipe de test');
       expect(team && team.textContent.includes('Pikachu')).toBe(true);
     });
-  }, { section: 'save', where: 'save-team.php (INSERT), puis my-teams.php (SELECT)', hint: 'Les deux côtés : les INSERT préparés dans save-team.php, puis la requête avec deux JOIN dans my-teams.php. Vérifie dans phpMyAdmin que les lignes sont bien dans team et team_member.' });
+  }, { section: 'save', where: 'save-team.php (TODO 2), puis my-teams.php (TODO 3)', hint: 'Les deux côtés : les INSERT préparés dans save-team.php, puis la requête avec deux JOIN dans my-teams.php. Vérifie dans phpMyAdmin que les lignes sont bien dans team et team_member.' });
   test("★★ le nom est échappé à l'affichage (pas de faille XSS)", async () => {
     await withTestTeam(async () => {
       const result = await postForm('save-team.php', { name: '[test] <b>XSS</b>' });
       expect(result.text).toContain('[test] &lt;b&gt;XSS&lt;/b&gt;');
       expect(result.text).not.toContain('<b>XSS</b>');
     });
-  }, { section: 'xss', where: 'my-teams.php', hint: 'htmlspecialchars() sur le nom, au moment de l’afficher dans my-teams.php.' });
+  }, { section: 'xss', where: 'my-teams.php, TODO 4', hint: 'htmlspecialchars() sur le nom, au moment de l’afficher dans my-teams.php.' });
   test('★★★ Bonus : supprimer une équipe (delete-team.php)', async () => {
     await withTestTeam(async () => {
       const saved = await postForm('save-team.php', { name: '[test] À supprimer' });
@@ -75,5 +75,5 @@ describe("Étape 7 · Enregistrer l'équipe (save-team.php, my-teams.php)", () =
       expect(result.url).toContain('my-teams.php');
       expect(result.text).not.toContain('[test] À supprimer');
     });
-  }, { section: 'delete', where: 'delete-team.php', hint: 'DELETE FROM team WHERE id = :id en requête préparée ; les membres partent avec (ON DELETE CASCADE).' });
+  }, { section: 'delete', where: 'delete-team.php, TODO 5', hint: 'DELETE FROM team WHERE id = :id en requête préparée ; les membres partent avec (ON DELETE CASCADE).' });
 });
