@@ -6,12 +6,12 @@ Le projet fil rouge des trois jours : un Pokédex des 151 premiers Pokémon, ave
 - **Mardi (PHP)** : la même application servie par PHP, avec une base de données et l'équipe enregistrée.
 - **Mercredi (Git et Docker)** : finitions, puis l'application en conteneurs.
 
-Tu es sur la base de mercredi : la solution de mardi, plus les fichiers Docker à compléter (`compose.yaml`, `Dockerfile`). L'application marche déjà avec XAMPP ou MAMP ; aujourd'hui, elle part dans des conteneurs.
+Tu es sur la base de mercredi : la solution de mardi, plus les fichiers Docker à compléter (`compose.yaml`, `Dockerfile`). L'application marche déjà avec XAMPP, WAMP ou MAMP ; aujourd'hui, elle part dans des conteneurs.
 
 ## Démarrer
 
 1. Docker Desktop est lancé (Windows, Mac) : `docker run hello-world` affiche « Hello from Docker! ».
-2. Étape 8 : la base de données passe dans un conteneur. L'application reste sur XAMPP ou MAMP, avec `config.php` sur le port `3307`.
+2. Étape 8 : la base de données passe dans un conteneur. L'application reste sur XAMPP, WAMP ou MAMP, avec `config.php` sur le port `3307` (ou celui de ton `docker run`).
 3. Étape 9 : toute l'application passe dans des conteneurs, avec `docker compose up -d --build`. Elle s'ouvre alors sur :
 
    | | Adresse |

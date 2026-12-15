@@ -6,7 +6,7 @@ describe('Étape 9 · Tout en conteneurs (Dockerfile, compose.yaml)', () => {
     expect(status).toBe(200);
     expect(body.web.inDocker).toBe(true);
     expect(body.web.software).toContain('Apache');
-  }, { section: 'up', where: 'Dockerfile et compose.yaml, puis l’adresse http://localhost:8080/tests.html', hint: 'Ouvre les tests par l’adresse de Docker (http://localhost:8080/tests.html), pas par XAMPP ou MAMP. Une erreur PDO ? Regarde l’onglet Réponse : l’extension pdo_mysql est-elle installée dans le Dockerfile ?' });
+  }, { section: 'up', where: 'Dockerfile et compose.yaml, puis l’adresse http://localhost:8080/tests.html', hint: 'Ouvre les tests par l’adresse de Docker (http://localhost:8080/tests.html), pas par XAMPP, WAMP ou MAMP. Une erreur PDO ? Regarde l’onglet Réponse : l’extension pdo_mysql est-elle installée dans le Dockerfile ?' });
   test('★ l’application parle à la base par le nom de son service', async () => {
     const { body } = await callJson('api/db-info.php');
     expect(body.web.inDocker).toBe(true);
