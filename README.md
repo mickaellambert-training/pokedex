@@ -10,11 +10,11 @@ Tu es sur la base de mardi : la solution de lundi, plus les fichiers PHP à comp
 
 ## Démarrer
 
-1. Démarre Apache et MySQL (XAMPP ou MAMP).
-2. Ton dépôt doit être dans le dossier `htdocs` : `C:\xampp\htdocs` (XAMPP sur Windows), `/Applications/MAMP/htdocs` (MAMP), `/opt/lampp/htdocs` (XAMPP sur Linux). La marche à suivre complète est au début de l'étape 4, sur le site de la formation.
+1. Démarre Apache et MySQL (XAMPP, WAMP ou MAMP).
+2. Ton dépôt doit être dans le dossier `htdocs` : `C:\xampp\htdocs` (XAMPP sur Windows), `C:\wamp64\www` (WAMP, `/c/wamp64/www` dans Git Bash), `/Applications/MAMP/htdocs` (MAMP), `/opt/lampp/htdocs` (XAMPP sur Linux). La marche à suivre complète est au début de l'étape 4, sur le site de la formation.
 3. Ouvre les pages **par le serveur**, jamais en double-cliquant :
 
-   | | XAMPP | MAMP |
+   | | XAMPP et WAMP | MAMP |
    |---|---|---|
    | Le catalogue | `http://localhost/pokedex/catalog.php` | `http://localhost:8888/pokedex/catalog.php` |
    | Les tests | `http://localhost/pokedex/tests.html` | `http://localhost:8888/pokedex/tests.html` |
